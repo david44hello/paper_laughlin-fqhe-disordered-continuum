@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you cite this preprint or formalization, please use the metadata below."
+type: article
+title: "Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua"
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+date-released: "2026-12-15"
+version: "1.16"
+url: "https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum"
+keywords:
+  - "fractional quantum Hall effect"
+  - "Laughlin state"
+  - "Haldane pseudopotential"
+  - "Kubo Hall conductance"
+  - "quasihole fractional charge"
+  - "Lean 4 formalization"
