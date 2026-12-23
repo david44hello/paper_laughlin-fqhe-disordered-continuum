@@ -1,21 +1,27 @@
 # Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua
 
-Preprint manuscript (`v1.16`) and companion Lean 4 (`v4.35.0`) + Mathlib (`v4.35.0`) formalization for:
+Preprint manuscript (`v2`) and companion Lean 4 (`v4.35.0`) + Mathlib (`v4.35.0`) formalization for:
 
-> **Dave Goel** (ORCID [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943)), *Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua* (December 15, 2026).
+> **Dave Goel** (ORCID [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943)), *Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua*.
+
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/DHGDF.IUGPZ  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25550903  
 
 ---
 
 ## Preprint (`paper/`)
 
-- [`paper/P_141A_v1.16_e5418af3.pdf`](paper/P_141A_v1.16_e5418af3.pdf) — Preprint PDF (`v1.16`, `46` pages: `20`-page main body + Appendices A–D).
-- [`paper/laughlin_fqhe_disordered_continuum_v1.16.tex`](paper/laughlin_fqhe_disordered_continuum_v1.16.tex) — Clean single-file public LaTeX source (self-contained with inline TikZ figures).
+- [`paper/laughlin_fqhe_disordered_continuum_v2.pdf`](paper/laughlin_fqhe_disordered_continuum_v2.pdf) — Preprint PDF (`v2`, `46` pages: `20`-page main body + Appendices A–D).
+- [`paper/laughlin_fqhe_disordered_continuum_v2.tex`](paper/laughlin_fqhe_disordered_continuum_v2.tex) — Clean single-file public LaTeX source (self-contained with inline TikZ figures).
 
 ---
 
-## Lean 4 Formalization (`lean/` & `comparator/`)
+## Lean 4 Verification
 
-The pure-Mathlib Lean 4 library `LaughlinFQHE` (`v4.35.0`, `module` mode, `10,017` solution lines, `0` `sorry`, `0` custom axioms — only Lean's three standard axioms `propext`, `Classical.choice`, `Quot.sound` — `0` warnings) exports **10 checked top-level declarations** verified against `comparator/Challenge.lean` with `lake comparator` using `nanoda 0.4.32`:
+Lean 4 source: https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum/tree/v1.16/lean (checked with `lake comparator` using `nanoda` 0.4.32). 6 of 10 checked statements are proved unconditionally (identities and estimates of Sections 2–5, including the integral-kernel identity in Lemma 2.1, the bounds in Lemma 2.2 and the convergence of single matrix elements there, and the Gaussian integral of Proposition 4.2), and 4 (selected conclusions of abstract versions of Theorems 1.1, 1.2, 1.3, and 1.4) are proved from cited finite-sphere gap and comparison estimates and from estimates, limits, a gap transfer, and exact identities that this paper proves by hand, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Lemma 2.1, Lemma 2.2, Theorem 1.1, Theorem 1.2, Theorem 1.3, and Theorem 1.4 are not formalized as stated.
+
+Module by module:
 
 - **`6` Unconditional Pure-Mathlib Modules (Sections 2–5):**
   - `lean/LaughlinFQHE/LLLGeometry.lean` — Unconditional planar LLL Bargmann–Fock geometry, magnetic translations, and Lemma 2.1 (`V₁` coherent-orbit resolution).
@@ -30,7 +36,7 @@ The pure-Mathlib Lean 4 library `LaughlinFQHE` (`v4.35.0`, `module` mode, `10,01
   - `lean/LaughlinFQHE/QuasiholeCharge.lean` — Theorem 1.3 deductions from `QuasiholeSystem`, inductive `O(R^{-2})` screening, exact `-k/3` excess charge, and Remark 1.5 check.
   - `lean/LaughlinFQHE/Incompressibility.lean` — Theorem 1.4 deductions from `GrandCanonicalFockSystem`, exact affine pressure increments, uniform convergence, `HasDerivAt` density `1/(6π)`, and compressibility `κ = 0`.
 
-The physical state and operator-algebraic constructions remain in the paper. All `72/72` numbered equation tags, `25/25` `Core.lean` interfaces, and `30/30` `CLAIM_MAP.tsv` anchors match `v1.16` verbatim. For full scope details, see [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
+The physical state and operator-algebraic constructions remain in the paper. For full scope details, see [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
 
 ---
 
@@ -50,11 +56,11 @@ For step-by-step instructions and staged comparator verification (`lake --no-cac
 
 | Path | Role |
 |---|---|
-| `paper/` | Preprint PDF (`v1.16`, `46` pages) and clean single-file public LaTeX source |
+| `paper/` | Preprint PDF (`v2`, `46` pages) and clean single-file public LaTeX source |
 | `lean/` | Pure-Mathlib Lean 4.35.0 formalization (`LaughlinFQHE`), `CLAIM_MAP.tsv`, `FROZEN_STATEMENTS_SHA256SUMS`, `PrintAxioms.lean`, `WHAT_TO_READ.md`, `AUDIT.md`, `AUDIT_NOTES.md`, `LICENSE` |
 | `comparator/` | Lake Comparator challenge (`Challenge.lean`, `comparator.json`, `lakefile.toml`, `README.md`) |
 | `SHA256SUMS` | Root SHA-256 manifest for preprint files, metadata, and `lean/FROZEN_STATEMENTS_SHA256SUMS` |
-| `CITATION.cff` | Citation metadata (`v1.16`) |
+| `CITATION.cff` | Citation metadata |
 | `LICENSE` | Dual-scope license (`All rights reserved` for `paper/`; Apache License 2.0 for `lean/` and `comparator/`, full text in `lean/LICENSE`) |
 
 ---

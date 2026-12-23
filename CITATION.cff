@@ -7,7 +7,7 @@ authors:
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
 date-released: "2026-12-15"
-version: "1.16"
+version: "v2"
 url: "https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum"
 keywords:
   - "fractional quantum Hall effect"
