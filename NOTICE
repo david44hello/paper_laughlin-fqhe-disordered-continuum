@@ -1,0 +1,6 @@
+Copyright (C) Dave Goel 2026--now.
+
+The lemma integral_unit_circle in lean/LaughlinFQHE/Plane/CoordinatesAux.lean is adapted from the lemma
+circleIntegral_conj_pow_mul_entire in PaperLib/Analysis/SeipSamplingInterpolation/BargmannFock.lean of
+google-deepmind/formal-papers, https://github.com/google-deepmind/formal-papers, commit
+147a587fa6107c25dde3dc9ec88d9af9872530c8, licensed under the Apache License, Version 2.0 (LICENSE).
