@@ -1,0 +1,174 @@
+version: v0.4
+project:
+  name: >-
+    Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua
+  description: >-
+    Seven compared theorems on Haldane's V1 interaction in the lowest Landau level of the infinite plane, at
+    filling 1/3 and with a weak disorder potential. They state Theorems 1.1 to 1.4 of the paper. Three
+    results on finite spheres from two public preprints of OpenAI are hypotheses with names. StabilityInput
+    has the gap 1/25 of the clean spheres, the control of the particle number and the bound (8.10) along a
+    path of unitaries, and all of Theorems 1.1 to 1.4 use it. NorthernInput compares two consecutive
+    Laughlin states near the pole, and Theorems 1.1, 1.2, 1.3 and 1.4 (3) use it. PinningInput is the gap
+    along the pinning path for one quasihole, and only Theorem 1.3 uses it. No step of the author's own
+    argument is a hypothesis, and everything else that the proofs use is proved. The Laughlin vector with N
+    particles is here the unit vector with energy 0 at flux 3(N-1). In all statements |lambda| <= lambda_*,
+    and the disorder is a Borel function with values in [-1, 1]. A spectral filter is a smooth odd function
+    F with F(w) = -1/w for |w| >= 1/50 and F(w) = 0 for |w| <= 1/100, with its time kernel. exists_cutoff
+    and exists_fermions: a smooth nonnegative cutoff for the Parseval frame, supported in (-2, 2) and
+    positive on [-1, 1], and a C*-algebra with one fermion mode for each slot, a vacuum state and gauge
+    automorphisms exist. The theorems on the plane hold for each choice of them. theorem_1_1: the Laughlin
+    states of the spheres converge as a full sequence on the CAR algebra of the lowest Landau level, with
+    error O(1/N) on rapidly local observables, to a state that is invariant under gauge transformations,
+    rotations and magnetic translations and has the one-particle density matrix Pi/3. For every spectral
+    filter the spectral flows of the spheres converge in norm on each observable to an automorphism, and the
+    ground states of the disordered spheres converge to the clean limit state composed with it. The limit
+    states are pure on the whole and on the neutral algebra. They are ground states in every GNS
+    representation, with gap at least 1/50 on the neutral algebra, at least 1/25 there without disorder, and
+    at least min(1/50, 3a/4) on the whole algebra for the grand-canonical dynamics at mu_0. Correlations of
+    rapidly local observables decay faster than every power of the distance, uniformly in lambda and the
+    disorder. theorem_1_2: for every spectral filter the Hall observable is given by absolutely convergent
+    integrals, it is neutral, Hermitian and rapidly local, and its expectation is 1/3 and equals the linear
+    response (4.11) to a step potential on a box, for a large box first and a long segment second.
+    theorem_1_3: for every k >= 1 the k-quasihole states of the spheres converge to a pure ground state of
+    energy zero without disorder. On neutral rapidly local observables around a point at distance R from the
+    quasihole it differs from the Laughlin limit state by O(1/R^2), and its excess charge is -k/3, with
+    error O(R^(-1/2)) for a disk of radius R. The same holds for the images of both states under the
+    spectral flow, with constants that do not depend on lambda and the disorder. theorem_1_4_spheres: for N
+    >= N_* and chemical potentials with |mu - mu_0| < 3a/4 the ground state with N particles is the unique
+    ground state on the whole Fock space, with gap at least min(1/50, 3a/4 - |mu - mu_0|) > 0. The sector
+    energies obey the stated linear penalty, the charge gap is at least 3a/2, the pressure increments are
+    affine and converge uniformly, and in the limit the bulk density is 1/(6 pi) and the compressibility is
+    0. theorem_1_4_plane: for the same chemical potentials the limit states are pure ground states of the
+    grand-canonical dynamics on the whole algebra, with the same lower bound for the gap.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.str-el, math.OA]
+  msc2020: [81V70, 82B10, 81Q10, 46L60]
+sources:
+- title: "Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25250138
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25250138
+  relationship: formalizes
+  note: >-
+    Preprint, first version December 15, 2026. The formalization covers Theorems 1.1 to 1.4. The lemmas, propositions
+    and theorems of Sections 2 to 5 and of the appendices are not compared as they are printed, see CLAIM_MAP.tsv.
+- title: A Fock-Space Inequality and the Laughlin Spectral Gap
+  authors: [OpenAI]
+  id: https://github.com/openai/math/tree/main/preprints/A-Fock-space-inequality-and-the-Laughlin-spectral-gap-September-24-2026
+  type: paper
+  location: https://github.com/openai/math/tree/main/preprints/A-Fock-space-inequality-and-the-Laughlin-spectral-gap-September-24-2026
+  relationship: background
+  note: >-
+    Cited as [OAI26a], September 24, 2026. Source of the gap 1/25 of the clean spheres, the field clean_gap of the
+    hypothesis StabilityInput. The same repository has a Lean proof of this gap (LaughlinGap), which is not used here.
+- title: Uniform Stability of the Spherical Laughlin Gap
+  authors: [OpenAI]
+  id: https://github.com/openai/math/tree/main/preprints/Uniform-Stability-of-the-Spherical-Laughlin-Gap-October-5-2026
+  type: paper
+  location: https://github.com/openai/math/tree/main/preprints/Uniform-Stability-of-the-Spherical-Laughlin-Gap-October-5-2026
+  relationship: background
+  note: >-
+    Cited as [OAI26b], October 5, 2026. Source of the hypotheses StabilityInput (Lemma 2.1, Proposition 7.4, Section
+    8.2), NorthernInput (Lemma 5.4, with Lemma 3.2 for the slots) and PinningInput (Lemma 4.1).
+related_formalizations:
+- id: https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum/tree/v1.16/lean
+  relationship: builds-on
+  note: >-
+    The first release of the Lean files for the same paper. It states Theorems 1.1 to 1.4 for abstract systems whose
+    properties are assumed. The present release states them for the objects of the paper. It keeps the six files on
+    estimates of Sections 2 to 5.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua
+  abstract: >-
+    Machine-checked proofs of the four main theorems of a paper on the fractional quantum Hall effect.
+    Fermions in the lowest Landau level of the plane interact through Haldane's V1 pseudopotential at
+    filling one third, with a weak bounded disorder potential. The ground states of growing spheres converge
+    to a pure state of the infinite plane with a spectral gap and rapidly decaying correlations. Its Hall
+    conductance is one third, k quasiholes carry the charge -k/3, and the bulk compressibility is zero on an
+    interval of chemical potentials. The proofs start from three results of two preprints about finite
+    spheres, which are hypotheses with names: the stability of the Laughlin gap, a comparison of consecutive
+    Laughlin states, and the gap along a pinning path.
+status:
+  scope: >-
+    The compared theorems state Theorems 1.1 to 1.4 of the paper, from three hypotheses on finite spheres
+    that [OAI26a] and [OAI26b] prove. The lemmas, propositions and theorems of Sections 2 to 5 and of the
+    appendices are not compared as they are printed. Fourteen further results are proved in the library and
+    not compared, among them the sentence on the plateau after Theorem 1.2. Remark 1.5 and Section 7 are not
+    formalized. CLAIM_MAP.tsv has the complete list.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The state in (4.11) is the ground state of the perturbed generator in the GNS representation on the
+    neutral algebra. The constants of the cited results are parameters, and the hypotheses say what they
+    satisfy. NorthernInput joins Lemma 5.4 of [OAI26b] with the agreement (B.4) of the slots, and takes b_0
+    >= 2 and C >= 3. The proof of the Hall conductance averages over the position of one cut only, for every
+    disorder with bounded support at once. The proof of Theorem 1.3 uses Lemma 4.1 of [OAI26b] in place of
+    Propositions 4.2 and 4.4, and proves the transport and the exchange of the poles. Clustering is proved
+    with commutators of a filtered observable in place of the Cauchy-Gaussian filter.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: LaughlinFQHE
+  statements:
+  - source: "Equation (B.1), a cutoff exists."
+    lean: LaughlinFQHE.exists_cutoff
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 2.3, fermions on the slots exist."
+    lean: LaughlinFQHE.exists_fermions
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1."
+    lean: LaughlinFQHE.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2."
+    lean: LaughlinFQHE.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3."
+    lean: LaughlinFQHE.theorem_1_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4 (1) and (2)."
+    lean: LaughlinFQHE.theorem_1_4_spheres
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4 (3)."
+    lean: LaughlinFQHE.theorem_1_4_plane
+    module: RegistryChallenge
+    status: proved
