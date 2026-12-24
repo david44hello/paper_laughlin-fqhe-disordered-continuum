@@ -833,11 +833,10 @@ private lemma corner_lattice_sum_uniform :
   rw [hta, htb, ← sq] at hle
   exact hle
 
-/-- Exact evaluation of the LLL Bergman Chern commutator (`+2π i Tr(C_{(0,0)}) = +1`,
-Proposition 4.2, Eq. (4.3)) together with Lemma 4.1 support geometry, Lemma 4.6 staggered-box
-distance inequality (Eq. (4.13)), Lemma 4.8 ramp integral/splitting/diameter bounds
-(Eqs. (4.18)--(4.19)), and the uniform 2D corner lattice sum bound (Theorem 4.10).
-Unconditional. -/
+/-- Integrals and geometry for Section 4: the product of three kernels, the Gaussian integral `bergmanChernTrace` with
+`2π i` times its value equal to `1` (that it is the trace of the corner commutator is `Plane.trace_commOp`), the
+distance estimates of Lemma 4.1 and (4.13), the ramp integral, its splitting and the estimate behind (4.19), and a uniform
+bound for a lattice sum over the plane. -/
 theorem sec4_bergman_chern_commutator_and_geometry :
     (∀ x a b : ℂ,
       bergmanKernel x (x + a) * bergmanKernel (x + a) (x + b) * bergmanKernel (x + b) x =

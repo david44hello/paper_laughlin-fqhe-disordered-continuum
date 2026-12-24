@@ -911,10 +911,9 @@ private lemma parameter_optimization (Δ D d : ℝ) (hΔ : 0 < Δ) (hD : 0 < D) 
   rw [Real.rpow_def_of_pos hd0, h1, h2]
   exact ⟨rfl, rfl⟩
 
-/-- Unconditional complex-analytic and Gaussian-filter engines for Section 3:
-(1) upper-half-plane Schwarz reflection + Liouville constancy (Proposition 3.4(3));
-(2)--(6) Cauchy-Gaussian filter integral bounds, inner/outer tail bounds, and exact
-parameter optimization for super-polynomial clustering (Proposition 3.5). Unconditional. -/
+/-- Analysis for Propositions 3.4 (3) and 3.5: a bounded function that is continuous on the closed upper half plane,
+holomorphic inside and real on the real line is constant. Bounds for the Cauchy-Gaussian filter integral on both sides of
+the spectrum, for its logarithmic inner part and its Gaussian tail, and the choice of the parameters. -/
 theorem sec3_gaussian_filter_and_clustering_engine :
     (∀ (F : ℂ → ℂ) (M : ℝ),
       (∀ z : ℂ, 0 ≤ z.im → ‖F z‖ ≤ M) →

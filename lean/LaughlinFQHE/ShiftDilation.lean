@@ -347,7 +347,7 @@ private lemma shiftCoherentTerm_rot_inv (x z : ℂ) (hx : 0 < ‖x‖) (j : ℕ)
               coherentCoeff (z + -x / ↑(Complex.normSq x)) j) := by ring
   rw [← hu_conj, hterm, norm_mul, norm_pow, hu_norm, one_pow, one_mul]
 
-/-- Helper 1 for Lemma 5.2(1): factoring `shiftCoherentTerm R z j = coherentCoeff z j * (T1 - T2)`. -/
+/-- Step 1 for Lemma 5.2(1): factoring `shiftCoherentTerm R z j = coherentCoeff z j * (T1 - T2)`. -/
 private lemma shift_bulk_factor (R : ℝ) (z : ℂ) (j : ℕ) (hR_pos : 0 < R) (hz_ne : z ≠ 0) :
     shiftCoherentTerm (R : ℂ) z j =
       coherentCoeff z j *
@@ -441,7 +441,7 @@ private lemma shift_bulk_factor (R : ℝ) (z : ℂ) (j : ℕ) (hR_pos : 0 < R) (
   rw [h1, h2]
   ring
 
-/-- Helper 2 for Lemma 5.2(1): bulk `T1` approximation error against `L_ref`. -/
+/-- Step 2 for Lemma 5.2(1): bulk `T1` approximation error against `L_ref`. -/
 private lemma shift_bulk_T1_bound (R r : ℝ) (z : ℂ) (j : ℕ)
     (hR : 8 ≤ R) (hr : 2 ≤ r) (h4r : 4 * r ≤ R) (hz : ‖z - (R : ℂ)‖ ≤ r)
     (hbulk : |(j : ℝ) - Complex.normSq z / 2| < (Complex.normSq z / 2) / 2) :
@@ -687,7 +687,7 @@ private lemma shift_bulk_T1_bound (R r : ℝ) (z : ℂ) (j : ℕ)
     linarith
   exact le_trans htri (le_trans (add_le_add (add_le_add (add_le_add hb1 hphase_err) hb3) hb4) hcomb)
 
-/-- Helper 3 for Lemma 5.2(1): bulk `T2` approximation error against `L_ref`. -/
+/-- Step 3 for Lemma 5.2(1): bulk `T2` approximation error against `L_ref`. -/
 private lemma shift_bulk_T2_bound (R r : ℝ) (z : ℂ) (j : ℕ)
     (hR : 8 ≤ R) (hr : 2 ≤ r) (h4r : 4 * r ≤ R) (hz : ‖z - (R : ℂ)‖ ≤ r)
     (hbulk : |(j : ℝ) - Complex.normSq z / 2| < (Complex.normSq z / 2) / 2) :
@@ -1646,10 +1646,9 @@ private lemma block_skew_gen_exp (p m : ℕ) (J : Matrix (Fin p) (Fin m) ℂ)
 
 /-! ## Headline Theorem -/
 
-/-- Unconditional Section 5.1--5.2 engine: Lemma 5.1 binomial ratio (Eq. (5.2)) and maximal
-`L_z` eigenvalue; Lemma 5.2(1) exact `O(R^{-2})` shift-to-magnetic-translation coherent-state
-bound (Eq. (5.3)); and Lemma 5.2(2) exact finite-dimensional isometric dilation, auxiliary
-cancellation, and skew-adjoint block matrix exponential `exp(G_m)(0 ⊕ f) = J_m f ⊕ 0`. -/
+/-- Estimates and algebra for Lemmas 5.1 and 5.2: the ratio of binomial coefficients in (5.2), the arithmetic of the
+maximal angular momentum, the bound (5.3) for coherent states with `|x| ≥ 8`, `r ≥ 2`, `4r ≤ |x|` and `|z - x| ≤ r`, the two
+isometric dilations with equal defect terms, for matrices, and the exponential of the block generator. -/
 theorem sec5_shift_dilation_and_isometry_algebra :
     (∀ (q j : ℕ), 1 ≤ q → j ≤ q - 1 →
       ((Nat.choose (q - 1) j : ℝ) / (Nat.choose q (j + 1) : ℝ)) =

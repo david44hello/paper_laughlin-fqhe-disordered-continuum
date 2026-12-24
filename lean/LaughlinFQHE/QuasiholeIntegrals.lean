@@ -797,12 +797,9 @@ private lemma polar_integral_bound (R : ℝ) (hR : 2 ≤ R) :
 
 /-! ## Headline Theorem -/
 
-/-- Unconditional Section 5.3 integral identities and bounds:
-(1) Proposition 5.4 exact integration-by-parts cutoff identity `χ̂_R(j) - χ̂_R(j + 1)` and
-density normalization `∫ g_R = 1`;
-(2) exact azimuthal average of coherent-state projectors;
-(3) radial weight integral bound `≤ 12 / R^{3/2}`;
-(4) Proposition 5.5 polar integral bound `≤ 8π / (11 R)`. -/
+/-- Integrals for Propositions 5.4 and 5.5: for a smooth decreasing cutoff and `R ≥ 4` the density `g_R` is nonnegative,
+supported in the annulus, of integral one, and gives the differences `χ̂_R(j) - χ̂_R(j + 1)`. The average of the coherent
+projections over the angle, the radial bound `12 / R^{3/2}` for `R ≥ 4`, and the polar bound `8π / (11 R)` for `R ≥ 2`. -/
 theorem sec5_gamma_cutoff_and_charge_integrals :
     (∀ (χ : ℝ → ℝ) (R : ℝ),
       ContDiff ℝ (⊤ : ℕ∞) χ →

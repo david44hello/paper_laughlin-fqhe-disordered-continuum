@@ -1,21 +1,18 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+/-
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+Author: Dave Goel
+-/
 module
 
-public import LaughlinFQHE.Core
-public import LaughlinFQHE.LLLGeometry
 public import LaughlinFQHE.Curvature
-public import LaughlinFQHE.GaussianFilter
-public import LaughlinFQHE.BergmanChern
-public import LaughlinFQHE.ShiftDilation
+public import LaughlinFQHE.Paper.Theorems
+public import LaughlinFQHE.Plane.Plateau
 public import LaughlinFQHE.QuasiholeIntegrals
-public import LaughlinFQHE.PlanarLimit
-public import LaughlinFQHE.HallPlateau
-public import LaughlinFQHE.QuasiholeCharge
-public import LaughlinFQHE.Incompressibility
 
 /-!
-# `LaughlinFQHE` Root Module
+# The one-third Laughlin phase in disordered continua
 
-Aggregates all modules of the Lean 4 formalization of
-*Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua* (`v1.00`).
+`Paper/Theorems.lean` has Theorems 1.1 to 1.4, `Defs/Model.lean` the definitions. `Plane/Plateau.lean` has the sentence after
+Theorem 1.2 on the plateau in `(λ, μ)`. `Curvature.lean` and `QuasiholeIntegrals.lean` are estimates of Sections 2.2 and 5.3 that
+the proofs of the main theorems do not use.
 -/

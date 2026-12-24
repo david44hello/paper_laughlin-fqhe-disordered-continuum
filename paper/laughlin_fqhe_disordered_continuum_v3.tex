@@ -1,0 +1,1939 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\emergencystretch=1.5em
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[titletoc]{appendix}
+\usepackage{xcolor}
+\definecolor{priorblue}{RGB}{236, 240, 255}
+\definecolor{priorpale}{RGB}{210, 236, 214}
+\definecolor{provedgreen}{RGB}{186, 232, 194}
+\definecolor{hallamber}{RGB}{156, 58, 6}
+\definecolor{priorroyal}{RGB}{28, 78, 172}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,hypertexnames=false]{hyperref}
+\usepackage{enumitem}
+\hypersetup{
+  pdftitle={Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtheoremstyle{breakoq}{6pt}{6pt}{\itshape}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakoq}
+\newtheorem{openquestion}{Open Question}[section]
+
+\title{Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua}
+\author{Dave Goel}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\vspace{-1.2em}
+\begin{center}
+\small \href{https://doi.org/10.5281/zenodo.25250139}{December 14, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/DHGDF.IUGPZ}{mathpreprints.org/DHGDF.IUGPZ}
+\end{center}
+\vspace{0.3em}
+
+\begin{abstract}
+We study Haldane's short-range $V_1$ pair interaction in the lowest Landau level on $\mathbb{R}^2$ with weak bounded scalar disorder, and prove that the $\nu = 1/3$ Laughlin phase holds in the continuum thermodynamic limit. We work directly on the plane without discretizing space or assuming topological order. As round spheres expand to $\mathbb{R}^2$, the finite-volume ground states converge weak-$*$ as a full sequence to a pure planar ground state $\omega_{\lambda,\varphi}$ with neutral bulk spectral gap at least $1/50$ and super-polynomial decay of correlations. For this state, we show that the continuum many-body Kubo Hall conductance equals $\sigma_H = 1/3$ ($e^2/h$) across the disordered plateau. Inserting $k$ flux quanta at the origin, we construct disorder-transported quasihole states with $O(R^{-2})$ local screening and excess charge $-k/3$ ($-e/3$ per flux quantum). On an open chemical-potential interval $(\mu_-, \mu_+)$, we obtain constant bulk density $\bar{\rho} = 1/(6\pi)$ and zero isothermal compressibility ($\kappa = 0$).\hspace{0.2em}\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-15, 18:21 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25250139}{doi:10.5281/zenodo.25250139} (latest \href{https://doi.org/10.5281/zenodo.25250138}{25250138}) $\cdot$ \href{https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum/tree/v1.16}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.02446}{Hexagon 2612.02446}
+\item \textbf{2026-12-23, 03:43 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25550903}{doi:10.5281/zenodo.25550903} $\cdot$ \href{https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum/tree/v2}{GitHub v2}
+\item \textbf{2026-12-24, 04:30 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25581557}{doi:10.5281/zenodo.25581557} $\cdot$ \href{https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean~4 source: \url{https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 81V70; Secondary 82B10, 81Q10, 46L60.\\
+\noindent\textbf{Keywords.} Fractional quantum Hall effect, Laughlin state, Haldane pseudopotential, Kubo Hall conductance, fractional quasihole charge, bulk incompressibility, lowest Landau level.
+
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[font=\small\bfseries] at (6.60, 16.55) {Spectral Gap, Hall Plateau, and Incompressibility of the Disordered $\nu = 1/3$ Laughlin Phase};
+
+\begin{scope}[shift={(0.20, 15.72)}]
+  \fill[priorroyal] (0.18, 0.14) circle[radius=2.6pt];
+  \node[anchor=west, font=\scriptsize] at (0.40, 0.14) {Prior (finite sphere, shown at $\mu_0$)};
+
+  \fill[black!6] (5.55, 0) rectangle (6.05, 0.28);
+  \fill[pattern=north east lines, pattern color=black!32] (5.55, 0) rectangle (6.05, 0.28);
+  \draw[black!50, dashed, line width=0.65pt] (5.55, 0) rectangle (6.05, 0.28);
+  \node[anchor=west, font=\scriptsize] at (6.15, 0.14) {Open on continuum $\mathbb{R}^2$};
+
+  \fill[provedgreen] (9.80, 0) rectangle (10.30, 0.28);
+  \draw[green!40!black, line width=1.1pt] (9.80, 0) rectangle (10.30, 0.28);
+  \node[anchor=west, font=\scriptsize] at (10.40, 0.14) {Proved on $\mathbb{R}^2$ ($|\lambda| \le \lambda_*$)};
+\end{scope}
+
+\begin{axis}[
+  name=axA,
+  at={(0cm, 8.60cm)},
+  anchor=south west,
+  width=13.5cm,
+  height=6.2cm,
+  xmin=-1.35, xmax=1.35,
+  ymin=0, ymax=1.28,
+  xtick={0},
+  xticklabels={$\mu_0$},
+  ytick={0, 1.0},
+  yticklabels={$0$, $\Delta_*$},
+  xlabel={Chemical potential $\mu'$},
+  ylabel={Bulk spectral gap $\Delta$},
+  title={(a) Previously known: finite-sphere gap, shown at $\mu_0$ (no 2D continuum plateau)},
+  title style={font=\small\bfseries, yshift=3pt},
+  label style={font=\footnotesize},
+  tick label style={font=\scriptsize},
+  tick align=outside,
+  tick pos=left,
+  clip=true,
+  axis on top=true,
+  after end axis/.code={\draw[black, line width=0.85pt] (rel axis cs:0,0) rectangle (rel axis cs:1,1);}
+]
+\fill[black!5] (axis cs:-1.35, 0) rectangle (axis cs:1.35, 1.28);
+\fill[pattern=north east lines, pattern color=black!26] (axis cs:-1.35, 0) rectangle (axis cs:1.35, 1.28);
+
+\draw[priorroyal, dashed, line width=1.2pt] (axis cs:0, 0) -- (axis cs:0, 1.0);
+\fill[priorroyal] (axis cs:0, 1.0) circle[radius=3.5pt];
+
+\node[font=\scriptsize\bfseries, priorroyal, align=left, fill=white, fill opacity=0.95, text opacity=1, draw=priorroyal, line width=0.6pt, inner sep=3pt, rounded corners=1.5pt, anchor=west]
+  at (axis cs:0.18, 1.0) {Finite spheres only:\\neutral gap $\ge \Delta_* = 1/50$};
+\draw[->, line width=0.8pt, priorroyal] (axis cs:0.17, 1.0) -- (axis cs:0.04, 1.0);
+
+\node[font=\scriptsize, black!85, fill=white, fill opacity=0.94, text opacity=1, draw=black!35, line width=0.5pt, inner sep=3.5pt, rounded corners=1.5pt, align=left]
+  at (axis cs:-0.675, 0.5) {\textbf{? Open on $\mathbb{R}^2$:} no planar limit,\\ $\sigma_H = 1/3$, charge $-e/3$, or $\kappa = 0$ window};
+\end{axis}
+
+\begin{axis}[
+  name=axB,
+  at={($(axA.south)+(0,-2.35cm)$)},
+  anchor=north,
+  width=13.5cm,
+  height=6.2cm,
+  xmin=-1.35, xmax=1.35,
+  ymin=0, ymax=1.28,
+  xtick={-1, 0, 1},
+  xticklabels={$\mu_-$, $\mu_0$, $\mu_+$},
+  ytick={0, 0.45, 1.0},
+  yticklabels={$0$, $\frac{3}{4}a$, $\Delta_*$},
+  xlabel={Chemical potential $\mu'$},
+  ylabel={Bulk spectral gap $\Delta$},
+  title={(b) This paper: disordered 2D continuum plateau on $(\mu_-, \mu_+)$ for all $|\lambda| \le \lambda_*$},
+  title style={font=\small\bfseries, yshift=3pt},
+  label style={font=\footnotesize},
+  tick label style={font=\scriptsize},
+  tick align=outside,
+  tick pos=left,
+  clip=true,
+  axis on top=true,
+  after end axis/.code={\draw[black, line width=0.85pt] (rel axis cs:0,0) rectangle (rel axis cs:1,1);}
+]
+\fill[black!5] (axis cs:-1.35, 0) rectangle (axis cs:-1, 1.28);
+\fill[pattern=north east lines, pattern color=black!26] (axis cs:-1.35, 0) rectangle (axis cs:-1, 1.28);
+\fill[black!5] (axis cs:1, 0) rectangle (axis cs:1.35, 1.28);
+\fill[pattern=north east lines, pattern color=black!26] (axis cs:1, 0) rectangle (axis cs:1.35, 1.28);
+
+\draw[green!40!black, dashed, line width=0.85pt] (axis cs:-1, 0) -- (axis cs:-1, 1.28);
+\draw[green!40!black, dashed, line width=0.85pt] (axis cs:1, 0) -- (axis cs:1, 1.28);
+
+\fill[provedgreen] (axis cs:-1, 0) -- (axis cs:0, 0.45) -- (axis cs:1, 0) -- cycle;
+\addplot[green!35!black, line width=1.8pt] coordinates {(-1, 0) (0, 0.45) (1, 0)};
+
+\addplot[green!35!black, dashed, line width=1.4pt] coordinates {(-1, 1.0) (1, 1.0)};
+
+\fill[priorroyal] (axis cs:0, 1.0) circle[radius=3.2pt];
+
+\draw[hallamber, line width=2.2pt] (axis cs:-1, 1.15) -- (axis cs:1, 1.15);
+\fill[white, draw=hallamber, line width=1.1pt] (axis cs:-1, 1.15) circle[radius=2.5pt];
+\fill[white, draw=hallamber, line width=1.1pt] (axis cs:1, 1.15) circle[radius=2.5pt];
+\node[font=\scriptsize\bfseries, hallamber, fill=white, fill opacity=0.95, text opacity=1, inner sep=2pt]
+  at (axis cs:0, 1.15) {$\sigma_H = \tfrac{1}{3}\,e^2/h \;\cdot\; \Delta Q^{(1)} = -e/3 \;\cdot\; \bar{\rho} = \tfrac{1}{6\pi},\; \kappa = 0$};
+
+\node[font=\scriptsize, green!25!black] at (axis cs:0, 0.88) {Neutral sector: gap $\ge \Delta_* = 1/50$};
+\node[font=\scriptsize, green!25!black] at (axis cs:0, 0.58) {All charge sectors: $\Delta_{\mathrm{GC}}(\mu') \ge \frac{3}{4}a - |\mu' - \mu_0| > 0$};
+
+\node[font=\scriptsize, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt] at (axis cs:-1.18, 0.62) {? Open};
+\node[font=\scriptsize, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt] at (axis cs:1.18, 0.62) {? Open};
+\end{axis}
+\end{tikzpicture}
+\caption{Quantitative phase profile of the disordered $\nu = 1/3$ Laughlin phase as a function of chemical potential $\mu'$ (for all $|\lambda| \le \lambda_*$ and $\|\varphi\|_\infty \le 1$; the vertical axis is not to scale, because the constants of \cite[Section~7]{OAI26b} give $\frac{3}{4}a \le \frac{3}{6408} < \Delta_* = \frac{1}{50}$). (a)~Known results established a finite-sphere spectral gap $\ge \Delta_* = 1/50$ in the neutral sector \cite{OAI26a,OAI26b}, or fractional Hall quantization on discrete lattices and clean thin cylinders \cite{HM15,BBDF18,BBDF20,KS20,Dro26,BSSW26}; the infinite-volume disordered plane remained open. (b)~In Theorems~1.1--1.4, we construct the planar thermodynamic limit with grand-canonical gap $\Delta_{\mathrm{GC}}(\mu') > 0$ (green triangle, height $\frac{3}{4}a - |\mu' - \mu_0|$) and neutral gap $\ge \Delta_*$ (dashed), Hall conductance $\sigma_H = \frac{1}{3}\,e^2/h$, quasihole charge $-e/3$, and constant density $\bar{\rho} = \frac{1}{6\pi}$ ($\kappa = 0$) on $(\mu_-, \mu_+) = (\mu_0 - \frac{3}{4}a, \mu_0 + \frac{3}{4}a)$.}
+\label{fig:landscape}
+\end{figure}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background}
+
+In 1982, Tsui, St\"ormer, and Gossard \cite{TSG82} observed a quantized Hall plateau at filling $\nu = 1/3$, and Laughlin \cite{Lau83} and Haldane \cite{Hal83} proposed its microscopic explanation in the lowest Landau level (LLL). In this paper, we prove all four bulk properties directly on the disordered two-dimensional plane: a spectral gap stable under weak disorder, a quantized Hall plateau $\sigma_H = \frac{1}{3}\,e^2/h$, localized quasiholes of charge $-e/3$, and zero isothermal compressibility ($\kappa = 0$) on an open chemical-potential interval.
+
+\begin{table}[t!]
+\centering
+\caption{Summary of the four main theorems and key proof steps.}
+\label{tab:roadmap}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.90cm}>{\raggedright\arraybackslash}p{4.10cm}>{\raggedright\arraybackslash}p{6.50cm}>{\raggedright\arraybackslash}p{1.45cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Setting} & \textbf{Main Conclusion} & \textbf{Location} \\
+\midrule
+Theorem~1.1 & $|\lambda| \le \lambda_*$, $\|\varphi\|_\infty \le 1$, expanding spheres to $\mathbb{R}^2$ & Full-sequence planar LLL limit $\omega_{\lambda,\varphi}$; purity; neutral bulk spectral gap $\ge 1/50$; super-polynomial clustering & \S1, \S3 \\
+Theorem~1.2 & Continuum LLL Kubo observable $\Sigma(\lambda,\varphi)$ & Filter-independent linear-response conductance; quantized plateau $\sigma_H(\omega_{\lambda,\varphi}) = \frac{1}{3}\,e^2/h$ & \S1, \S4 \\
+Theorem~1.3 & Disorder-transported $k$-quasihole states ($k \ge 1$) & Uniform $O(R^{-2})$ local screening; quantized excess charge $\Delta Q^{(k)} = -k/3$ ($-e/3$ per flux) & \S1, \S5 \\
+Theorem~1.4 & Open chemical-potential window $(\mu_-,\mu_+)$ & Uniform grand-canonical gap, charge gap $\Delta_c \ge \frac{3}{2}a$, constant density $\bar{\rho} = \frac{1}{6\pi}$, exact $\kappa \equiv 0$ & \S1, \S6 \\
+\midrule
+Proposition~4.2 & Bergman projection $\Pi$ & Evaluation of half-plane corner trace $+2\pi i\,\operatorname{Tr}(C_{(0,0)}) = +1$ & \S4.1 \\
+Theorem~4.7 & Staggered boxes $B_1(M), B_2(M)$ & Two-corner cancellation pushes disorder to infinity: $\sigma_H(\omega_{\lambda,\varphi}) = \sigma_H(\omega_0)$ & \S4.3 \\
+Theorem~4.10 & Spatial ramp average on $[-L,L]^2$ & Center-of-mass commutation of $V_1$ cancels bulk dressings: $\omega_0([K_1, K_2]) = 0$ & \S4.4 \\
+Lemma~5.2,\newline Propositions~\mbox{5.3--5.5} & Flux-insertion orbital shift $j \mapsto j+1$ & Isometric dilation links radial shift $\Delta r \approx 1/R$ to magnetic translation; $O(R^{-2})$ screening and charge $-k/3$ & \S5.2--5.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Previous rigorous work addressed lattice models or restricted continuum geometries. Hastings and Michalakis \cite{HM15}, Bachmann, Bols, De Roeck, and Fraas \cite{BBDF18,BBDF20}, Kapustin and Sopenko \cite{KS20}, and Drouot \cite{Dro26} proved rational Hall quantization on $\mathbb{Z}^2$ or a torus, assuming a uniform bulk gap together with finite ground-state degeneracy or finite anyonic superselection type. Rougerie, Serfaty, and Yngvason \cite{RSY14} derived macroscopic density profiles of the continuum Laughlin state from the 2D one-component plasma analogy. Bachmann, Schraven, Shapiro, and Warzel \cite{BSSW26} used a topological index and infinite matrix product states to prove $\sigma_H = 1/3$ for the clean Laughlin state on thin cylinders without assuming a gap. For Haldane's $V_1$ pseudopotential in the 2D continuum LLL on expanding round spheres, \cite{OAI26a} proved the uniform unperturbed Fock-space gap
+\[
+H_q^2 \ge \gamma H_q, \qquad \gamma > \frac{1}{25},
+\]
+and \cite{OAI26b} showed that this gap survives arbitrary weak bounded measurable scalar disorder projected to the LLL.
+
+We pass from those finite-sphere estimates to the infinite-volume disordered plane $\mathbb{R}^2$ and prove Theorems~1.1--1.4 below. Figure~\ref{fig:landscape} and Table~\ref{tab:roadmap} outline the main results and proof structure.
+
+
+
+\subsection{Model and Main Theorems}
+
+
+
+In the lowest Landau level (LLL), Haldane's $V_1$ pseudopotential penalizes fermion pairs of relative angular momentum one. At filling $1/3$, Laughlin's wavefunction is its unique zero-energy ground state. Fix $\ell_B = B = 1$ in symmetric gauge $\mathbf{A}(x_1, x_2) = \frac{1}{2}(-x_2, x_1)$ on $\mathbb{R}^2 \cong \mathbb{C}$ ($z = x_1 + ix_2$). The planar lowest Landau level is the Bargmann--Fock subspace
+\[
+\mathcal{H}_{\mathrm{LLL}} := \bigl\{ f(z) e^{-|z|^2/4} \in L^2(\mathbb{R}^2, d^2x) : f \text{ entire} \bigr\} \subset L^2(\mathbb{R}^2),
+\]
+with orthonormal basis $\phi_j(z) = \frac{z^j}{\sqrt{2\pi\,2^j j!}} e^{-|z|^2/4}$ ($j \ge 0$), orthogonal Bergman projector
+\begin{align*}
+\Pi(z, w) &= \sum_{j=0}^\infty \phi_j(z)\overline{\phi_j(w)} = \frac{1}{2\pi}\exp\!\left(-\frac{|z-w|^2}{4} - \frac{i}{2}(x_1 y_2 - x_2 y_1)\right),
+\end{align*}
+and normalized coherent states $k_w^{(\infty)}(z) := \sqrt{2\pi}\,\Pi(z, w)$. Inner products $\langle \psi, \eta \rangle$ are conjugate-linear in the first slot and linear in the second. Write $\mathcal{A}_{\mathrm{LLL}} := \mathrm{CAR}(\mathcal{H}_{\mathrm{LLL}})$ for the unital $C^*$-algebra generated by $\{c(f) : f \in \mathcal{H}_{\mathrm{LLL}}\}$ ($f \mapsto c(f)$ conjugate-linear), with $\{c(f), c(g)\} = 0$ and $\{c(f), c^*(g)\} = \langle f, g \rangle I$. Let $\gamma_\theta \in \mathrm{Aut}(\mathcal{A}_{\mathrm{LLL}})$ be the global $U(1)$ gauge action $\gamma_\theta(c(f)) = e^{-i\theta} c(f)$, and write $\mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}} \subset \mathcal{A}_{\mathrm{LLL}}$ for its fixed-point (neutral) subalgebra.
+
+For each $N \ge 2$ and $q = 3(N-1)$, let $S_q$ be the round sphere of radius $R_q = \sqrt{q/2}$ and area $2\pi q$, with one-particle LLL $U_q = \mathrm{Sym}^q(\mathbb{C}^2)$ and axis basis $e_j^{(q)} = \binom{q}{j}^{1/2} z_0^{q-j} z_1^j$ \cite[\S{}1.1, \S{}2.1]{OAI26b}. On $\mathcal{F}_q = \bigoplus_{n=0}^{q+1} \bigwedge^n U_q$ with number operator $\mathcal{N}$, let $H_q = \bigoplus_n \sum_{i<j} P_{ij}^{(1)}$ be Haldane's $V_1$ pair Hamiltonian. Fix a bounded Borel representative $\varphi : \mathbb{R}^2 \to [-1, 1]$. Pull $\varphi$ back to $S_q$ via the area-preserving Lambert chart $\Phi_q$ (Section~2.2) by setting $\varphi_q := \varphi \circ \Phi_q$ ($\varphi_q(\mathrm{south}) = 0$) and $H_q(\lambda, \varphi_q) = H_q + \lambda d\Gamma(T_q(\varphi_q))$. Let $\lambda_* \in (0, 1]$, $\Delta_* = 1/50$, and $N_*$ be the stability constants of \cite[Theorem 1.1, \S{}8.2]{OAI26b}, and let $\mu_0, a, g, C_{\mathrm{num}}$ be the Fock-coercivity constants of \cite[Proposition 7.4]{OAI26b}, where $H_q + \mu_0(N - \mathcal{N}) \ge a(H_q + |N - \mathcal{N}|) \ge g(I - P_{L,N})$.
+
+On $\mathbb{R}^2$, the Haldane $V_1$ interaction density and bounded scalar disorder density are
+\begin{gather*}
+h_z(\lambda, \varphi) := h_z^{(0)} + \lambda V_z^{(\infty)}(\varphi), \qquad h_z^{(0)} := \frac{1}{\pi} B\bigl(W_z^{\otimes 2} v_0^{(\infty)}\bigr)^* B\bigl(W_z^{\otimes 2} v_0^{(\infty)}\bigr), \\
+V_z^{(\infty)}(\varphi) := \frac{1}{2\pi}\varphi(z)\,c^*(k_z^{(\infty)}) c(k_z^{(\infty)}),
+\end{gather*}
+where $v_0^{(\infty)} = \phi_0 \wedge \phi_1$, $B(f_1 \wedge f_2) := c(f_2)c(f_1)$ is the two-body annihilator, and $W_z$ is the magnetic translation unitary (Section~2.1). From $h_z(\lambda, \varphi)$, we construct the planar dynamics $\tau_t^{(\lambda,\varphi)}$ and closed derivation $\overline{\delta}_{\lambda,\varphi}$. We also define the grand-canonical dynamics $\tau_t^{(\lambda,\varphi;\mu')} := \tau_t^{(\lambda,\varphi)} \circ \gamma_{-\mu' t}$ with generator $\overline{\delta}_{\lambda,\varphi}^{(\mu')}$, the closure of $\delta_{\lambda,\varphi} - i\mu'\delta_{\mathcal{N}}$ on $\mathcal{A}_{\mathrm{rloc}}$ (Section~3.1). Here $\delta_{\mathcal{N}} = [\mathcal{N}, \cdot]$ obeys $\gamma_\theta(A) = e^{i\theta\delta_{\mathcal{N}}}(A)$ and $\delta_{\mathcal{N}}(c(f)) = -c(f)$; thus $\tau_t^{(\lambda,\varphi;\mu')}$ implements $H - \mu'\mathcal{N}$.
+
+Normalized ground vectors are understood up to phase. We write $\mathcal{A}_{\mathrm{rloc}} \subset \mathcal{A}_{\mathrm{LLL}}$ for the dense subalgebra of rapidly local observables with seminorms $\|\cdot\|_{x,D}$ (Section~2.3). Our main results are the following four theorems.
+
+\begin{theorem}[{Planar Thermodynamic Limit, Uniform Bulk GNS Gap, Purity, and Super-Polynomial Clustering}]
+For every bounded Borel real disorder potential $\varphi : \mathbb{R}^2 \to [-1, 1]$ and every $\lambda \in [-\lambda_*, \lambda_*]$:
+\begin{enumerate}
+\item (Full-sequence thermodynamic limit and symmetries.) Under the north-pole isometric embedding $J_q : U_q \hookrightarrow \mathcal{H}_{\mathrm{LLL}}$, $J_q(e_j^{(q)}) = \phi_j$ (extending $\omega_{N,\lambda,\varphi_q}$ by the Fock vacuum on $U_q^\perp$), the unperturbed spherical Laughlin states $\omega_{N,0}$ converge weak-$*$ as a full sequence ($N \to \infty$) to a state $\omega_0$ on $\mathcal{A}_{\mathrm{LLL}}$. The limit $\omega_0$ is gauge-, rotation-, and magnetic-translation-invariant, with one-particle reduced density matrix $\gamma_{\omega_0} = \frac{1}{3}\Pi$ and $|\omega_{N,0}(A) - \omega_0(A)| \le C\|A\|_{0, D_0}/N$ for all $A \in \mathcal{A}_{\mathrm{rloc}}$. In addition, the finite-sphere spectral flows $\alpha_{q,\lambda,\varphi_q}$ converge strongly in norm to a number-preserving, rapidly local $*$-automorphism $\alpha_{\lambda,\varphi} \in \mathrm{Aut}(\mathcal{A}_{\mathrm{LLL}})$, and the perturbed ground states converge weak-$*$ as a full sequence to
+\[
+\omega_{\lambda,\varphi} := \omega_0 \circ \alpha_{\lambda,\varphi} = \lim_{N \to \infty} \omega_{N,\lambda,\varphi_q} \qquad \text{on } \mathcal{A}_{\mathrm{LLL}}.
+\]
+\item (Uniform bulk GNS spectral gap and purity.) The state $\omega_{\lambda,\varphi}$ is pure on $\mathcal{A}_{\mathrm{LLL}}$ and on $\mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$. On $\mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$, it is a gapped GNS ground state of $\overline{\delta}_{\lambda,\varphi}$ with spectral gap at least $\Delta_* = 1/50$ (at least $1/25$ at $\lambda = 0$). On $\mathcal{A}_{\mathrm{LLL}}$, it is a gapped GNS ground state of $\overline{\delta}_{\lambda,\varphi}^{(\mu_0)}$ with grand-canonical gap at least $\Delta_{\mathrm{GC}}(\mu_0) := \min(\Delta_*,\, \frac{3}{4}a) \ge \Delta_{\mathrm{Fock}} := 3g/4 > 0$ (Theorem~1.4(1)).
+\item (Uniform super-polynomial bulk clustering.) Given any $D > 0$, there exist $C_D < \infty$ and $D' = D'(D)$, independent of $\lambda, \varphi, x, y$, such that all rapidly local $A, B \in \mathcal{A}_{\mathrm{rloc}}$ centered at $x, y \in \mathbb{R}^2$ satisfy
+\[
+\bigl|\omega_{\lambda,\varphi}(AB) - \omega_{\lambda,\varphi}(A)\omega_{\lambda,\varphi}(B)\bigr| \le C_D \|A\|_{x, D'} \|B\|_{y, D'} (1 + |x - y|)^{-D}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[{Exact Quantization of Fractional Hall Conductance $\sigma_H = 1/3$ Across the Disordered Plateau}]
+Let $\varphi : \mathbb{R}^2 \to [-1, 1]$ be bounded Borel and take $\lambda \in [-\lambda_*, \lambda_*]$. Write $C_{(0,0)} := [\Pi \mathbf{1}_{\{x_1 \ge 0\}} \Pi,\, \Pi \mathbf{1}_{\{x_2 \ge 0\}} \Pi] \in \mathcal{S}_1(\mathcal{H}_{\mathrm{LLL}})$ for the trace-class LLL half-plane commutator. Let $K_1(\lambda,\varphi)$ and $K_2(\lambda,\varphi)$ be the quasi-adiabatic boundary-current dressings along $\{x_1 = 0\}$ and $\{x_2 = 0\}$, constructed using any smooth odd filter $F$ with $F(\omega) = -1/\omega$ on $|\omega| \ge \Delta_*$ and $F(\omega) = 0$ on $|\omega| \le \Delta_*/2$ (Section 4.2). Then:
+\begin{enumerate}
+\item The commutator $[K_1(\lambda,\varphi), K_2(\lambda,\varphi)]$ converges absolutely in operator norm and in each rapid-locality seminorm $\|\cdot\|_{0, D}$. Hence the continuum LLL many-body Kubo Hall conductance observable
+\[
+\Sigma(\lambda, \varphi) := +2\pi i\Bigl(d\Gamma(C_{(0,0)}) - \bigl[K_1(\lambda,\varphi),\, K_2(\lambda,\varphi)\bigr]\Bigr) \in \mathcal{A}_{\mathrm{rloc}} \cap \mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}
+\]
+is bounded, neutral, Hermitian, and rapidly local at the origin. Its expectation value $\sigma_H(\omega_{\lambda,\varphi}) := \omega_{\lambda,\varphi}(\Sigma(\lambda,\varphi))$ does not depend on the choice of $F$ on $(-\Delta_*, \Delta_*)$. It agrees with the corner-localized static adiabatic linear-response Hall conductance obtained by sending the step-potential box size $M \to \infty$ first and the current-segment length $R_2 \to \infty$ second (Proposition 4.5(3)).
+\item Across the entire disordered plateau, the Hall conductance takes the exact Laughlin value (in units of $e^2/h$):
+\[
+\sigma_H(\omega_{\lambda,\varphi}) = \frac{1}{3} \qquad \forall\, |\lambda| \le \lambda_*,\quad \forall\, \text{bounded Borel } \varphi : \mathbb{R}^2 \to [-1, 1].
+\]
+\end{enumerate}
+\end{theorem}
+Since $\Sigma(\lambda,\varphi)$ is gauge-invariant and $\omega_{\lambda,\varphi}$ does not depend on $\mu' \in (\mu_-, \mu_+)$ by Theorem~1.4(3), we have $\sigma_H = 1/3$ across the entire plateau $[-\lambda_*, \lambda_*] \times (\mu_-, \mu_+)$ in Figure~\ref{fig:landscape}(b).
+
+\begin{theorem}[{Exact Fractional Quasihole Charge $-e/3$ and Disorder-Stable Screening}]
+Fix any integer $k \ge 1$. For each $N \ge N_*$, let $q = 3(N-1) + k$ and let $\Psi_{N,k}^{\mathrm{qh}} \in Z_{N,q} = \ker H_{N,q}$ be the unique normalized $k$-quasihole Laughlin vector pinned at the north pole (the unique normalized zero mode of $H_{N,q} + \sum_{j=0}^{k-1} c_j^{(q)*} c_j^{(q)}$). Then the spherical $k$-quasihole states converge weak-$*$ as a full sequence to a pure limit state $\omega_0^{(k)}$ on $\mathcal{A}_{\mathrm{LLL}}$ (a zero-energy ground state of the clean planar dynamics $\delta_{0,0}$ with north-pole pinning $W_k = \sum_{j=0}^{k-1} c_j^* c_j$), and for every bounded Borel $\varphi : \mathbb{R}^2 \to [-1, 1]$ and $|\lambda| \le \lambda_*$, the disorder-transported $k$-quasihole state $\omega_{\lambda,\varphi}^{(k)} := \omega_0^{(k)} \circ \alpha_{\lambda,\varphi}$ (which satisfies $\omega_{\lambda,\varphi}^{(k)}(\alpha_{\lambda,\varphi}^{-1}(W_k)) = 0$) satisfies:
+\begin{enumerate}
+\item (Quantitative local screening.) For every neutral slot-supported observable $A \in \mathcal{A}_{\mathrm{slot}}(B_r(x))$ with $\|A\| \le 1$ ($r \ge 2$, $R = |x| \ge 4r$), its physical vacuum compression $O = C_{\mathrm{phys}}(A) = \Gamma(S_\infty)^* A \Gamma(S_\infty) \in \mathcal{A}_{\mathrm{LLL}}$ obeys
+\[
+\bigl|\omega_0^{(k)}(O) - \omega_0(O)\bigr| \le \frac{C_k(1 + r)^8}{R^2}, \qquad \bigl|\omega_{\lambda,\varphi}^{(k)}(O) - \omega_{\lambda,\varphi}(O)\bigr| \le \frac{C_k'(1 + r)^8}{R^2},
+\]
+uniformly in $x$, $\varphi$, and $\lambda$. The identical $O(R^{-2})$ screening bound holds for every neutral rapidly local observable $O \in \mathcal{A}_{\mathrm{rloc}}$ centered at $x$ (with constant proportional to $\|O\|_{x, 12}$).
+\item (Exact fractional charge $-k/3$, in particular $-e/3$ for $k = 1$.) Letting $N_{B_R} := d\Gamma(\Pi \mathbf{1}_{B_R(0)} \Pi) \in \mathcal{A}_{\mathrm{LLL}}$ be the LLL-projected particle number operator on the disk $B_R(0)$, one has for every $k \ge 1$, $\|\varphi\|_\infty \le 1$, and $|\lambda| \le \lambda_*$,
+\[
+\left|\omega_0^{(k)}(N_{B_R}) - \omega_0(N_{B_R}) + \frac{k}{3}\right| \le \frac{C_k''}{R^{1/2}}, \qquad \left|\omega_{\lambda,\varphi}^{(k)}(N_{B_R}) - \omega_{\lambda,\varphi}(N_{B_R}) + \frac{k}{3}\right| \le \frac{C_k'''}{R^{1/2}},
+\]
+and hence the integrated excess charge is identically quantized:
+\[
+\Delta Q^{(k)}(\lambda, \varphi) := \lim_{R \to \infty} \Bigl(\omega_{\lambda,\varphi}^{(k)}(N_{B_R}) - \omega_{\lambda,\varphi}(N_{B_R})\Bigr) = -\frac{k}{3}, \qquad \Delta Q^{(1)}(\lambda, \varphi) = -\frac{1}{3}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[{Grand-Canonical Bulk Incompressibility $\kappa = 0$ and Open Chemical-Potential Plateau}]
+Set $\mu_- := \mu_0 - \frac{3}{4}a$ and $\mu_+ := \mu_0 + \frac{3}{4}a$ (so $0 < \frac{1}{4}\mu_0 \le \mu_- < \mu_+$). For every bounded Borel $\varphi : \mathbb{R}^2 \to [-1, 1]$ and every $|\lambda| \le \lambda_*$:
+\begin{enumerate}
+\item (Uniform grand-canonical Fock gap and charge gap.) Fix $N \ge N_*$ ($q = 3(N-1)$) and $\mu' \in (\mu_-, \mu_+)$. On all of $\mathcal{F}_q$, the $N$-particle perturbed Laughlin vector $\Omega_{N,\lambda,\varphi_q}$ is the unique ground state of the grand-canonical Fock Hamiltonian $K_q(\lambda, \varphi_q, \mu') := H_q(\lambda, \varphi_q) - \mu'\mathcal{N}$, with uniform gap $\Delta_{\mathrm{GC}}(\mu') \ge \min(\Delta_*,\, \frac{3}{4}a - |\mu' - \mu_0|) > 0$. Writing $E_0^{(n)}(\lambda, \varphi_q) := \inf\operatorname{Spec}(H_q(\lambda, \varphi_q)|_{\bigwedge^n U_q})$, one also has
+\[
+E_0^{(n)}(\lambda, \varphi_q) - E_0^{(N)}(\lambda, \varphi_q) - \mu_0(n - N) \ge \frac{3}{4}a\,|n - N| \qquad (0 \le n \le q + 1),
+\]
+so we obtain a uniform positive bulk charge gap (incompressibility gap)
+\[
+\Delta_c(N, \lambda, \varphi_q) := E_0^{(N+1)}(\lambda, \varphi_q) + E_0^{(N-1)}(\lambda, \varphi_q) - 2 E_0^{(N)}(\lambda, \varphi_q) \ge \frac{3}{2}a > 0.
+\]
+\item (Exact zero bulk compressibility $\kappa = 0$.) The finite-volume grand-canonical pressure $p_N(\mu', \lambda, \varphi_q) := -\frac{1}{2\pi q}\inf\operatorname{Spec}_{\mathcal{F}_q}(H_q(\lambda, \varphi_q) - \mu'\mathcal{N})$ satisfies the exact affine increment identity
+\[
+p_N(\mu', \lambda, \varphi_q) - p_N(\mu_0, \lambda, \varphi_q) = \frac{N}{6\pi(N-1)}(\mu' - \mu_0) \qquad \forall\,\mu' \in (\mu_-, \mu_+),
+\]
+so the thermodynamic pressure increment $\Delta p(\mu', \lambda, \varphi) := \lim_{N\to\infty}(p_N(\mu', \lambda, \varphi_q) - p_N(\mu_0, \lambda, \varphi_q))$ exists uniformly on $(\mu_-, \mu_+)$ (without requiring spatial ergodicity of $\varphi$ or convergence of absolute pressure) and equals $\frac{1}{6\pi}(\mu' - \mu_0)$. Thus the bulk particle density $\bar{\rho}(\mu', \lambda, \varphi) := \frac{\partial \Delta p}{\partial \mu'} \equiv \frac{1}{6\pi}$ is constant and the bulk compressibility vanishes identically:
+\[
+\kappa(\mu', \lambda, \varphi) := \frac{\partial \bar{\rho}}{\partial \mu'} = 0 \qquad \forall\,\mu' \in (\mu_-, \mu_+),\quad |\lambda| \le \lambda_*,\quad \|\varphi\|_\infty \le 1.
+\]
+\item (Infinite-volume grand-canonical plateau.) On $\mathcal{A}_{\mathrm{LLL}}$, for every $\mu' \in (\mu_-, \mu_+)$, $\omega_{\lambda,\varphi}$ is independent of $\mu'$ and is a pure gapped GNS ground state of $\overline{\delta}_{\lambda,\varphi}^{(\mu')}$ across all charge sectors with uniform GNS gap $\ge \Delta_{\mathrm{GC}}(\mu') > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Finite-sphere $k = 3$ consistency check]
+For $k = 3$ and flux $q = 3(N-1) + 3 = 3N$, both clean spherical states $\Psi_{N,3}^{\mathrm{qh}}$ and $\Psi_{L, N+1}$ reside on the identical sphere $S_{3N}$ with total global particle-number difference $N - (N+1) = -1$, consistent with the planar charge $\Delta Q^{(3)}(0, 0) = -1$ established in Theorem 1.3(2).
+\end{remark}
+
+\subsection{Key Ideas of the Proofs}
+
+\emph{Thermodynamic limit, purity, and clustering (Sections~2--3).} From the $h = 0$ northern comparison \cite[Lemma 5.4]{OAI26b}, we obtain $|\omega_{N+1,0}(A) - \omega_{N,0}(A)| = O(N^{-2})$ and full-sequence convergence $\omega_{N,0} \to \omega_0$. By Schur's lemma, we have $\gamma_{\omega_0} = \frac{1}{3}\Pi$. From the transferred gap, we deduce purity by Schwarz reflection and clustering via a Cauchy--Gaussian filter.
+
+\emph{Hall quantization, quasiholes, and incompressibility (Sections~4--6).} Projected half-plane charges do not commute: their corner commutator $C_{(0,0)}$ obeys $+2\pi i\operatorname{Tr}(C_{(0,0)}) = +1$, so $\Sigma = +2\pi i(d\Gamma(C_{(0,0)}) - [K_1, K_2])$. Using staggered boxes, we push the second corner to infinity and cancel disorder (Theorem~4.7). Averaging over $[-L,L]^2$, we show $\omega_0([K_1, K_2]) = O(L^{-2}) \to 0$ (Theorem~4.10) and obtain $\sigma_H = 1/3$. Threading one flux quantum shifts orbitals $j \mapsto j+1$ (a radial shift $\Delta r \approx 1/R$ at $R \approx \sqrt{2j}$); via isometric dilation (Lemma~5.2), we prove $O(R^{-2})$ screening and excess charge $-1/3$. From Fock coercivity, we deduce $\kappa \equiv 0$ on $(\mu_-, \mu_+)$. We prove the core steps inline in Sections~2--6 and place spherical preliminaries and technical estimates in Appendices~A--D.
+
+
+\section{Planar LLL Geometry and Spherical Embeddings}
+
+\subsection{Magnetic Translations and the Planar Haldane \texorpdfstring{$V_1$}{V1} Coherent-Orbit Resolution}
+
+In symmetric gauge $\mathbf{A}(x_1, x_2) = \frac{1}{2}(-x_2, x_1)$, we have $D_1 + iD_2 = -2i(\partial_{\bar{z}} + z/4)$ and $\mathcal{H}_{\mathrm{LLL}} = \ker(D_1 + iD_2)$. The Fock--Bargmann basis
+\begin{equation*}
+\phi_j(z) = \frac{z^j}{\sqrt{2\pi\,2^j j!}}\,e^{-|z|^2/4}, \qquad j \ge 0, \tag{2.1}
+\end{equation*}
+gives the Bergman kernel $\Pi(z, w)$ of Section~1.2 and normalized coherent states
+\begin{equation*}
+k_w^{(\infty)}(z) := \sqrt{2\pi}\,\Pi(z, w) = \sum_{j=0}^\infty \frac{(\bar{w}/\sqrt{2})^j}{\sqrt{j!}}\,e^{-|w|^2/4}\,\phi_j(z), \tag{2.2}
+\end{equation*}
+satisfying $\langle k_w^{(\infty)}, \psi \rangle = \sqrt{2\pi}\,\psi(w)$ for $\psi \in \mathcal{H}_{\mathrm{LLL}}$ and the identity resolution
+\[
+\frac{1}{2\pi}\int_{\mathbb{R}^2} |k_w^{(\infty)}\rangle\langle k_w^{(\infty)}|\,d^2w = \Pi, \qquad T_{\mathbb{R}^2}(\varphi) := (\Pi M_\varphi \Pi)|_{\mathcal{H}_{\mathrm{LLL}}} = \frac{1}{2\pi}\int_{\mathbb{R}^2} \varphi(w)|k_w^{(\infty)}\rangle\langle k_w^{(\infty)}|\,d^2w
+\]
+for every $\varphi \in L^\infty(\mathbb{R}^2; \mathbb{R})$.
+
+For each $a \in \mathbb{C} \cong \mathbb{R}^2$, the magnetic translation unitary $W_a \in \mathcal{U}(\mathcal{H}_{\mathrm{LLL}})$ defined by
+\begin{equation*}
+(W_a \psi)(z) := e^{\frac{1}{4}(z\bar{a} - \bar{z} a)}\,\psi(z - a) \tag{2.3}
+\end{equation*}
+preserves $\mathcal{H}_{\mathrm{LLL}}$ and satisfies
+\begin{equation*}
+\begin{gathered}
+W_a W_b = e^{\frac{1}{4}(\bar{a}b - a\bar{b})} W_{a+b} = e^{+\frac{i}{2}(a_1 b_2 - a_2 b_1)} W_{a+b}, \\
+W_a k_w^{(\infty)} = e^{\frac{1}{4}(\bar{a}w - a\bar{w})} k_{w+a}^{(\infty)}, \qquad W_a^* T_{\mathbb{R}^2}(\varphi) W_a = T_{\mathbb{R}^2}(\varphi(\cdot + a)).
+\end{gathered} \tag{2.4}
+\end{equation*}
+Hence $W_a \phi_0 = k_a^{(\infty)}$. In addition, $a \mapsto W_a$ is irreducible on $\mathcal{H}_{\mathrm{LLL}}$: any $A \in \mathcal{B}(\mathcal{H}_{\mathrm{LLL}})$ commuting with all $W_a$ commutes with $b^\dagger = \frac{1}{\sqrt{2}}z$ and $b = \sqrt{2}(\partial_z + \frac{1}{4}\bar{z})$, so $A = c\Pi$.
+
+On $\bigwedge^2 \mathcal{H}_{\mathrm{LLL}}$ (basis $\phi_i \wedge \phi_j$, $0 \le i < j$), pass to center-of-mass and relative coordinates $Z = (z_1 + z_2)/\sqrt{2}$, $\zeta = (z_1 - z_2)/\sqrt{2}$. The relative-angular-momentum-one subspace $V_\infty \subset \bigwedge^2 \mathcal{H}_{\mathrm{LLL}}$ has orthonormal basis $\{v_{b-1}^{(\infty)}\}_{b \ge 1}$:
+\begin{equation*}
+v_{b-1}^{(\infty)}(z_1, z_2) := -\phi_{b-1}(Z)\phi_1(\zeta) = \sum_{\substack{0 \le i < j \\ i + j = b}} v_{b-1}^{(\infty)}(i, j)\,\phi_i \wedge \phi_j, \qquad v_{b-1}^{(\infty)}(i, j) = (j - i)\sqrt{\frac{(b-1)!}{2^{b-1} i! j!}}. \tag{2.5}
+\end{equation*}
+Matching coefficients in the normalized wedge basis yields (2.5) with sign $(j-i) > 0$, agreeing with \cite[(2.5)]{OAI26b}. We record the short binomial calculation in Appendix~B.
+
+\begin{lemma}[{Planar Haldane $V_1$ Coherent-Orbit Resolution}]
+Let $v_0^{(\infty)} = \phi_0 \wedge \phi_1 \in V_\infty$, and let $P^{(1)} := \Pi_{V_\infty} = \sum_{p=0}^\infty |v_p^{(\infty)}\rangle\langle v_p^{(\infty)}|$ denote the orthogonal projection onto $V_\infty \subset \bigwedge^2 \mathcal{H}_{\mathrm{LLL}}$. Then
+\begin{equation*}
+P^{(1)} = \frac{1}{\pi}\int_{\mathbb{R}^2} \bigl|W_a^{\otimes 2} v_0^{(\infty)}\bigr\rangle\bigl\langle W_a^{\otimes 2} v_0^{(\infty)}\bigr|\,d^2a. \tag{2.6}
+\end{equation*}
+In particular, $W_a^{\otimes 2} P^{(1)} (W_a^{\otimes 2})^* = P^{(1)}$ for every $a \in \mathbb{R}^2$, and $P^{(1)} = \Pi_{\mathrm{CM}} \otimes |\phi_1(\zeta)\rangle\langle\phi_1(\zeta)|$ commutes with every operator on $\mathcal{H}_{\mathrm{LLL}}(Z)$, i.e., of the form $(\Pi_{\mathrm{CM}} A \Pi_{\mathrm{CM}}) \otimes I_\zeta$.
+\end{lemma}
+
+In coordinates $(Z, \zeta)$, $W_a^{\otimes 2}v_0^{(\infty)}(z_1, z_2) = -(W_{\sqrt{2}a}\phi_0)(Z)\phi_1(\zeta)$, so the coherent-state identity resolution in $Z$ gives (2.6); see Appendix~B.
+
+\subsection{Isometric Spherical-to-Planar Embedding and Curvature Estimates}
+
+For each integer $q \ge 1$, define the canonical one-particle isometric embedding
+\begin{equation*}
+J_q : U_q \hookrightarrow \mathcal{H}_{\mathrm{LLL}}, \qquad J_q\bigl(e_j^{(q)}\bigr) := \phi_j \qquad (0 \le j \le q), \tag{2.7}
+\end{equation*}
+and the area-preserving Lambert azimuthal chart centered at the north pole:
+\begin{equation*}
+\Phi_q : S_q \setminus \{\mathrm{south}\} \to D(\sqrt{2q}), \qquad \Phi_q(\theta, \phi) := \sqrt{2m}\,e^{i\phi}, \quad m = q\sin^2(\theta/2). \tag{2.8}
+\end{equation*}
+Since $r = |z| = \sqrt{2m}$, one has $d^2z = r\,dr\,d\phi = dm\,d\phi = dA_{S_q}$ identically, and on the northern third $m \le q/3$, the spherical geodesic metric $d_{S_q}$ and Euclidean distance satisfy the two-sided distortion bound
+\begin{equation*}
+\left(1 - \frac{C R^2}{q}\right)|\Phi_q(x) - \Phi_q(y)| \le d_{S_q}(x, y) \le \left(1 + \frac{C R^2}{q}\right)|\Phi_q(x) - \Phi_q(y)| \tag{2.9}
+\end{equation*}
+for $x, y \in \Phi_q^{-1}(B_R(0))$ ($R^2 \le 2q/3$). For $x = \Phi_q^{-1}(z)$ with $z = \sqrt{2m}\,e^{i\phi}$, fix the spherical coherent state $k_x^{(q)} \in U_q$ by
+\begin{equation*}
+\bigl\langle e_j^{(q)}, k_x^{(q)} \bigr\rangle = e^{-ij\phi}\,p_{q,m}(j)^{1/2}, \qquad p_{q,m}(j) := \binom{q}{j}\left(\frac{m}{q}\right)^j\left(1 - \frac{m}{q}\right)^{q-j}, \tag{2.10}
+\end{equation*}
+matching \cite[(2.1)]{OAI26b} and aligned with (2.2), where $\langle \phi_j, k_z^{(\infty)} \rangle = e^{-ij\phi} p_{\infty,m}(j)^{1/2}$ with $p_{\infty,m}(j) = \frac{m^j}{j!} e^{-m}$.
+
+\begin{lemma}[{Spherical-to-Planar Curvature Bounds}]
+Under the isometric embedding $J_q : U_q \hookrightarrow \mathcal{H}_{\mathrm{LLL}}$ of (2.7):
+\begin{enumerate}
+\item (Coherent-state convergence.) For every $z \in D(\sqrt{2q})$ with $x = \Phi_q^{-1}(z)$,
+\begin{equation*}
+\bigl\| J_q k_x^{(q)} - k_z^{(\infty)} \bigr\|_2 \le \frac{|z|^2}{\sqrt{2q}}. \tag{2.11}
+\end{equation*}
+\item (Pair-vector convergence.) For every $1 \le b \le q^{1/3}$ and $q \ge 8$, the spherical $V_1$ pair basis vector $v_{b-1}^{(q)} \in \bigwedge^2 U_q$ of \cite[(2.5)]{OAI26b} satisfies
+\begin{equation*}
+\bigl\| J_q^{\wedge 2} v_{b-1}^{(q)} - v_{b-1}^{(\infty)} \bigr\|_2 \le \frac{2 b^2}{q}. \tag{2.12}
+\end{equation*}
+\item (Strong convergence of $SU(2)$ rotations to magnetic translations.) For every $a \in \mathbb{C}$ and $q > |a|^2/2$, set $\zeta_q := a/\sqrt{2q}$, $c_q := \sqrt{1 - |\zeta_q|^2}$, and let $g_{q,a} := \begin{pmatrix} c_q & \bar{\zeta}_q \\ -\zeta_q & c_q \end{pmatrix} \in SU(2)$ act on $U_q$ by $(U_q(g_{q,a}) P)(z_0, z_1) = P(c_q z_0 + \bar{\zeta}_q z_1, -\zeta_q z_0 + c_q z_1)$. Then for every fixed $j \ge 0$,
+\begin{equation*}
+\lim_{q \to \infty} \bigl\| J_q U_q(g_{q,a}) e_j^{(q)} - W_a \phi_j \bigr\|_2 = 0. \tag{2.13}
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+We prove Lemma~2.2 in Appendix~B via binomial--Poisson total variation, pair-ratio expansion, and weak-to-strong convergence.
+
+\subsection{Planar LLL CAR Algebra and Localized Parseval Frame}
+
+Because the LLL has nonzero Chern number, no exponentially localized orthonormal Wannier basis exists (Balian--Low obstruction), so we work with an overcomplete Parseval frame. Let $B(a) \in \mathcal{A}_{\mathrm{LLL}}$ be the conjugate-linear $k$-body annihilator ($B(f_1 \wedge \cdots \wedge f_k) = c(f_k)\cdots c(f_1)$, extended by norm closure to admissible kernels such as $v_{b-1}^{(\infty)}$ and $W_z^{\otimes 2}v_0^{(\infty)}$). Under $J_q$, $\mathcal{A}_q := \mathrm{CAR}(U_q)$ embeds into $\mathcal{A}_{\mathrm{LLL}}$ with norm-dense union $\mathcal{A}_{\mathrm{fin}} = \bigcup_{q \ge 1}\mathcal{A}_q$. For $\gamma_\pi$-homogeneous $A, B$ of parities $\epsilon_A, \epsilon_B \in \{0, 1\}$, set $[A, B]_{\mathrm{gr}} := AB - (-1)^{\epsilon_A\epsilon_B}BA$.
+
+As detailed in Appendix~B (following \cite[\S{}3.1]{OAI26b}; see also \cite{BDN24}), smooth radial-angular windows build a planar Parseval frame $\{z_x^{(\infty)}\}_{x \in \Lambda_\infty}$ with quadratic slot density $\#\{x \in \Lambda_\infty : |x - y| \le r\} \le C(1+r)^2$ that matches the northern spherical frame atoms identically ($J_q(z_x^{(q)}) = z_x^{(\infty)}$ for $|x| \le \sqrt{2q/3}$). Let $\mathcal{A}_{\mathrm{slot}} := \mathrm{CAR}(\ell^2(\Lambda_\infty))$, let $\iota_\infty : \mathcal{A}_{\mathrm{LLL}} \hookrightarrow \mathcal{A}_{\mathrm{slot}}$ be induced by $(S_\infty \psi)_x = \langle z_x^{(\infty)}, \psi \rangle$, and let $C_{\mathrm{phys}}(A) := \Gamma(S_\infty)^* A \Gamma(S_\infty)$ be its vacuum compression. For $A \in \mathcal{A}_{\mathrm{LLL}}$, $x \in \mathbb{R}^2$, and $l > 0$, define
+\begin{equation*}
+\|A\|_{x, l} := \|A\| + \sup_{r \ge 1} (1 + r)^l \inf_{A_r \in \mathcal{A}_{\mathrm{slot}}(B_r(x))} \|\iota_\infty(A) - A_r\|, \tag{2.14}
+\end{equation*}
+where $B_r(x) := \{y \in \Lambda_\infty : |y - x| \le r\}$, and set $\mathcal{A}_{\mathrm{rloc}} := \{A \in \mathcal{A}_{\mathrm{LLL}} : \|A\|_{x, l} < \infty\;\forall l > 0\}$.
+
+\begin{lemma}[{Planar Frame Localization and Rapid-Locality Calculus}]
+\begin{enumerate}
+\item For every $D > 0$ and $j \ge 0$, there exist $C_D, C_{D,j} < \infty$ such that for all $x \in \Lambda_\infty$ and $y \in \mathbb{R}^2$,
+\begin{equation*}
+\bigl|\langle z_x^{(\infty)}, k_y^{(\infty)} \rangle\bigr| \le C_D (1 + |x - y|)^{-D}, \qquad \bigl|\langle z_x^{(\infty)}, W_y \phi_j \rangle\bigr| \le C_{D,j} (1 + |x - y|)^{-D}. \tag{2.15}
+\end{equation*}
+Hence $\mathcal{A}_{\mathrm{fin}} \subset \mathcal{A}_{\mathrm{rloc}}$ and $\|c(W_y \phi_j)\|_{y, l} \le C_{l,j}$ uniformly in $y \in \mathbb{R}^2$.
+\item Products, adjoints, graded commutators, ball decompositions, and weighted interaction commutators obey the planar counterparts of \cite[(3.12), Lemma 3.4]{OAI26b}: for any strongly measurable rapidly local family $\{K_z\}_{z \in \mathbb{R}^2}$ with $\sup_z \|K_z\|_{z, l} \le C_l$ and any $A \in \mathcal{A}_{\mathrm{rloc}}$ centered at $x$, the integral $\int_{\mathbb{R}^2} [K_z, A]_{\mathrm{gr}}\,d^2z$ converges absolutely in norm and satisfies
+\begin{equation*}
+\left\|\int_{\mathbb{R}^2} [K_z, A]_{\mathrm{gr}}\,d^2z\right\|_{x, D} \le C'_D \|A\|_{x, D'}. \tag{2.16}
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+We transfer the northern frame bounds of \cite{OAI26b} to $\Lambda_\infty$ via (B.3)--(B.4) in Appendix~B.
+
+
+\section{Planar Thermodynamic Limit, Gap, and Clustering}
+
+\subsection{Planar Lieb--Robinson Dynamics and Spherical-to-Planar Norm Convergence}
+
+To pass from finite spheres to the disordered plane without losing locality, we first construct the infinite-volume dynamics $\tau_t^{(\lambda,\varphi)}$ on $\mathcal{A}_{\mathrm{LLL}}$ and prove that the spherical Heisenberg evolutions converge to it in norm.
+
+For bounded Borel $\varphi : \mathbb{R}^2 \to [-1, 1]$ and $|\lambda| \le 1$, set $H_{\lambda,\varphi}^{(R)} := \int_{|z| \le R} h_z(\lambda, \varphi)\,d^2z$ and
+\begin{equation*}
+\delta_{\lambda,\varphi}(A) := i\int_{\mathbb{R}^2} [h_z(\lambda,\varphi), A]\,d^2z, \qquad \delta_{\lambda,\varphi}^{(\mu')}(A) := \delta_{\lambda,\varphi}(A) - i\mu'\,\delta_{\mathcal{N}}(A) \qquad (A \in \mathcal{A}_{\mathrm{rloc}}), \tag{3.1}
+\end{equation*}
+where $\delta_{\mathcal{N}} = [\mathcal{N}, \cdot]$ generates $\gamma_\theta$. By Lemma~2.3, $h_z(\lambda,\varphi)$ is neutral, even, Hermitian, and uniformly rapidly local at $z$. Embedding $H_q(\lambda,\varphi_q)$ into $\mathcal{A}_q \subset \mathcal{A}_{\mathrm{LLL}}$ via $J_q$, set $\kappa_q := \frac{q+1}{2\pi q}$ and $\tau_t^{(q,\lambda,\varphi_q)}(A) := e^{it H_q(\lambda,\varphi_q)} A e^{-it H_q(\lambda,\varphi_q)}$.
+
+\begin{theorem}[{Planar Lieb--Robinson Dynamics and Spherical-to-Planar Convergence}]
+Let $\varphi : \mathbb{R}^2 \to [-1, 1]$ be bounded Borel and $|\lambda| \le 1$.
+\begin{enumerate}
+\item For every $A \in \mathcal{A}_{\mathrm{LLL}}$ and $t \in \mathbb{R}$, the norm limit $\tau_t^{(\lambda,\varphi)}(A) := \lim_{R\to\infty} e^{it H_{\lambda,\varphi}^{(R)}} A e^{-it H_{\lambda,\varphi}^{(R)}}$ exists and defines a strongly continuous $*$-automorphism group preserving parity, $\mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$, and $\mathcal{A}_{\mathrm{rloc}}$, with uniform Lieb--Robinson bounds:
+\begin{equation*}
+\bigl\|\tau_t^{(\lambda,\varphi)}(A)\bigr\|_{x, D} \le C_D (1 + |t|)^{M_D} \|A\|_{x, D'} \qquad (\forall A \in \mathcal{A}_{\mathrm{rloc}}), \tag{3.2}
+\end{equation*}
+with $C_D, M_D, D'$ independent of $\lambda, \varphi, x, t$. In addition, $\mathcal{A}_{\mathrm{rloc}} \subset \operatorname{Dom}(\delta_{\mathcal{N}})$ with $\|\delta_{\mathcal{N}}(A)\| \le C\|A\|_{x, 4}$, $\mathcal{A}_{\mathrm{rloc}}$ is a core for the closed generator $\overline{\delta}_{\lambda,\varphi}$, and for any $\mu' \in \mathbb{R}$ the grand-canonical group $\tau_t^{(\lambda,\varphi;\mu')} := \tau_t^{(\lambda,\varphi)} \circ \gamma_{-\mu' t}$ has closed generator $\overline{\delta}_{\lambda,\varphi}^{(\mu')}$ with core $\mathcal{A}_{\mathrm{rloc}}$ and the same bound (3.2).
+\item For every $A \in \mathcal{A}_{\mathrm{fin}}$ and every $\mu' \in \mathbb{R}$,
+\begin{equation*}
+\begin{gathered}
+\lim_{q\to\infty} \bigl\|i[H_q(\lambda,\varphi_q), A] - \delta_{\lambda,\varphi}(A)\bigr\| = 0, \\
+\lim_{q\to\infty} \bigl\|i[H_q(\lambda,\varphi_q) + \mu'(N - \mathcal{N}), A] - \delta_{\lambda,\varphi}^{(\mu')}(A)\bigr\| = 0,
+\end{gathered} \tag{3.3}
+\end{equation*}
+and for every $A \in \mathcal{A}_{\mathrm{LLL}}$ and $T < \infty$,
+\begin{equation*}
+\lim_{q\to\infty} \sup_{|t| \le T,\, |s| \le 1} \bigl\|\tau_t^{(q, s, \varphi_q)}(A) - \tau_t^{(s, \varphi)}(A)\bigr\| = 0. \tag{3.4}
+\end{equation*}
+\end{enumerate}
+\end{theorem}
+
+We construct $\tau_t^{(\lambda,\varphi)}$ by finite-disk Cauchy estimates and prove (3.3)--(3.4) via a smooth row-window cutoff at $B_1 = \lfloor q^{1/6}\rfloor$ in Appendix~B.
+
+\subsection{Unified Smooth Spectral Filter and Planar Quasi-Adiabatic Spectral Flow}
+
+Using the uniform neutral gap $\Delta_* = 1/50$, we lift the finite-sphere spectral flow of \cite[\S{}8.2]{OAI26b} to a locality-preserving planar automorphism $\alpha_{\lambda,\varphi}$ that transports the clean planar state $\omega_0$ to the disordered state $\omega_{\lambda,\varphi}$.
+
+Fix a smooth odd real filter $F \in C^\infty(\mathbb{R}; \mathbb{R})$ as in \cite[(8.7)]{OAI26b} ($\Delta_* = 1/50$) with all-moments real odd time kernel $W \in L^1(\mathbb{R})$:
+\begin{equation*}
+F(\omega) = -\frac{1}{\omega} \;\;(|\omega| \ge \Delta_*), \qquad F(\omega) = 0 \;\;(|\omega| \le \Delta_*/2), \tag{3.5}
+\end{equation*}
+\begin{equation*}
+W(t) := \frac{i}{2\pi}\int_{\mathbb{R}} e^{-i\omega t} F(\omega)\,d\omega \in \mathbb{R}, \qquad \int_{\mathbb{R}} W(t) e^{i\omega t}\,dt = i F(\omega). \tag{3.6}
+\end{equation*}
+For $A \in \mathcal{A}_{\mathrm{LLL}}$ and $|s| \le \lambda_*$, the bounded linear quasi-adiabatic filter
+\begin{equation*}
+\mathcal{I}_{s,\varphi}(A) := \int_{\mathbb{R}} W(t)\,\tau_t^{(s,\varphi)}(A)\,dt \in \mathcal{A}_{\mathrm{LLL}} \tag{3.7}
+\end{equation*}
+preserves Hermiticity, parity, neutrality, and rapid locality uniformly in $|s| \le \lambda_*$ and $\|\varphi\|_\infty \le 1$ (by Theorem~3.1(1) and \cite[Lemma 3.7]{OAI26b}).
+
+On each sphere $S_q$, set $d_x^{(q)}(s) := \int_{\mathbb{R}} W(t)\,\tau_t^{(q,s,\varphi_q)}(V_x^{(q)})\,dt$ and $D_q(s) := \int_{S_q} d_x^{(q)}(s)\,dA(x)$. Then $Y_q(s) := -i D_q(s)$ matches \cite[(8.8)]{OAI26b} verbatim, and $U_q'(s) = -i D_q(s) U_q(s)$ ($U_q(0) = I$) induces
+\begin{equation*}
+\begin{gathered}
+\alpha_{q,s,\varphi_q}(A) := U_q(s)^* A U_q(s), \qquad \omega_{N,s,\varphi_q} = \omega_{N,0} \circ \alpha_{q,s,\varphi_q}, \\
+\frac{d}{ds}\alpha_{q,s,\varphi_q}(A) = \alpha_{q,s,\varphi_q}\bigl(i[D_q(s), A]\bigr).
+\end{gathered} \tag{3.8}
+\end{equation*}
+On the plane $\mathbb{R}^2$, set
+\begin{equation*}
+d_z(s,\varphi) := \mathcal{I}_{s,\varphi}\bigl(V_z^{(\infty)}(\varphi)\bigr) = \int_{\mathbb{R}} W(t)\,\tau_t^{(s,\varphi)}\bigl(V_z^{(\infty)}(\varphi)\bigr)\,dt \in \mathcal{A}_{\mathrm{rloc}}, \tag{3.9}
+\end{equation*}
+which is Hermitian, neutral, even, norm-continuous in $s$, and uniformly rapidly local at $z$ ($\|d_z(s,\varphi)\|_{z,l} \le C_l$ uniformly in $z, s, \varphi$).
+
+\begin{proposition}[{Planar Spectral Flow and Uniform Norm Convergence}]
+For every $\varphi \in L^\infty(\mathbb{R}^2; [-1, 1])$:
+\begin{enumerate}
+\item The rapidly local interaction density $d_z(s,\varphi)$ generates a unique strongly continuous family $\{\alpha_{s,\varphi}\}_{|s| \le \lambda_*}$ of $*$-automorphisms of $\mathcal{A}_{\mathrm{LLL}}$ ($\alpha_{0,\varphi} = \mathrm{id}$) obeying
+\begin{equation*}
+\frac{d}{ds}\alpha_{s,\varphi}(A) = \alpha_{s,\varphi}\!\left(i\int_{\mathbb{R}^2} [d_z(s,\varphi), A]\,d^2z\right) \qquad (\forall A \in \mathcal{A}_{\mathrm{rloc}}), \tag{3.10}
+\end{equation*}
+preserving parity, neutrality, and $\mathcal{A}_{\mathrm{rloc}}$ with uniform bounds $\|\alpha_{s,\varphi}^{\pm 1}(A)\|_{x, D} \le C_D \|A\|_{x, D'}$ uniformly in $|s| \le \lambda_*$ and $\|\varphi\|_\infty \le 1$.
+\item For every $A \in \mathcal{A}_{\mathrm{LLL}}$,
+\begin{equation*}
+\lim_{q \to \infty} \sup_{|s| \le \lambda_*} \bigl\|\alpha_{q,s,\varphi_q}(A) - \alpha_{s,\varphi}(A)\bigr\| = 0. \tag{3.11}
+\end{equation*}
+\end{enumerate}
+\end{proposition}
+
+In Appendix~B, we construct $\alpha_{s,\varphi}$ from planar Lieb--Robinson bounds and obtain (3.11) by dominated convergence at a fixed disk cutoff $R_0$.
+
+\subsection{Full-Sequence Uniqueness, Bulk GNS Gap, Purity, and Clustering}
+
+We combine the spherical-to-planar spectral flow with the $h = 0$ comparison \cite[Lemma 5.4]{OAI26b} (Appendix~A) to prove Theorem~1.1. The bound $|\omega_{N+1,0}(A) - \omega_{N,0}(A)| = O(N^{-2})$ ensures full-sequence convergence, and we obtain purity below from the transferred spectral gap.
+
+For $N \ge N_*$ ($q = 3(N-1)$), extend the unique ground state $\omega_{N,\lambda,\varphi_q}$ of $H_{N,q}(\lambda,\varphi_q)$ from $\mathcal{A}_q$ to $\mathcal{A}_{\mathrm{LLL}}$ by the Fock vacuum on $U_q^\perp$.
+
+\begin{proposition}[{Full-Sequence Uniqueness and Symmetries (Theorem 1.1(1))}]
+As $N \to \infty$, $\omega_{N,0} \xrightarrow{w^*} \omega_0$ as a full sequence with rate $O(\|A\|_{0,D_0}/N)$ on $\mathcal{A}_{\mathrm{rloc}}$; $\omega_0$ is gauge-, rotation-, and magnetic-translation-invariant with $\gamma_{\omega_0} = \frac{1}{3}\Pi$, and $\omega_{N,\lambda,\varphi_q} \xrightarrow{w^*} \omega_{\lambda,\varphi} := \omega_0 \circ \alpha_{\lambda,\varphi}$ for all $|\lambda| \le \lambda_*$, $\|\varphi\|_\infty \le 1$.
+\end{proposition}
+
+In Appendix~B, we sum \cite[Lemma 5.4]{OAI26b} at $h = 0$ over dyadic slot shells to prove Cauchy convergence and $\omega_{N,\lambda,\varphi_q} \to \omega_0 \circ \alpha_{\lambda,\varphi}$. By Lemma~2.2(3), $SU(2)$-invariance of $\Omega_{N,0}$ passes to magnetic-translation invariance of $\omega_0$. Thus $\gamma_{\omega_0}$ commutes with all $W_a$. By irreducibility and Schur's lemma, we have $\gamma_{\omega_0} = \nu\Pi$ with $\nu = \lim_{N\to\infty} \frac{N}{q+1} = \lim_{N\to\infty} \frac{N}{3N-2} = \frac{1}{3}$.
+
+\begin{proposition}[{Uniform Bulk GNS Gap and Purity (Theorem 1.1(2))}]
+For every $\varphi \in L^\infty(\mathbb{R}^2; [-1,1])$ and $|\lambda| \le \lambda_*$:
+\begin{enumerate}
+\item On $\mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$, $\omega_{\lambda,\varphi}$ is a gapped GNS ground state of $\overline{\delta}_{\lambda,\varphi}$ with spectral gap $\ge \Delta_* = 1/50$ ($\ge 1/25$ at $\lambda = 0$):
+\begin{equation*}
+-i\,\omega_{\lambda,\varphi}\bigl(A^*\delta_{\lambda,\varphi}(A)\bigr) \ge \Delta_*\Bigl(\omega_{\lambda,\varphi}(A^*A) - |\omega_{\lambda,\varphi}(A)|^2\Bigr) \qquad (\forall A \in \mathcal{A}_{\mathrm{rloc}} \cap \mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}). \tag{3.12}
+\end{equation*}
+\item On all of $\mathcal{A}_{\mathrm{LLL}}$, $\omega_{\lambda,\varphi}$ is a gapped GNS ground state of $\overline{\delta}_{\lambda,\varphi}^{(\mu_0)}$ with spectral gap $\ge \Delta_{\mathrm{Fock}} := 3g/4 > 0$:
+\begin{equation*}
+-i\,\omega_{\lambda,\varphi}\bigl(A^*\delta_{\lambda,\varphi}^{(\mu_0)}(A)\bigr) \ge \Delta_{\mathrm{Fock}}\Bigl(\omega_{\lambda,\varphi}(A^*A) - |\omega_{\lambda,\varphi}(A)|^2\Bigr) \qquad (\forall A \in \mathcal{A}_{\mathrm{rloc}}). \tag{3.13}
+\end{equation*}
+\item $\omega_{\lambda,\varphi}$ is pure on both $\mathcal{A}_{\mathrm{LLL}}$ and $\mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$.
+\end{enumerate}
+\end{proposition}
+
+We transfer the spherical Fock and neutral gaps via (3.3) and vacuum-compressed slot approximations in Appendix~B; here we give the short proof of purity (3), which follows directly from uniqueness of the GNS ground vector.
+
+\begin{proof}[Proof of Proposition~3.4(3)]
+Let $(\mathcal{H}, \pi, \Omega, G)$ be the GNS representation for either $\mathcal{A} = \mathcal{A}_{\mathrm{LLL}}$ with $G = G_{\lambda,\varphi}^{\mathrm{GNS}}$ or $\mathcal{A} = \mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$ with $G = H_{\lambda,\varphi}^{\mathrm{GNS}}$, where $G \ge 0$, $G\Omega = 0$, and $\ker G = \mathbb{C}\Omega$. Take $T \in \pi(\mathcal{A})'$ with $0 \le T \le I$ and set $\psi(X) := \langle \Omega, T\pi(X)\Omega \rangle$. For any $A = A^* \in \mathcal{A}$, the function $F_A(z) := \langle T\Omega, e^{iz G}\pi(A)\Omega \rangle$ is continuous and bounded on $\{\operatorname{Im} z \ge 0\}$, holomorphic on $\{\operatorname{Im} z > 0\}$, and takes real values $F_A(t) = \psi(\tau_t(A))$ on $\mathbb{R}$. By Schwarz reflection and Liouville's theorem, $F_A$ is constant, so $\psi(\tau_t(A)) = \psi(A)$ for all $A \in \mathcal{A}$ and $t \in \mathbb{R}$. For all $A, B \in \mathcal{A}$, we therefore have
+\[
+\langle \pi(A)\Omega, e^{itG} T\pi(B)\Omega\rangle = \psi(\tau_{-t}(A)^* B) = \psi(A^*\tau_t(B)) = \langle \pi(A)\Omega, T e^{itG}\pi(B)\Omega\rangle,
+\]
+so $[e^{itG}, T] = 0$. Thus $e^{itG}(T\Omega) = T\Omega$ for all $t$, and we have $T\Omega \in \ker G = \mathbb{C}\Omega$. Writing $T\Omega = c\Omega$, we obtain $T = cI$ by cyclicity. Hence $\pi(\mathcal{A})' = \mathbb{C}I$, and the state is pure.
+\end{proof}
+
+\begin{proposition}[{Uniform Super-Polynomial Bulk Clustering (Theorem 1.1(3))}]
+For every $D > 0$, there exist $C_D, D'$ (uniform in $|\lambda| \le \lambda_*$, $\|\varphi\|_\infty \le 1$, and $x, y \in \mathbb{R}^2$) such that all $A, B \in \mathcal{A}_{\mathrm{rloc}}$ centered at $x, y$ obey
+\begin{equation*}
+\bigl|\omega_{\lambda,\varphi}(AB) - \omega_{\lambda,\varphi}(A)\omega_{\lambda,\varphi}(B)\bigr| \le C_D \|A\|_{x, D'}\|B\|_{y, D'}(1 + |x - y|)^{-D}. \tag{3.14}
+\end{equation*}
+\end{proposition}
+
+We prove (3.14) from $\Delta_{\mathrm{Fock}}$, a Cauchy--Gaussian spectral filter, and (3.2) in Appendix~B.
+
+
+\section{Exact Quantization of Hall Conductance}
+
+\subsection{The Continuum LLL Geometric Commutator and Staggered Boxes}
+
+In lattice proofs of Hall quantization \cite{HM15,BBDF18,BBDF20,KS20}, regional charges commute and $\sigma_H$ comes from $[K_1, K_2]$ alone. In the continuum LLL, projected half-plane charges fail to commute. Their corner commutator $C_{(0,0)}$ satisfies $+2\pi i\operatorname{Tr}(C_{(0,0)}) = +1$ and supplies the entire value $1/3$ at $\lambda = 0$. Below, we prove $\omega_0([K_1, K_2]) = 0$ by ramp averaging and $\sigma_H(\omega_{\lambda,\varphi}) = \sigma_H(\omega_0)$ by staggered-box cancellation.
+
+For $A \in \mathcal{S}_1(\mathcal{H}_{\mathrm{LLL}})$, $d\Gamma(A) \in \mathcal{A}_{\mathrm{LLL}}$ obeys $\|d\Gamma(A)\| \le \|A\|_1$, $[d\Gamma(A), d\Gamma(B)] = d\Gamma([A, B])$, and $\omega(d\Gamma(A)) = \operatorname{Tr}(\gamma_\omega A)$, with $\|T_{\mathbb{R}^2}(f)\|_1 \le \frac{1}{2\pi}\|f\|_{L^1}$. Set $\chi_1^{(a)} := \mathbf{1}_{\{x_1 \ge a\}}$, $\chi_2^{(b)} := \mathbf{1}_{\{x_2 \ge b\}}$, $\chi_j := \chi_j^{(0)}$, and
+\begin{equation*}
+C_{(a,b)} := \bigl[\Pi \chi_1^{(a)} \Pi,\; \Pi \chi_2^{(b)} \Pi\bigr] \in \mathcal{B}(\mathcal{H}_{\mathrm{LLL}}). \tag{4.1}
+\end{equation*}
+
+\begin{lemma}[{Trace-Class Property and Rapid Localization of $C_{(a,b)}$}]
+For every $(a, b) \in \mathbb{R}^2$, $C_{(a,b)}$ is anti-Hermitian and trace-class on $\mathcal{H}_{\mathrm{LLL}}$ with trace norm independent of $(a, b)$, satisfying the factorization
+\begin{equation*}
+C_{(0,0)} = \Pi\bigl([\chi_1, \Pi][\chi_2, \Pi] - [\chi_2, \Pi][\chi_1, \Pi]\bigr)\Pi, \tag{4.2}
+\end{equation*}
+and $d\Gamma(C_{(a,b)}) \in \mathcal{A}_{\mathrm{rloc}} \cap \mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$ obeys $\|d\Gamma(C_{(a,b)})\|_{(a,b), D} \le C_D$ uniformly in $(a, b)$.
+\end{lemma}
+
+See Appendix~C for the Gaussian-weight trace-class proof.
+
+\begin{proposition}[{Sign and Value of the LLL Bergman Chern Commutator}]
+\begin{equation*}
+\operatorname{Tr}_{\mathcal{H}_{\mathrm{LLL}}}\bigl(C_{(0,0)}\bigr) = \operatorname{Tr}_{\mathcal{H}_{\mathrm{LLL}}}\!\bigl([\Pi\chi_1\Pi,\, \Pi\chi_2\Pi]\bigr) = -\frac{i}{2\pi}, \qquad +2\pi i\,\operatorname{Tr}_{\mathcal{H}_{\mathrm{LLL}}}\bigl(C_{(0,0)}\bigr) = +1. \tag{4.3}
+\end{equation*}
+\end{proposition}
+
+In Appendix~C, we substitute $a = u - x$ and $b = v - x$ and integrate first over $x \in \mathbb{R}^2$. We reduce $\operatorname{Tr}(C_{(0,0)})$ to $i I'(1/2)$ for $I(\lambda) = \frac{2}{\pi(3+4\lambda^2)}$, and obtain $\operatorname{Tr}(C_{(0,0)}) = -\frac{i}{2\pi}$.
+
+This value agrees with the index identity of \cite{ASS94} and with $[\Pi x_1\Pi, \Pi x_2\Pi] = -i\Pi$ times the LLL density $\Pi(x,x) = \frac{1}{2\pi}$.
+
+\begin{lemma}[{Staggered-Box Two-Corner Trace-Norm Decomposition}]
+For $M \ge 1$, define the staggered bounded rectangles
+\begin{equation*}
+B_1(M) := [0, 2M] \times [-2M, 2M], \qquad B_2(M) := [-M, M] \times [0, M], \tag{4.4}
+\end{equation*}
+whose boundaries intersect transversely solely at $(0, 0)$ and $(0, M)$, and put $Q_{j,M} := d\Gamma(\Pi\mathbf{1}_{B_j(M)}\Pi) \in \mathcal{A}_{\mathrm{LLL}}$. Then
+\begin{equation*}
+\begin{aligned}
+\bigl[Q_{1,M},\, Q_{2,M}\bigr] &= d\Gamma(C_{(0,0)}) - d\Gamma(C_{(0,M)}) + d\Gamma(E_M), \\
+\|d\Gamma(E_M)\| &\le \|E_M\|_1 \le C_1 M^2 e^{-M^2/4}.
+\end{aligned} \tag{4.5}
+\end{equation*}
+\end{lemma}
+
+The trace-norm remainder estimate (4.5) is proved in Appendix~C by splitting $\mathbf{1}_{B_j(M)}$ into half-planes and tails at distance $\ge M$.
+
+\subsection{Rapidly Local Boundary Currents, Dressings, Filter Independence, and Linear Response}
+
+In linear response to a step potential across $\{x_1 = 0\}$, the current across $\{x_2 = 0\}$ splits into a geometric contact commutator from non-commuting LLL charges plus a quasi-adiabatic state response governed by $K_1, K_2$. Recall $h_z(s,\varphi) = \frac{1}{\pi} B_z^* B_z + \frac{s}{2\pi}\varphi(z) c^*(k_z^{(\infty)})c(k_z^{(\infty)})$ with $B_z = c(\phi_{1,z}) c(\phi_{0,z})$ ($\phi_{j,z} = W_z\phi_j$).
+
+\begin{proposition}[{Boundary Currents and Quasi-Adiabatic Line Dressings}]
+For $(a, b) \in \mathbb{R}^2$, $|s| \le \lambda_*$, $\varphi \in L^\infty(\mathbb{R}^2; [-1,1])$, and $z = (z_1, z_2) \in \mathbb{R}^2$, define the pointwise boundary current densities
+\begin{equation*}
+\begin{gathered}
+j_{1,z}^{(a)}(s,\varphi) := i\bigl[h_z(s,\varphi),\, d\Gamma\bigl(\Pi(\chi_1^{(a)} - \chi_1^{(a)}(z))\Pi\bigr)\bigr], \\
+j_{2,z}^{(b)}(s,\varphi) := i\bigl[h_z(s,\varphi),\, d\Gamma\bigl(\Pi(\chi_2^{(b)} - \chi_2^{(b)}(z))\Pi\bigr)\bigr],
+\end{gathered} \tag{4.6}
+\end{equation*}
+evaluated directly on the finite-rank monomials of $h_z(s,\varphi)$ via $[c^*(u), d\Gamma(A)] = -c^*(Au)$ and $[c(u), d\Gamma(A)] = c(A^* u)$. Then:
+\begin{enumerate}
+\item For every $D > 0$, $\|j_{1,z}^{(a)}(s,\varphi)\|_{z, D} \le C_D(1 + |z_1 - a|)^{-D}$ and $\|j_{2,z}^{(b)}(s,\varphi)\|_{z, D} \le C_D(1 + |z_2 - b|)^{-D}$ uniformly in $a, b, z, s, \varphi$.
+\item The transverse line integrals $j_1^{(a)}(s,\varphi; y_2) := \int_{\mathbb{R}} j_{1,(y_1, y_2)}^{(a)}(s,\varphi)\,dy_1$ and $j_2^{(b)}(s,\varphi; x_1) := \int_{\mathbb{R}} j_{2,(x_1, x_2)}^{(b)}(s,\varphi)\,dx_2$, together with their filtered dressings
+\[
+k_1^{(a)}(s,\varphi; y_2) := \mathcal{I}_{s,\varphi}\bigl(j_1^{(a)}(s,\varphi; y_2)\bigr), \qquad k_2^{(b)}(s,\varphi; x_1) := \mathcal{I}_{s,\varphi}\bigl(j_2^{(b)}(s,\varphi; x_1)\bigr),
+\]
+are Hermitian, neutral, and uniformly rapidly local: $\|k_1^{(a)}(s,\varphi; y_2)\|_{(a, y_2), D} \le C_D'$ and $\|k_2^{(b)}(s,\varphi; x_1)\|_{(x_1, b), D} \le C_D'$.
+\item The corner dressing commutator
+\begin{equation*}
+\bigl[K_1^{(a)}(s,\varphi),\, K_2^{(b)}(s,\varphi)\bigr] := \iint_{\mathbb{R}^2} \bigl[k_1^{(a)}(s,\varphi; y_2),\, k_2^{(b)}(s,\varphi; x_1)\bigr]\,dy_2\,dx_1 \tag{4.7}
+\end{equation*}
+converges absolutely in operator norm and in every $\|\cdot\|_{(a,b), D}$ to a bounded, neutral, anti-Hermitian element of $\mathcal{A}_{\mathrm{rloc}}$, uniformly in $a, b, s, \varphi$.
+\end{enumerate}
+\end{proposition}
+
+Gaussian decay across each cut and Lemma~2.3 establish all three bounds in Appendix~C.
+
+Writing $K_j(\lambda,\varphi) := K_j^{(0)}(\lambda,\varphi)$, define the continuum LLL Kubo Hall conductance observable and expectation value
+\begin{equation*}
+\begin{gathered}
+\Sigma(\lambda,\varphi) := +2\pi i\Bigl(d\Gamma(C_{(0,0)}) - \bigl[K_1(\lambda,\varphi),\, K_2(\lambda,\varphi)\bigr]\Bigr) \in \mathcal{A}_{\mathrm{rloc}} \cap \mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}, \\
+\sigma_H(\omega_{\lambda,\varphi}) := \omega_{\lambda,\varphi}\bigl(\Sigma(\lambda,\varphi)\bigr) \in \mathbb{R}.
+\end{gathered} \tag{4.8}
+\end{equation*}
+
+\begin{proposition}[{Finite-Box Cancellation, Filter Independence, and Linear-Response Identity (Theorem 1.2(1))}]
+Fix $|\lambda| \le \lambda_*$ and $\varphi \in L^\infty(\mathbb{R}^2; [-1,1])$, and let $(\mathcal{H}_{\lambda,\varphi}^{\mathrm{neut}}, \pi, \Omega, \widehat{H})$ be the neutral-sector GNS representation of $\omega_{\lambda,\varphi}$ from Proposition 3.4(1) ($\widehat{H} \ge 0$, $\widehat{H}\Omega = 0$, $P_\Omega = |\Omega\rangle\langle\Omega|$, $\operatorname{Spec}(\widehat{H}) \subset \{0\} \cup [\Delta_*, \infty)$).
+\begin{enumerate}
+\item For every bounded measurable set $B \subset \mathbb{R}^2$ with $Q_B := d\Gamma(\Pi\mathbf{1}_B\Pi)$, the boundary current $J_B := \delta_{\lambda,\varphi}(Q_B) = i\int_{\mathbb{R}^2} [h_z(\lambda,\varphi), d\Gamma(\Pi(\mathbf{1}_B - \mathbf{1}_B(z))\Pi)]\,dz$ lies in $\mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$, and its dressing $K_B := \mathcal{I}_{\lambda,\varphi}(J_B)$ satisfies
+\begin{equation*}
+\pi(K_B)\Omega = (I - P_\Omega)\pi(Q_B)\Omega. \tag{4.9}
+\end{equation*}
+Hence for any two bounded measurable sets $B_1, B_2 \subset \mathbb{R}^2$,
+\begin{equation*}
+\omega_{\lambda,\varphi}\bigl([Q_{B_1}, Q_{B_2}] - [K_{B_1}, K_{B_2}]\bigr) = 0. \tag{4.10}
+\end{equation*}
+\item If $\widetilde{F} \in C^\infty(\mathbb{R}; \mathbb{R})$ is any other smooth odd filter satisfying (3.5) with all-moments time kernel $\widetilde{W}$, then $\omega_{\lambda,\varphi}([\widetilde{K}_1, \widetilde{K}_2]) = \omega_{\lambda,\varphi}([K_1, K_2])$, so $\sigma_H(\omega_{\lambda,\varphi})$ is independent of $F$ on $(-\Delta_*, \Delta_*)$.
+\item (Corner-localized static adiabatic linear-response identity.) For a segment cutoff $R_2 \ge 1$ and step-potential box scale $M > 2R_2$, let $J_{2, R_2}^{\mathrm{seg}} := \int_{-R_2}^{R_2} j_2^{(0)}(\lambda,\varphi; x_1)\,dx_1$, let $J_{2, R_2}^{\mathrm{cont}}(M)$ be the strip-cut contact current defined in Appendix~C, and let $Y_{1,M} := -i\mathcal{I}_{\lambda,\varphi}(Q_{1,M})$ generate the first-order quasi-adiabatic response to $H_{\lambda,\varphi} + \epsilon Q_{1,M}$ ($J_{2,R_2}^{\mathrm{seg}}(\epsilon) := J_{2,R_2}^{\mathrm{seg}} + \epsilon J_{2,R_2}^{\mathrm{cont}}(M)$). Here $\omega_{\lambda,\varphi,\epsilon}(A) := \langle\Omega_\epsilon, \pi(A)\Omega_\epsilon\rangle$, where $\Omega_\epsilon$ is the normalized ground vector of $\widehat{H} + \epsilon\,\pi(Q_{1,M})$, which for fixed $M$ and small $|\epsilon|$ exists and is unique up to a phase. Taking $M \to \infty$ first and $R_2 \to \infty$ second yields
+\begin{equation*}
+\begin{aligned}
+\lim_{R_2 \to \infty} \lim_{M \to \infty} 2\pi\left.\frac{d}{d\epsilon}\right|_{\epsilon=0}\omega_{\lambda,\varphi,\epsilon}\bigl(J_{2, R_2}^{\mathrm{seg}}(\epsilon)\bigr)
+&= \lim_{R_2 \to \infty} \lim_{M \to \infty} 2\pi\Bigl(\omega_{\lambda,\varphi}\bigl(J_{2, R_2}^{\mathrm{cont}}(M)\bigr) \\
+&\qquad - \omega_{\lambda,\varphi}\bigl([Y_{1,M},\, J_{2, R_2}^{\mathrm{seg}}]\bigr)\Bigr) = \sigma_H(\omega_{\lambda,\varphi}).
+\end{aligned} \tag{4.11}
+\end{equation*}
+\end{enumerate}
+\end{proposition}
+
+In Appendix~C, the spectral theorem yields (1)--(2), and Lemmas~4.1 and~4.6 establish the ordered limit (3).
+
+\subsection{Plateau Constancy Under Bounded Scalar Disorder}
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\begin{axis}[
+  name=axL,
+  axis equal image,
+  width=10.2cm,
+  xmin=-2.15, xmax=3.15,
+  ymin=-2.30, ymax=2.30,
+  xtick={-1, 0, 1, 2},
+  xticklabels={$-M$, $0$, $M$, $2M$},
+  ytick={-2, -1, 0, 1, 2},
+  yticklabels={$-2M$, $-M$, $0$, $M$, $2M$},
+  xlabel={$x_1$},
+  ylabel={$x_2$},
+  title={(a) Staggered-box two-corner cancellation (Theorem~4.7)},
+  title style={font=\small\bfseries, yshift=3pt},
+  label style={font=\footnotesize},
+  tick label style={font=\scriptsize},
+  tick align=outside,
+  tick pos=left,
+  clip=true,
+  axis on top=true,
+  after end axis/.code={\draw[black, line width=0.8pt] (rel axis cs:0,0) rectangle (rel axis cs:1,1);}
+]
+\fill[priorblue, fill opacity=0.85] (axis cs:0, -2) rectangle (axis cs:2, 2);
+\fill[pattern=north west lines, pattern color=priorroyal!35] (axis cs:0, -2) rectangle (axis cs:2, 2);
+\draw[priorroyal, line width=1.15pt] (axis cs:0, -2) rectangle (axis cs:2, 2);
+
+\fill[provedgreen, fill opacity=0.78] (axis cs:-1, 0) rectangle (axis cs:1, 1);
+\draw[green!35!black, line width=1.15pt] (axis cs:-1, 0) rectangle (axis cs:1, 1);
+
+\fill[red!24, fill opacity=0.82] (axis cs:0, 0) circle[radius=0.25];
+\draw[red!70!black, line width=0.95pt, dashed] (axis cs:0, 0) circle[radius=0.25];
+
+\fill[red!70!black] (axis cs:0, 0) circle[radius=2.3pt];
+\fill[priorroyal] (axis cs:0, 1) circle[radius=2.3pt];
+
+\node[font=\footnotesize\bfseries, priorroyal, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.5pt] at (axis cs:1.45, -1.38) {$B_1(M)$};
+\node[font=\footnotesize\bfseries, green!25!black] at (axis cs:0.55, 0.50) {$B_2(M)$};
+\node[font=\scriptsize, red!70!black, align=left, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.5pt] at (axis cs:0.32, -0.55) {$(0,0)$,\\$\operatorname{supp}\varphi_R \subset B_R$};
+\node[font=\scriptsize, priorroyal, align=left, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.5pt] at (axis cs:0.30, 1.56) {$p_M=(0,M)$\\(clean corner)};
+\draw[->, line width=0.75pt, priorroyal, shorten <=2pt, shorten >=3pt] (axis cs:0.28, 1.40) -- (axis cs:0.04, 1.05);
+\draw[<->, line width=0.75pt, black!80] (axis cs:-0.36, 0.25) -- (axis cs:-0.36, 0.96)
+  node[midway, left, xshift=-2pt, font=\scriptsize, inner sep=1pt] {$\ge \frac{3}{4}M$};
+\end{axis}
+
+\begin{axis}[
+  name=axR,
+  at={($(axL.south)+(0,-2.15cm)$)},
+  anchor=north,
+  axis equal image,
+  width=10.2cm,
+  xmin=-2.05, xmax=2.05,
+  ymin=-1.82, ymax=1.82,
+  xtick={-1, 0, 1},
+  xticklabels={$-L$, $0$, $L$},
+  ytick={-1, 0, 1},
+  yticklabels={$-L$, $0$, $L$},
+  xlabel={Horizontal cut shift $a$},
+  ylabel={Vertical cut shift $b$},
+  title={(b) $4L^2$ spatial ramp averaging on $[-L,L]^2$ (Theorem~4.10)},
+  title style={font=\small\bfseries, yshift=3pt},
+  label style={font=\footnotesize},
+  tick label style={font=\scriptsize},
+  tick align=outside,
+  tick pos=left,
+  clip=true,
+  axis on top=true,
+  after end axis/.code={\draw[black, line width=0.8pt] (rel axis cs:0,0) rectangle (rel axis cs:1,1);}
+]
+\fill[provedgreen, fill opacity=0.65] (axis cs:-1, -1) rectangle (axis cs:1, 1);
+\draw[green!35!black, line width=1.15pt] (axis cs:-1, -1) rectangle (axis cs:1, 1);
+
+\fill[red!28] (axis cs:-1, -1) circle[radius=0.20];
+\fill[pattern=north east lines, pattern color=red!65!black] (axis cs:-1, -1) circle[radius=0.20];
+\draw[red!70!black, line width=0.8pt, dashed] (axis cs:-1, -1) circle[radius=0.20];
+\fill[red!70!black] (axis cs:-1, -1) circle[radius=2.2pt];
+\fill[red!28] (axis cs:-1, 1) circle[radius=0.20];
+\fill[pattern=north east lines, pattern color=red!65!black] (axis cs:-1, 1) circle[radius=0.20];
+\draw[red!70!black, line width=0.8pt, dashed] (axis cs:-1, 1) circle[radius=0.20];
+\fill[red!70!black] (axis cs:-1, 1) circle[radius=2.2pt];
+\fill[red!28] (axis cs:1, -1) circle[radius=0.20];
+\fill[pattern=north east lines, pattern color=red!65!black] (axis cs:1, -1) circle[radius=0.20];
+\draw[red!70!black, line width=0.8pt, dashed] (axis cs:1, -1) circle[radius=0.20];
+\fill[red!70!black] (axis cs:1, -1) circle[radius=2.2pt];
+\fill[red!28] (axis cs:1, 1) circle[radius=0.20];
+\fill[pattern=north east lines, pattern color=red!65!black] (axis cs:1, 1) circle[radius=0.20];
+\draw[red!70!black, line width=0.8pt, dashed] (axis cs:1, 1) circle[radius=0.20];
+\fill[red!70!black] (axis cs:1, 1) circle[radius=2.2pt];
+
+\node[align=center, font=\scriptsize, fill=white, fill opacity=0.92, text opacity=1, inner sep=3.5pt, rounded corners=1.5pt] at (axis cs:0, 0)
+  {\textbf{Bulk interior cancels}\\[1pt]$[P^{(1)}, \Pi(x_j^{(1)}\!+\!x_j^{(2)})\Pi] = 0$\\[2pt]Area $= 4L^2$};
+
+\node[font=\scriptsize, red!70!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=2pt] at (axis cs:0, -1.48)
+  {$4$ corners: $\|[K_{1,\pm L}, K_{2,\pm L}]\| \le C_0$};
+\node[font=\scriptsize\bfseries, black!85, fill=white, fill opacity=0.92, text opacity=1, inner sep=2pt] at (axis cs:0, 1.48)
+  {$|\omega_0([K_1^{(0)}, K_2^{(0)}])| \le C_0/L^2 \to 0$};
+\end{axis}
+\end{tikzpicture}
+\caption{Geometry behind Hall quantization in Theorem~1.2. (a)~The staggered boxes $B_1(M) = [0, 2M] \times [-2M, 2M]$ (hatched blue) and $B_2(M) = [-M, M] \times [0, M]$ (solid green) meet transversely only at $(0,0)$ and at the remote clean corner $p_M = (0, M)$, at distance at least $\frac{3}{4}M$ from $\operatorname{supp}\varphi_R \subset B_R(0)$; we obtain $\sigma_H(\omega_{\lambda,\varphi_R}) = \sigma_H(\omega_0)$. (b)~Integrating $[K_1^{(a)}(0), K_2^{(b)}(0)]$ over $[-L,L]^2$ cancels the bulk interior by center-of-mass commutation of $P^{(1)}$ and yields four $O(1)$ corner terms that decay as $O(L^{-2}) \to 0$.}
+\label{fig:hall-geometry}
+\end{figure}
+
+
+\begin{lemma}[{Staggered-Box Two-Corner Decomposition of $[K_{1,M}, K_{2,M}]$}]
+With $B_1(M), B_2(M)$ as in (4.4) and $K_{j,M}(s,\varphi) := \mathcal{I}_{s,\varphi}(\delta_{s,\varphi}(Q_{j,M}))$, for every $D > 0$ there exists $C_D < \infty$ independent of $M \ge 2$, $|s| \le \lambda_*$, and $\|\varphi\|_\infty \le 1$ such that
+\begin{equation*}
+\begin{aligned}
+\Bigl\|\bigl[K_{1,M}(s,\varphi),\, K_{2,M}(s,\varphi)\bigr] &
+- \Bigl(\bigl[K_1^{(0)}(s,\varphi),\, K_2^{(0)}(s,\varphi)\bigr]
+\\ &- \bigl[K_1^{(0)}(s,\varphi),\, K_2^{(M)}(s,\varphi)\bigr]\Bigr)\Bigr\| \le C_D M^{-D}.
+\end{aligned} \tag{4.12}
+\end{equation*}
+In particular, writing $d_j(\cdot) := \operatorname{dist}(\cdot, \partial B_j(M))$, every pair $(z, w)$ outside the inner corner neighborhoods $S_1^{\mathrm{in}} = \{|z_1| \le M/2,\, |z_2| \le 3M/2\}$ and $S_2^{\mathrm{in}} = \{|w_1| \le M/2\}$ satisfies the separation bound
+\begin{equation*}
+d_1(z) + d_2(w) + |z - w| \ge \frac{M}{2}. \tag{4.13}
+\end{equation*}
+\end{lemma}
+
+See Appendix~C for the box-boundary splitting proof of (4.12).
+
+\begin{theorem}[{Plateau Constancy Under Bounded Scalar Disorder}]
+For every $|\lambda| \le \lambda_*$ and every $\varphi \in L^\infty(\mathbb{R}^2; [-1, 1])$,
+\begin{equation*}
+\sigma_H(\omega_{\lambda,\varphi}) = \sigma_H(\omega_0). \tag{4.14}
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+\emph{Compactly supported disorder $\varphi_R := \varphi \cdot \mathbf{1}_{B_R(0)}$.} Fix $R \ge 1$, $|\lambda| \le \lambda_*$, and $M \ge 4R$. Since $\|\varphi_R\|_\infty \le 1$, Theorem 1.1 shows that $\omega_{\lambda,\varphi_R} = \omega_0 \circ \alpha_{\lambda,\varphi_R}$ is a pure gapped GNS ground state of $H_{\lambda,\varphi_R}$ on the neutral algebra $\mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$ with gap at least $\Delta_*$. Combining (4.10), (4.5), and (4.12), we have
+\begin{equation*}
+\begin{aligned}
+0 &= \omega_{\lambda,\varphi_R}\!\Bigl(d\Gamma(C_{(0,0)}) - [K_1^{(0)}(\lambda,\varphi_R), K_2^{(0)}(\lambda,\varphi_R)]\Bigr) \\
+&\quad - \omega_{\lambda,\varphi_R}\!\Bigl(d\Gamma(C_{(0,M)}) - [K_1^{(0)}(\lambda,\varphi_R), K_2^{(M)}(\lambda,\varphi_R)]\Bigr) + O(M^{-\infty}).
+\end{aligned} \tag{4.15}
+\end{equation*}
+The remote corner $p_M := (0, M)$ lies at distance $M - R \ge \frac{3}{4}M$ from $\operatorname{supp}\varphi_R \subset B_R(0)$, and $H_{\lambda,\varphi_R} - H_0 = \lambda V(\varphi_R)$ vanishes outside $B_R(0)$. By the planar version of \cite[Lemma 3.8]{OAI26b},
+\begin{gather*}
+\|k_1^{(0)}(\lambda,\varphi_R; y_2) - k_1^{(0)}(0; y_2)\| \le C_D\bigl(1 + \max(0, |y_2| - R)\bigr)^{-D}, \\
+\|k_2^{(M)}(\lambda,\varphi_R; x_1) - k_2^{(M)}(0; x_1)\| \le C_D(1 + M - R)^{-D}.
+\end{gather*}
+Splitting $[A, B] - [A_0, B_0]$ at $|y_2| = M/2 \ge 2R$, we obtain
+\[
+\bigl\|[K_1^{(0)}(\lambda,\varphi_R), K_2^{(M)}(\lambda,\varphi_R)] - [K_1^{(0)}(0), K_2^{(M)}(0)]\bigr\| \le C_D(M - R)^{-D}.
+\]
+Set $A_M := d\Gamma(C_{(0,M)}) - [K_1^{(0)}(0), K_2^{(M)}(0)]$. Since $d_z(s,\varphi_R)$ is supported on $B_R(0)$ at distance $M - R$ from $p_M$, from Duhamel's formula (\cite[Lemma 3.8]{OAI26b}) we obtain $\|\alpha_{\lambda,\varphi_R}(A_M) - A_M\| \le C_D(M - R)^{-D}$.
+By magnetic-translation invariance of $\omega_0$ and $H_0$, we have $\omega_0(A_M) = \omega_0(A_0) = \frac{1}{2\pi i}\sigma_H(\omega_0)$. Substituting these bounds into (4.15), we obtain
+\begin{equation*}
+\sigma_H(\omega_{\lambda,\varphi_R}) = \sigma_H(\omega_0) + O\bigl((M - R)^{-\infty}\bigr) \xrightarrow{M \to \infty} \sigma_H(\omega_0). \tag{4.16}
+\end{equation*}
+
+For general $\varphi \in L^\infty(\mathbb{R}^2; [-1,1])$, since $H_{s,\varphi} - H_{s,\varphi_R}$ vanishes on $B_R(0)$, from planar Duhamel locality (\cite[Lemma 3.8]{OAI26b}) we have $|\sigma_H(\omega_{\lambda,\varphi}) - \sigma_H(\omega_{\lambda,\varphi_R})| \le C_D R^{-D} \to 0$ as $R \to \infty$ (detailed in Appendix~C). Combining this limit with (4.16), we obtain (4.14).
+\end{proof}
+Figure~\ref{fig:hall-geometry} illustrates both the staggered-box two-corner cancellation of Theorem~4.7 and the $4L^2$ spatial ramp-averaging geometry of Theorem~4.10 below.
+
+\subsection{Clean-Point Value \texorpdfstring{$\sigma_H(\omega_0) = 1/3$}{sigmaH(omega0) = 1/3} via \texorpdfstring{$4L^2$}{4L2} Spatial Ramp Averaging}
+
+We average the half-plane cut positions $(a, b)$ over $[-L, L]^2$. On the interior, step functions average to linear ramps whose commutator with $P^{(1)}$ vanishes by Lemma~2.1, and only four $O(1)$ corner terms remain.
+
+By Proposition 3.3 ($\gamma_{\omega_0} = \frac{1}{3}\Pi$) and Proposition 4.2,
+\begin{equation*}
++2\pi i\,\omega_0\bigl(d\Gamma(C_{(0,0)})\bigr) = +2\pi i\,\operatorname{Tr}_{\mathcal{H}_{\mathrm{LLL}}}\!\left(\frac{1}{3}\Pi C_{(0,0)}\right) = \frac{1}{3}. \tag{4.17}
+\end{equation*}
+Thus Theorem 1.2 reduces to proving $\omega_0([K_1^{(0)}(0), K_2^{(0)}(0)]) = 0$.
+
+\begin{lemma}[{Center-of-Mass Commutation and Boundary-Line Splitting}]
+For $L \ge 1$, define the bounded 1-Lipschitz ramp functions
+\begin{equation*}
+\begin{gathered}
+R_{1,L}(x) := \int_{-L}^L \chi_1^{(a)}(x)\,da = \min\bigl(\max(x_1 + L, 0), 2L\bigr), \\
+R_{2,L}(x) := \int_{-L}^L \chi_2^{(b)}(x)\,db = \min\bigl(\max(x_2 + L, 0), 2L\bigr).
+\end{gathered} \tag{4.18}
+\end{equation*}
+\begin{enumerate}
+\item On $\bigwedge^2 \mathcal{H}_{\mathrm{LLL}}$, the planar Haldane $V_1$ pair projector $P^{(1)}$ commutes identically with $\Pi x_j^{(1)}\Pi + \Pi x_j^{(2)}\Pi$ ($j = 1, 2$).
+\item Define $\Delta R_{1,-}(x) := -(x_1 + L)\mathbf{1}_{\{x_1 < -L\}}$, $\Delta R_{1,+}(x) := -(x_1 - L)\mathbf{1}_{\{x_1 > L\}}$, and the two-particle self-adjoint operators
+\[
+D_{1,\sigma L} := i\bigl[P^{(1)},\, \Pi \Delta R_{1,\sigma}^{(1)}\Pi + \Pi \Delta R_{1,\sigma}^{(2)}\Pi\bigr] \qquad (\sigma \in \{-, +\}).
+\]
+Then $i[P^{(1)}, \Pi R_{1,L}^{(1)}\Pi + \Pi R_{1,L}^{(2)}\Pi] = D_{1,-L} + D_{1,+L}$, and the integral kernel of $D_{1,\sigma L}$ satisfies the uniform Gaussian boundary-line bound
+\begin{equation*}
+\begin{aligned}
+\bigl|D_{1,\sigma L}(u_1, u_2; v_1, v_2)\bigr| \le C\exp\!\Bigl(-c\bigl(&|u_{1,1} - \sigma L|^2 + |u_{2,1} - \sigma L|^2 + |v_{1,1} - \sigma L|^2 \\
+&+ |v_{2,1} - \sigma L|^2 + |u_1 - u_2|^2 + |v_1 - v_2|^2 + |u_1 - v_1|^2\bigr)\Bigr)
+\end{aligned} \tag{4.19}
+\end{equation*}
+with $C, c > 0$ independent of $L$. Expanding $D_{1,\sigma L}$ in the planar Parseval frame, we obtain $d\Gamma_2(D_{1,\sigma L}) = \sum_{n \in \mathbb{Z}} d_{1,\sigma,n}^{(L)}$, where each $d_{1,\sigma,n}^{(L)}$ and $\mathcal{I}_0(d_{1,\sigma,n}^{(L)})$ is Hermitian, neutral, and uniformly rapidly local at $(\sigma L, n)$:
+\begin{equation*}
+\bigl\|d_{1,\sigma,n}^{(L)}\bigr\|_{(\sigma L, n), D} \le C_D, \qquad \bigl\|\mathcal{I}_0\bigl(d_{1,\sigma,n}^{(L)}\bigr)\bigr\|_{(\sigma L, n), D} \le C_D' \qquad (\forall L \ge 1,\; n \in \mathbb{Z}). \tag{4.20}
+\end{equation*}
+The symmetric decomposition holds in the $x_2$-direction, yielding $d_{2,\tau,m}^{(L)}$ and $\mathcal{I}_0(d_{2,\tau,m}^{(L)})$ localized uniformly at $(m, \tau L)$ for $\tau \in \{-, +\}$ and $m \in \mathbb{Z}$.
+\end{enumerate}
+\end{lemma}
+
+We verify center-of-mass commutation from Lemma~2.1 and isolate the Gaussian boundary-line currents along $x_1 = \pm L$ in Appendix~C.
+
+\begin{lemma}[{Double-Cutoff Ramp-Averaging Identity}]
+For every $L \ge 1$, the following exact operator-norm identity holds in $\mathcal{A}_{\mathrm{LLL}}$:
+\begin{equation*}
+\iint_{[-L, L]^2} \bigl[K_1^{(a)}(0),\, K_2^{(b)}(0)\bigr]\,da\,db = \sum_{\sigma, \tau \in \{-, +\}} \bigl[K_{1,\sigma L},\, K_{2,\tau L}\bigr], \tag{4.21}
+\end{equation*}
+where each corner commutator on the right is the absolutely norm-convergent double sum
+\begin{equation*}
+\bigl[K_{1,\sigma L},\, K_{2,\tau L}\bigr] := \sum_{n \in \mathbb{Z}} \sum_{m \in \mathbb{Z}} \Bigl[\mathcal{I}_0\bigl(d_{1,\sigma,n}^{(L)}\bigr),\; \mathcal{I}_0\bigl(d_{2,\tau,m}^{(L)}\bigr)\Bigr]. \tag{4.22}
+\end{equation*}
+\end{lemma}
+
+See Appendix~C for the double-cutoff proof of (4.21) ($R \ge 10L$, $S > 2R$, sending $S \to \infty$ then $R \to \infty$).
+
+\begin{theorem}[{Clean-Point Hall Conductance $\sigma_H(\omega_0) = 1/3$ (Completion of Theorem 1.2)}]
+For the unperturbed thermodynamic limit ground state $\omega_0$, we have $\omega_0([K_1^{(0)}(0), K_2^{(0)}(0)]) = 0$, and therefore $\sigma_H(\omega_{\lambda,\varphi}) = \sigma_H(\omega_0) = \frac{1}{3}$ for all $|\lambda| \le \lambda_*$ and $\varphi \in L^\infty(\mathbb{R}^2; [-1,1])$.
+\end{theorem}
+
+\begin{proof}
+By magnetic-translation invariance of $\omega_0$ and $H_0$, $\omega_0([K_1^{(a)}(0), K_2^{(b)}(0)])$ is independent of $(a, b) \in \mathbb{R}^2$. Integrating over $[-L, L]^2$ and applying Lemma~4.9, we obtain
+\[
+4L^2\,\omega_0\bigl([K_1^{(0)}(0), K_2^{(0)}(0)]\bigr) = \sum_{\sigma, \tau \in \{-, +\}} \omega_0\bigl([K_{1,\sigma L}, K_{2,\tau L}]\bigr).
+\]
+For each corner $(\sigma L, \tau L)$, from (4.20) and Lemma~2.3(2) at $D = 4$ we have the $L$-independent bound
+\[
+\bigl\|[K_{1,\sigma L}, K_{2,\tau L}]\bigr\| \le \sum_{n, m \in \mathbb{Z}} C_4\Bigl(1 + \sqrt{(m - \sigma L)^2 + (n - \tau L)^2}\Bigr)^{-4} \le C_0 < \infty.
+\]
+Hence $|\omega_0([K_1^{(0)}(0), K_2^{(0)}(0)])| \le \frac{4C_0}{4L^2} = \frac{C_0}{L^2} \to 0$ as $L \to \infty$. Combining this bound with (4.17) and Theorem~4.7, we complete the proof of Theorem~1.2.
+\end{proof}
+
+
+\section{Fractional Quasihole Charge and Local Screening}
+
+\subsection{North-Pole Unitary Pinning Transport and Full-Sequence Convergence}
+
+Inserting one flux quantum sends each orbital $\phi_j$ (at radius $R \approx \sqrt{2j}$) to $\phi_{j+1}$ and increases its radius by $\Delta R \approx 1/R$. Far from the origin, the unilateral shift $\iota_1 \phi_j = \phi_{j+1}$ approximates a magnetic translation by $a_x = -x/|x|^2$ (Lemma~5.2). From this estimate, we prove $O(R^{-2})$ local screening in Proposition~5.3 and excess charge $-2\pi R \cdot (1/R) \cdot \frac{1}{6\pi} = -\frac{1}{3}$ across $\partial B_R(0)$ in Proposition~5.4. Fix $k \ge 1$, $N \ge N_*$, $q_r := 3(N-1) + r$ ($0 \le r \le k$), and $\Psi_{N,r}^{\mathrm{qh}} \in Z_{N,q_r}$ with $\Psi_{N,0}^{\mathrm{qh}} = \Psi_{L,N}$.
+
+\begin{lemma}[Uniqueness, Single-Flux North-Pole Transport, and Full-Sequence Limit $\omega_0^{(k)}$]
+\leavevmode
+\begin{enumerate}
+\item For each $0 \le r \le k$, $\Psi_{N,r}^{\mathrm{qh}}$ is the unique (up to phase) normalized zero mode of $H_{N,q_r}^{(r)} := H_{N,q_r} + \sum_{j=0}^{r-1} c_j^{(q_r)*} c_j^{(q_r)}$, and spans the unique one-dimensional maximal-$L_z$ eigenspace inside $Z_{N, q_r}$ (with $L_z$-eigenvalue $\frac{3}{2}N(N-1) + r N$).
+\item Let $\iota_{q_r, 1}^{\mathrm{N}} : \mathcal{F}_{q_{r-1}} \hookrightarrow \mathcal{F}_{q_r}$ be the exterior-algebra isometry induced by the north-shifted map $e_j^{(q_{r-1})} \mapsto e_{j+1}^{(q_r)}$ ($0 \le j \le q_{r-1}$), and let $U_{q_r, 1}^{\mathrm{N}}(1) := R_{\mathrm{NS}}^{(q_{r-1})} U_{q_r, 1}(1) R_{\mathrm{NS}}^{(q_{r-1})}$ conjugate the $d = 1$ pinning unitary of \cite[Proposition 4.2]{OAI26b} by the unitary pole reversal $R_{\mathrm{NS}} : e_j^{(Q)} \mapsto e_{Q-j}^{(Q)}$ (an $SU(2)$ half-turn up to phase, canceling on neutral operators). Then for $1 \le r \le k$,
+\begin{equation*}
+\Psi_{N,r}^{\mathrm{qh}} = \iota_{q_r, 1}^{\mathrm{N}}\, U_{q_r, 1}^{\mathrm{N}}(1)\, \Psi_{N,r-1}^{\mathrm{qh}} \qquad \text{(up to phase)}, \tag{5.1}
+\end{equation*}
+where $U_{q_r,1}^{\mathrm{N}}(1)$ preserves $\mathcal{N}$ and $L_z$ and implements the diagonal weight
+\begin{equation*}
+g_{q_r, 1}^{\mathrm{N}}(j) := \frac{1}{2}\log\frac{\binom{q_{r-1}}{j}}{\binom{q_r}{j+1}} = \frac{1}{2}\log\frac{j+1}{q_r} \qquad (0 \le j \le q_{r-1}). \tag{5.2}
+\end{equation*}
+\item As $N \to \infty$, the extended states $\omega_{N,k}^{\mathrm{qh}}(A) := \langle \Psi_{N,k}^{\mathrm{qh}}, A \Psi_{N,k}^{\mathrm{qh}} \rangle$ converge weak-$*$ as a full sequence on $\mathcal{A}_{\mathrm{LLL}}$ to a pure limit state $\omega_0^{(k)}$, which satisfies $\omega_0^{(k)}(W_k) = 0$ and $-i\,\omega_0^{(k)}(A^*\delta_{0,0}(A)) \ge 0$ for all $A \in \mathcal{A}_{\mathrm{rloc}}$.
+\end{enumerate}
+\end{lemma}
+
+In Appendix~D, we prove uniqueness by maximal $L_z$-degree, derive (5.1) by $R_{\mathrm{NS}}$-conjugation of \cite[Proposition 4.2]{OAI26b}, and construct $\omega_0^{(k)}$ by induction on $r$.
+
+\subsection{Shift-to-Magnetic-Translation Isometric Dilation and Local Screening}
+
+\begin{lemma}[{$O(R^{-2})$ Shift-to-Magnetic-Translation Bound via Isometric Dilation}]
+Let $\iota_1 : \mathcal{H}_{\mathrm{LLL}} \hookrightarrow \mathcal{H}_{\mathrm{LLL}}$ be the unilateral shift $\iota_1 \phi_j = \phi_{j+1}$ ($j \ge 0$). Fix $x \in \mathbb{C}$ with $R := |x| \ge 8$ and $r \ge 2$ with $R \ge 4r$, and set $a_x := -x/|x|^2 = -e^{i\arg x}/R$.
+\begin{enumerate}
+\item For every $z \in B_r(x)$,
+\begin{equation*}
+\bigl\| \iota_1^* k_z^{(\infty)} - e^{-i\arg x}\, W_{a_x} k_z^{(\infty)} \bigr\|_2 \le \frac{C(1 + r^2)}{R^2}. \tag{5.3}
+\end{equation*}
+\item For every neutral slot-supported observable $A \in \mathcal{A}_{\mathrm{slot}}(B_r(x))$ with $\|A\| \le 1$, its physical vacuum compression $C_{\mathrm{phys}}(A) = \Gamma(S_\infty)^* A \Gamma(S_\infty) \in \mathcal{A}_{\mathrm{LLL}}$ satisfies
+\begin{equation*}
+\bigl\| \Gamma(\iota_1)^* C_{\mathrm{phys}}(A) \Gamma(\iota_1) - \beta_{a_x}\bigl(C_{\mathrm{phys}}(A)\bigr) \bigr\| \le \frac{C'(1 + r)^4}{R^2}, \tag{5.4}
+\end{equation*}
+where $\beta_{a_x}(c(f)) = c(W_{a_x} f)$ is the magnetic-translation automorphism.
+\end{enumerate}
+\end{lemma}
+
+In Appendix~D, we cancel the $O(R^{-1})$ amplitude and phase terms via Poisson-band Taylor expansion to prove (5.3). For (5.4), set $T_r := P_{B_r(x)} S_\infty : \mathcal{H}_{\mathrm{LLL}} \to \mathcal{K}_r := \ell^2(B_r(x))$. Since $|y| \ge 3r \ge 6$, we have $T_r\phi_0 = 0$, so $K_1 := T_r\iota_1$ and $K_2 := e^{i\arg x}T_r W_{a_x}^*$ satisfy $K_1 K_1^* = K_2 K_2^*$. Their isometric dilations $J_m(e_j) = K_m^* e_j \oplus \sqrt{1-s_j^2}\,e_j'$ have equal defect terms that cancel in $J_1 - J_2 = (K_1^* - K_2^*) \oplus 0$. We then apply a block-matrix Duhamel bound to obtain (5.4) without Gram inversion.
+\begin{proposition}[{Quantitative Local Screening (Theorem 1.3(1))}]
+For $k \ge 1$, neutral $A \in \mathcal{A}_{\mathrm{slot}}(B_r(x))$ with $\|A\| \le 1$ ($r \ge 2$, $R = |x| \ge 4r$), $O := C_{\mathrm{phys}}(A)$, $|\lambda| \le \lambda_*$, and $\|\varphi\|_\infty \le 1$,
+\begin{equation*}
+\bigl|\omega_0^{(k)}(O) - \omega_0(O)\bigr| \le \frac{C_k(1+r)^8}{R^2}, \qquad \bigl|\omega_{\lambda,\varphi}^{(k)}(O) - \omega_{\lambda,\varphi}(O)\bigr| \le \frac{C_k'(1+r)^8}{R^2}. \tag{5.5}
+\end{equation*}
+More generally, for every neutral rapidly local observable $O \in \mathcal{A}_{\mathrm{rloc}}$ centered at $x$ ($R = |x| \ge 8$),
+\begin{equation*}
+\bigl|\omega_0^{(k)}(O) - \omega_0(O)\bigr| \le \frac{C_k''\|O\|_{x, 12}}{R^2}, \qquad \bigl|\omega_{\lambda,\varphi}^{(k)}(O) - \omega_{\lambda,\varphi}(O)\bigr| \le \frac{C_k'''\|O\|_{x, 12}}{R^2}. \tag{5.5'}
+\end{equation*}
+\end{proposition}
+
+Details of the $m \le k$ induction (via Lemmas~A.2(1) and~5.2(2)) and $\alpha_{\lambda,\varphi}$-propagation for (5.5)--(5.5') appear in Appendix~D.
+
+\subsection{Fractional Quasihole Charge \texorpdfstring{$-k/3$}{-k/3} and Disorder Invariance}
+
+\begin{proposition}[{Clean Quasihole Charge $\Delta Q^{(k)}(0, 0) = -k/3$}]
+For every fixed $k \ge 1$ and $R \ge 4(k + 1)$,
+\begin{equation*}
+\left|\omega_0^{(k)}(N_{B_R}) - \omega_0(N_{B_R}) + \frac{k}{3}\right| \le \frac{C_k''}{R^{1/2}}. \tag{5.6}
+\end{equation*}
+In particular, smoothing $\mathbf{1}_{B_R}$ over an annulus of area $2\pi R^{3/2}$ via $\widetilde{N}_R := d\Gamma(\Pi M_{\tilde{\chi}_R}\Pi)$ satisfies
+\begin{equation*}
+\bigl|(\omega_0^{(k)} - \omega_0)(N_{B_R} - \widetilde{N}_R)\bigr| \le \frac{C_k}{R^{1/2}}. \tag{5.7}
+\end{equation*}
+\end{proposition}
+
+In Appendix~D, we smooth $N_{B_R}$ over an annulus of area $2\pi R^{3/2}$ to prove (5.7), bound pinning transport by $O(R^{-3/2})$ via a Gamma-subordinator extension and Lemma~A.2(2), and integrate by parts to convert $\hat{\chi}_R(j+1) - \hat{\chi}_R(j)$ into a radial average of coherent-state projectors; from $\gamma_{\omega_0} = \frac{1}{3}\Pi$, we obtain $-\frac{1}{3} + O(R^{-2})$.
+
+\begin{proposition}[{Disorder Invariance of Excess Charge (Completion of Theorem 1.3)}]
+For every fixed $k \ge 1$, every $\varphi \in L^\infty(\mathbb{R}^2; [-1,1])$, and every $|\lambda| \le \lambda_*$,
+\begin{equation*}
+\Bigl|\bigl(\omega_{\lambda,\varphi}^{(k)}(N_{B_R}) - \omega_{\lambda,\varphi}(N_{B_R})\bigr) - \bigl(\omega_0^{(k)}(N_{B_R}) - \omega_0(N_{B_R})\bigr)\Bigr| \le \frac{C_k'''}{R}. \tag{5.8}
+\end{equation*}
+\end{proposition}
+
+The proof of (5.8) via Duhamel's formula, particle-number duality near $\partial B_R(0)$, and Proposition~5.3 is deferred to Appendix~D.
+
+
+\section{Grand-Canonical Bulk Incompressibility}
+
+A linear energy penalty in $|N - \mathcal{N}|$ pins the ground state to the $N$-particle sector throughout $(\mu_-, \mu_+)$. Fix $N \ge N_*$ ($q = 3(N-1)$), bounded Borel $\varphi : \mathbb{R}^2 \to [-1,1]$, and $|\lambda| \le \lambda_*$. By \cite[Proposition 7.4, (7.19)--(7.21)]{OAI26b}, $G_q := H_q + \mu_0(N - \mathcal{N})$ satisfies
+\begin{equation*}
+G_q \ge a\bigl(H_q + |N - \mathcal{N}|\bigr) \ge g(I - P_{L,N}) \qquad \text{on all of } \mathcal{F}_q, \tag{6.1}
+\end{equation*}
+with $a = \min(\mu_0, [2(1 + C_{\mathrm{num}})]^{-1}) \le \mu_0$, so $\mu_- = \mu_0 - \frac{3}{4}a \ge \frac{1}{4}\mu_0 > 0$. Integrating the relative form bound of \cite[Proposition 8.1 and (8.10)]{OAI26b} along the number-preserving spectral flow $U_q(s)$ (as in Proposition~3.4), we obtain on all of $\mathcal{F}_q$
+\begin{equation*}
+\begin{aligned}
+U_q(\lambda)^*\Bigl(H_q(\lambda,\varphi_q) - \mu_0\mathcal{N} - \bigl(E_0^{(N)}(\lambda,\varphi_q) - \mu_0 N\bigr)I\Bigr)U_q(\lambda)
+&\ge (1 - C_1|\lambda|) G_q \\
+&\ge \frac{3}{4} G_q \ge \frac{3}{4}a\bigl(H_q + |N - \mathcal{N}|\bigr).
+\end{aligned} \tag{6.2}
+\end{equation*}
+Restricting (6.2) to the $n$-particle sector $\bigwedge^n U_q$, we obtain the linear sector penalty $E_0^{(n)}(\lambda,\varphi_q) - E_0^{(N)}(\lambda,\varphi_q) - \mu_0(n - N) \ge \frac{3}{4}a\,|n - N|$ and charge gap $\Delta_c \ge \frac{3}{2}a > 0$. For each $\mu' \in (\mu_-, \mu_+)$, $\Omega_{N,\lambda,\varphi_q}$ is therefore the unique ground state of $H_q(\lambda,\varphi_q) - \mu'\mathcal{N}$ on $\mathcal{F}_q$, with gap $\Delta_{\mathrm{GC}}(\mu') \ge \min(\Delta_*, \frac{3}{4}a - |\mu' - \mu_0|) > 0$. The finite-volume pressure increment is affine, $p_N(\mu',\lambda,\varphi_q) - p_N(\mu_0,\lambda,\varphi_q) = \frac{N}{6\pi(N-1)}(\mu' - \mu_0)$. Letting $N \to \infty$, we obtain $\Delta p(\mu',\lambda,\varphi) = \frac{1}{6\pi}(\mu' - \mu_0)$, constant density $\bar{\rho} \equiv \frac{1}{6\pi}$, zero compressibility $\kappa \equiv 0$, and the transferred GNS gap on $\mathcal{A}_{\mathrm{LLL}}$. We carry out the full proof of Theorem~1.4 in Appendix~D.
+
+
+\section{Discussion}
+
+Theorems~1.1--1.4 establish the bulk gap, Hall plateau $\sigma_H = 1/3$, fractional quasihole charge $-e/3$, and zero compressibility $\kappa = 0$ for Haldane's $V_1$ interaction in the disordered continuum LLL on $\mathbb{R}^2$. Two questions remain open.
+
+\begin{openquestion}
+Under adiabatic transport of well-separated pinning centers in the disordered 2D continuum lowest Landau level, do the quasihole states $\omega_{\lambda,\varphi}^{(k)}$ of Theorem~1.3 acquire the Abelian braiding phase $e^{i\pi/3}$?
+\end{openquestion}
+
+Our proofs rely on the uniform finite-volume gap for Haldane's $V_1$ interaction at $\nu = 1/3$ from \cite{OAI26a,OAI26b}, which is not yet known for higher odd-denominator fillings or Coulomb interactions.
+
+\begin{openquestion}
+Given a uniform finite-volume spectral gap for Laughlin fillings $\nu = 1/(2m+1)$ ($m \ge 2$) or for long-range Coulomb potentials, do the spherical-to-planar limit, staggered-box Hall quantization, and isometric-dilation screening proofs extend?
+\end{openquestion}
+
+
+\begin{appendices}
+\makeatletter\renewcommand{\@seccntformat}[1]{Appendix~\csname the#1\endcsname.\ }\makeatother
+\section{Spherical Preliminaries and North-Flipped Pinning Bounds}
+
+Below we collect the spherical estimates from \cite{OAI26a,OAI26b} needed in Sections~2--6 and their north-south flipped pinning forms for Section~5.
+
+\begin{lemma}[Spherical Stability, Fock Coercivity, and Northern Comparison \cite{OAI26a,OAI26b}]
+\leavevmode
+\begin{enumerate}
+\item \emph{(Uniform Fock gap):} By \cite[Theorem 1.1 and Corollary 1.2]{OAI26a} and \cite[Theorem 2.2]{OAI26b}, for every $0 < \gamma < \gamma_*$ (with $\gamma_* := 4616733319001/10^{14}$) and all sufficiently large $q$, we have $H_q^2 \ge \gamma H_q$ on $\mathcal{F}_q$, and $H_{N,q} \ge \frac{1}{25}(I - P_{L,N})$ on $\bigwedge^N U_q$ for $q = 3(N-1)$.
+\item \emph{(Uniform disorder stability):} By \cite[Theorem 1.1 and \S{}8.2]{OAI26b}, there exist universal $\lambda_* > 0$, $\Delta_* = 1/50$, $C_1 < \infty$ ($C_1\lambda_* \le 1/4$), and $N_* < \infty$ such that for all $N \ge N_*$ ($q = 3(N-1)$), real measurable $\|\varphi_q\|_\infty \le 1$, and $|\lambda| \le \lambda_*$, $H_{N,q}(\lambda,\varphi_q)$ has a unique ground state $\Omega_{N,\lambda,\varphi_q} = U_q(\lambda)\Psi_{L,N}$ with gap $\ge \Delta_*$.
+\item \emph{(Coercive Fock Hamiltonian and relative form bound):} By \cite[Propositions 7.4 and 8.1, (7.21), (8.10)]{OAI26b}, there exist universal $\mu_0 > 0$, $a = \min(\mu_0, [2(1+C_{\mathrm{num}})]^{-1}) > 0$, and $g = a\min(1, g_0) \le \min(a, \frac{4}{3}\Delta_*)$ (where $g_0 = 1/25$ and $\Delta_* = g_0/2$) such that $G_q := H_q + \mu_0(N - \mathcal{N}) \ge a(H_q + |N - \mathcal{N}|) \ge g(I - P_{L,N})$ on all of $\mathcal{F}_q$ (ensuring $\Delta_{\mathrm{GC}}(\mu_0) = \min(\Delta_*, \frac{3}{4}a) \ge \Delta_{\mathrm{Fock}} = \frac{3}{4}g$), and along the number-preserving spectral flow $U_q(s)$ of \cite[\S{}8.2]{OAI26b}, $\frac{d}{ds}(U_q(s)^* H_s U_q(s) - E_0(s)I) = \int_{S_q} A_x(s)\,dA(x)$ satisfies $-C_1 G_q \le \int A_x(s)\,dA(x) \le C_1 G_q$ on all of $\mathcal{F}_q$.
+\item \emph{(Northern comparison at $h = 0$):} By \cite[Lemma 5.4]{OAI26b}, there exist fixed $c \ge 0$ and $b_0 \ge 1$ such that for every neutral Hermitian slot observable $O = O^* \in \mathcal{A}_{\mathrm{slot}}(B_r(0))$ with $\|O\| \le 1$ ($r \ge 2$) and $q' = 3N > C r^{b_0}$, the $E$-branch isometry $J_{E,q'} : Z_{N, q'-3} \to Z_{N+1, q'}$ obeys $J_{E,q'}^* O J_{E,q'} - O = D_{q',3}(O) + R_{q',E}(O)$ on $Z_{N, q'-3}$ with $\|D_{q',3}(O)\| \le C r^c/(q')^2$ and $\|R_{q',E}(O)\| \le C_D (q')^{-D}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[{North-South Flipped $d = 1$ Pinning Transport and Diagonal-Symbol Bounds}]
+Conjugating \cite[Lemma 4.1, Propositions 4.2 and 4.4]{OAI26b} at $d = 1$ by the unitary pole reversal $R_{\mathrm{NS}} : e_j^{(Q)} \mapsto e_{Q-j}^{(Q)}$ (representing an $SU(2)$ half-turn up to phase, canceling on number-preserving operators) yields, for $q_r \ge q_{\mathrm{pin}}$ and $U_{q_r,1}^{\mathrm{N}}(1)$ on $\mathcal{F}_{q_{r-1}}$:
+\begin{enumerate}
+\item \emph{(Local observable transport in the regime $1 \ll m \ll q_r$):} The generator $Y_{q_r,1}^{\mathrm{N}}(s)$ of $U_{q_r,1}^{\mathrm{N}}(s)$ has rapid-locality size $\alpha_{q_r}^{\mathrm{N}}(m) = \frac{v}{(q_r+1)u}$ ($u = 1+m$, $v = 1+q_r-m$), with tempered distance-ratio exponent $4$ on $S_{q_r}$ and $\alpha_{q_r}^{\mathrm{N}}(m) \asymp (1+m)^{-1} \asymp R^{-2}$ for $m \asymp R^2/2 \ll q_r$. By \cite[Lemma 3.8]{OAI26b} (matching \cite[Proof of Corollary 4.3, p. 26]{OAI26b}), for any neutral slot observable $B \in \mathcal{A}_{\mathrm{slot}}(B_r(x))$ with $\|B\| \le 1$ ($r \ge 2$, $R = |x| \ge 4r$, $q_r \gg R^2$),
+\[
+\bigl\|U_{q_r,1}^{\mathrm{N}}(1)^* B U_{q_r,1}^{\mathrm{N}}(1) - B\bigr\| \le \frac{C(1+r)^8}{R^2}.
+\]
+\item \emph{(Change of diagonal symbol):} For any smooth real function $f$ on $[0, q_{r-1}]$ obeying $w(m)^\ell |f^{(\ell)}(m)| \le C_\ell \beta(x)$ for all $\ell \ge 2$, where $\beta > 0$ has a uniform polynomial distance-ratio bound $\beta(y)/\beta(x) \le C(1 + d_{S_{q_r}}(x, y))^\kappa$ globally on $S_{q_r}$, from the proof of \cite[Proposition 4.4]{OAI26b} (via \cite[Lemma 3.11 and (3.31)]{OAI26b}), we obtain
+\[
+\bigl\|U_{q_r,1}^{\mathrm{N}}(1)^* D_{q_{r-1}}(f) U_{q_r,1}^{\mathrm{N}}(1) - D_{q_{r-1}}(f)\bigr\| \le C\int_{S_{q_r}} \alpha_{q_r}^{\mathrm{N}}(m(x))\,\beta(x)\,dA(x).
+\]
+\end{enumerate}
+\end{lemma}
+
+
+
+\section{Proofs of Planar Curvature, Dynamics, and Clustering Estimates}
+
+This appendix gives the derivations of (2.5) and Lemmas~2.1--2.3, followed by the proofs of Theorem~3.1 and Propositions~3.2--3.5 from Section~3.
+
+\begin{proof}[Derivation of (2.5)]
+Expand $Z^{b-1}\zeta = 2^{-b/2}(z_1+z_2)^{b-1}(z_1-z_2)$. The coefficient of $z_1^i z_2^j$ is
+\[
+2^{-b/2}\frac{i-j}{b}\binom{b}{i}.
+\]
+Passing to the normalized wedge basis $\phi_i \wedge \phi_j$, we multiply by $-\sqrt{2}\sqrt{2^b i! j!/(2^b(b-1)!)}$. We obtain (2.5) with positive sign $(j - i) > 0$, matching \cite[(2.5)]{OAI26b}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma 2.1]
+For any $a \in \mathbb{C}$, $(z_1\bar{a} - \bar{z}_1 a) + (z_2\bar{a} - \bar{z}_2 a) = \sqrt{2}(Z\bar{a} - \bar{Z}a)$ while $(z_1 - a) - (z_2 - a) = \sqrt{2}\zeta$, so
+\[
+(W_a^{\otimes 2} v_0^{(\infty)})(z_1, z_2) = -(W_{\sqrt{2}a}\phi_0)(Z)\,\phi_1(\zeta).
+\]
+Changing variables to $w = \sqrt{2}a$ ($d^2a = \frac{1}{2}d^2w$) and applying the coherent-state resolution of the identity in $Z$, we obtain
+\begin{align*}
+\frac{1}{\pi}\int_{\mathbb{R}^2} \bigl|W_a^{\otimes 2} v_0^{(\infty)}\bigr\rangle\bigl\langle W_a^{\otimes 2} v_0^{(\infty)}\bigr|\,d^2a
+&= \left(\frac{1}{2\pi}\int_{\mathbb{R}^2} |W_w\phi_0\rangle\langle W_w\phi_0|\,d^2w\right) \otimes |\phi_1(\zeta)\rangle\langle\phi_1(\zeta)| \\
+&= \Pi_{\mathrm{CM}} \otimes |\phi_1(\zeta)\rangle\langle\phi_1(\zeta)| = P^{(1)}.
+\end{align*}
+Translation invariance and center-of-mass commutation follow directly from this factorization.
+\end{proof}
+
+\begin{proof}[Proof of Lemma 2.2]
+(1) Extend $p_{q,m}(j) := 0$ for $j > q$. Since $(\sqrt{u} - \sqrt{v})^2 \le |u - v|$ for $u, v \ge 0$,
+\[
+\|J_q k_x^{(q)} - k_z^{(\infty)}\|_2^2 = \sum_{j=0}^\infty \bigl(p_{q,m}(j)^{1/2} - p_{\infty,m}(j)^{1/2}\bigr)^2 \le \sum_{j=0}^\infty |p_{q,m}(j) - p_{\infty,m}(j)|.
+\]
+Let $p := m/q \in [0, 1)$, $X_1, \dots, X_q \stackrel{\mathrm{iid}}{\sim} \mathrm{Bernoulli}(p)$, and $Y_1, \dots, Y_q \stackrel{\mathrm{iid}}{\sim} \mathrm{Poisson}(p)$. For each coordinate, we have
+\[
+\sum_{k=0}^\infty \bigl|\mathbb{P}(X_1 = k) - \mathbb{P}(Y_1 = k)\bigr| = 2p(1 - e^{-p}) \le 2p^2.
+\] By subadditivity of total variation under independent sums, we have
+\[
+\sum_{j=0}^\infty |p_{q,m}(j) - p_{\infty,m}(j)| \le 2qp^2 = \frac{2m^2}{q} = \frac{|z|^4}{2q}.
+\]
+Taking square roots, we obtain (2.11).
+
+(2) Comparing \cite[(2.5)]{OAI26b} against (2.5), we have for $0 \le i < j$ with $i + j = b$
+\[
+\left(\frac{v_{b-1}^{(q)}(i, j)}{v_{b-1}^{(\infty)}(i, j)}\right)^2 = \frac{2^{b-1}(q)_i (q)_j}{q(2q-2)_{b-1}} = \frac{\prod_{r=0}^{i-1}(1 - r/q)\,\prod_{s=0}^{j-1}(1 - s/q)}{\prod_{u=1}^{b-1}\bigl(1 - \frac{u+1}{2q}\bigr)}.
+\]
+For $1 \le b \le q^{1/3}$ and $q \ge 8$, every factor lies in $[1/2, 1]$. Using $|\log(1 - t) + t| \le t^2$ for $0 \le t \le 1/2$ and $i^2 + j^2 = \frac{1}{2}(b^2 + (j-i)^2)$, one finds
+\[
+\log\left(\frac{v_{b-1}^{(q)}(i, j)}{v_{b-1}^{(\infty)}(i, j)}\right)^2 = \frac{3b - 2 - (j-i)^2}{4q} + R_{q,b}(i), \qquad |R_{q,b}(i)| \le \frac{i^3 + j^3}{3q^2} + \frac{b^3}{4q^2} \le \frac{b^3}{q^2}.
+\]
+Hence
+\[
+\left|\log\frac{v_{b-1}^{(q)}(i,j)}{v_{b-1}^{(\infty)}(i,j)}\right| \le \frac{b^2}{2q} + \frac{b^3}{2q^2} \le \frac{b^2}{q} \le 1.
+\]
+Since $|e^x - 1| \le 2|x|$ on $[-1, 1]$, we obtain
+\[
+\bigl|v_{b-1}^{(q)}(i,j) - v_{b-1}^{(\infty)}(i,j)\bigr| \le \frac{2b^2}{q}\bigl|v_{b-1}^{(\infty)}(i,j)\bigr|.
+\] Squaring, summing over $i < j$, and using $\|v_{b-1}^{(\infty)}\|_2 = 1$, we obtain (2.12).
+
+(3) Expanding
+\[
+U_q(g_{q,a}) e_j^{(q)} = \binom{q}{j}^{1/2} (c_q z_0 + \bar{\zeta}_q z_1)^{q-j}(-\zeta_q z_0 + c_q z_1)^j,
+\]
+we obtain for each fixed $j, k \ge 0$ and $q \ge j + k$
+\begin{align*}
+\langle \phi_k, J_q U_q(g_{q,a}) e_j^{(q)} \rangle
+&= \sum_{r=0}^{\min(j,k)} \binom{j}{r} \frac{\binom{q}{j}^{1/2}\binom{q-j}{k-r}}{\binom{q}{k}^{1/2}} c_q^{q-j-k+2r} (-\zeta_q)^{j-r} \bar{\zeta}_q^{k-r} \\
+&\xrightarrow{q \to \infty} e^{-|a|^2/4}\sum_{r=0}^{\min(j,k)} \binom{j}{r}\frac{(-a/\sqrt{2})^{j-r}(\bar{a}/\sqrt{2})^{k-r}}{(k-r)!}\sqrt{\frac{k!}{j!}}.
+\end{align*}
+Expanding $(W_a\phi_j)(z)$ in powers of $z$, we identify the limit with $\langle \phi_k, W_a\phi_j \rangle$ for every $k \ge 0$. Thus $J_q U_q(g_{q,a}) e_j^{(q)} \rightharpoonup W_a \phi_j$ weakly in $\mathcal{H}_{\mathrm{LLL}}$. Since both vectors have unit norm, strong convergence (2.13) follows.
+\end{proof}
+
+\paragraph{Explicit planar Parseval frame.}
+Following \cite[\S{}3.1]{OAI26b} (with the consistent azimuth reflection $\phi \mapsto -\phi$ matching (2.2) and (2.10); see also \cite{BDN24}), fix a nonnegative smooth cutoff $\eta \in C_c^\infty(-2, 2)$ positive on $[-1, 1]$. For integers $k \ge 1$ and $j \ge 0$, set
+\begin{equation*}
+\tilde{\xi}_k(j) := \eta\bigl(\sqrt{1 + j} - k\bigr), \qquad \xi_k(j) := \frac{\tilde{\xi}_k(j)}{\bigl(\sum_{k'=1}^\infty \tilde{\xi}_{k'}(j)^2\bigr)^{1/2}}, \qquad L_k := 16(k + 1), \tag{B.1}
+\end{equation*}
+$\Lambda_\infty := \{(k, \ell) : k \ge 1,\; 0 \le \ell < L_k\}$, and define the planar frame atoms and slot centers
+\begin{equation*}
+z_{k\ell}^{(\infty)} := L_k^{-1/2}\sum_{j=0}^\infty \xi_k(j)\,e^{-2\pi i j \ell / L_k}\phi_j \in \mathcal{H}_{\mathrm{LLL}}, \qquad x_{k\ell} := \sqrt{2m_k}\,e^{2\pi i \ell / L_k} \in \mathbb{R}^2, \tag{B.2}
+\end{equation*}
+where $m_k := \max(k^2 - 1, 0)$. Since $\operatorname{supp}\tilde{\xi}_k \subset \{j \ge 0 : |\sqrt{1+j} - k| < 2\}$ has diameter below $L_k$, Fourier orthogonality yields the Parseval resolution and quadratic slot density
+\begin{equation*}
+\sum_{x \in \Lambda_\infty} \bigl|z_x^{(\infty)}\bigr\rangle\bigl\langle z_x^{(\infty)}\bigr| = I_{\mathcal{H}_{\mathrm{LLL}}}, \qquad \#\{x \in \Lambda_\infty : |x - y| \le r\} \le C(1 + r)^2 \qquad (\forall y \in \mathbb{R}^2,\; r \ge 0). \tag{B.3}
+\end{equation*}
+By \cite[Lemma 3.2]{OAI26b}, for all large $q$ the northern-third spherical frame slots ($m_k \le q/3$) use identical windows $\xi_k$ and lengths $L_k$, so
+\begin{equation*}
+J_q\bigl(z_{k\ell}^{(q)}\bigr) = z_{k\ell}^{(\infty)} \qquad \text{for all } (k, \ell) \in \Lambda_\infty \text{ with } m_k \le q/3 \text{ (i.e., } |x_{k\ell}| \le \sqrt{2q/3}\text{)}. \tag{B.4}
+\end{equation*}
+
+\begin{proof}[Proof of Lemma 2.3]
+(1) Fix $x \in \Lambda_\infty$ and $y \in \mathbb{R}^2$, and take $q$ large enough that $m(x), m(y) \le q/3$. By (B.4),
+\[
+\bigl|\langle z_x^{(\infty)}, k_y^{(\infty)} \rangle\bigr| \le \bigl|\langle z_x^{(q)}, k_{\Phi_q^{-1}(y)}^{(q)} \rangle\bigr| + \bigl\|J_q k_{\Phi_q^{-1}(y)}^{(q)} - k_y^{(\infty)}\bigr\|_2.
+\]
+Letting $q \to \infty$ in \cite[Lemma 3.1, (3.7)]{OAI26b} via (2.9) and (2.11), we obtain the first bound in (2.15). For $U_q(g_{q,y}) e_j^{(q)}$, we pass to the same limit via (2.13) and the final claim of \cite[Lemma 3.1]{OAI26b} to obtain the second bound. Let $E_r$ be the orthogonal projection onto $\ell^2(B_r(y))$. Then
+\[
+\bigl\|c(f) - c_{\mathrm{slot}}(E_r S_\infty f)\bigr\| = \bigl\|(I - E_r) S_\infty f\bigr\|_2.
+\]
+Combining this identity with (B.3), we obtain $\|c(W_y \phi_j)\|_{y, l} \le C_{l,j}$ uniformly in $y$.
+
+(2) By (B.3), the planar slot lattice $\Lambda_\infty$ obeys the same quadratic volume bound as \cite[(3.6)]{OAI26b}. By (B.4) and (2.15), its frame atoms match the northern spherical atoms for all large $q$ with $q$-independent decay constants. We repeat the algebraic and combinatorial estimates of \cite[Lemmas 3.4, 3.6--3.9 and (3.12), (3.24)]{OAI26b} directly from the CAR anticommutation relations on $\mathcal{A}_{\mathrm{slot}}$, the quadratic slot density (B.3), and rapid locality of the interaction terms. Since $q$ never enters those steps, we obtain the planar counterparts of \cite[Lemmas 3.4, 3.6--3.9]{OAI26b} with uniform constants on $\mathcal{A}_{\mathrm{slot}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 3.1]
+(1) Since $\Lambda_\infty$ obeys (B.3) and $h_z(\lambda, \varphi)$ is uniformly rapidly local at $z$, we transfer the truncation-and-Duhamel proof of \cite[Lemmas 3.6 and 3.8]{OAI26b} to $H_{\lambda,\varphi}^{(R)}$ on $\mathcal{A}_{\mathrm{slot}}$ with constants independent of $R$ (Lemma 2.3(2)). Fix $R' > R > 2|x|$ and $A \in \mathcal{A}_{\mathrm{rloc}}$ centered at $x$. Since $H_{\lambda,\varphi}^{(R')} - H_{\lambda,\varphi}^{(R)}$ is supported on $|z| > R$, we have
+\[
+\bigl\|e^{it H_{\lambda,\varphi}^{(R)}} A e^{-it H_{\lambda,\varphi}^{(R)}} - e^{it H_{\lambda,\varphi}^{(R')}} A e^{-it H_{\lambda,\varphi}^{(R')}}\bigr\|_{x, D} \le C_D(1 + |t|)^{M_D}(1 + R - |x|)^{-D}\|A\|_{x, D'}.
+\]
+Thus the finite-disk evolutions are Cauchy in norm on $\mathcal{A}_{\mathrm{rloc}}$, uniformly on compact $t$-intervals. By density, they converge in norm on $\mathcal{A}_{\mathrm{LLL}}$ to a group $\tau_t^{(\lambda,\varphi)}$ obeying (3.2). Differentiating at $A \in \mathcal{A}_{\mathrm{rloc}}$ and letting $R \to \infty$, we obtain $\mathcal{A}_{\mathrm{rloc}} \subset \operatorname{Dom}(\overline{\delta}_{\lambda,\varphi})$. Since $\mathcal{A}_{\mathrm{rloc}}$ is norm-dense and $\tau_t^{(\lambda,\varphi)}$-invariant, by Nelson's invariant-core theorem it is a core.
+
+For $\delta_{\mathcal{N}}$, split $A \in \mathcal{A}_{\mathrm{rloc}}$ centered at $x$ into ball shells $\iota_\infty(A) = \sum_{k \ge 0} A^{(k)}$ with $A^{(k)} \in \mathcal{A}_{\mathrm{slot}}(B_{2^{k+1}}(x))$ and $\|A^{(k)}\| \le C_4 \|A\|_{x,4} 2^{-4k}$. From (B.3), we have $\# B_{2^{k+1}}(x) \le C 2^{2k}$. Thus the trigonometric polynomial $\theta \mapsto \gamma_\theta(C_{\mathrm{phys}}(A^{(k)}))$ has Fourier frequencies in $[-C 2^{2k}, C 2^{2k}]$. By Bernstein's inequality, we have
+\[
+\bigl\|\delta_{\mathcal{N}}(C_{\mathrm{phys}}(A^{(k)}))\bigr\| \le C 2^{2k}\|A^{(k)}\|, \qquad \|\delta_{\mathcal{N}}(A)\| \le C' \|A\|_{x,4}
+\]
+after summing over $k \ge 0$. Thus $\mathcal{A}_{\mathrm{rloc}} \subset \operatorname{Dom}(\delta_{\mathcal{N}})$. Since $\gamma_{-\mu' t}$ commutes with $\tau_t^{(\lambda,\varphi)}$ and acts isometrically on each slot ball, $\mathcal{A}_{\mathrm{rloc}}$ is also an invariant core for $\overline{\delta}_{\lambda,\varphi}^{(\mu')}$, with $\left.\frac{d}{dt}\right|_{t=0}\gamma_{-\mu' t}(A) = -i\mu'\delta_{\mathcal{N}}(A)$.
+
+(2) Fix $A \in \mathcal{A}_{\mathrm{fin}}$ supported in orbitals $0, \dots, M$. Set $B_1 := \lfloor q^{1/6} \rfloor$ and $R_1 := \sqrt{B_1} \asymp q^{1/12}$. To avoid a sharp cutoff at $b = B_1$, let $\sum_\nu \zeta_\nu(b)^2 = 1$ be the smooth row partition of unity of \cite[(3.29)]{OAI26b} with window centers $M_\nu$. Set $\mathcal{V}_{B_1} := \{\nu : \operatorname{supp}\zeta_\nu \subset [1, B_1]\}$ and define the common row weight
+\[
+w_{B_1}(b) := \sum_{\nu \in \mathcal{V}_{B_1}} \zeta_\nu(b)^2 \in [0, 1].
+\]
+Then $w_{B_1}(b) = 1$ for $1 \le b \le B_1 - C\sqrt{B_1}$ and $w_{B_1}(b) = 0$ for $b > B_1$. We define the truncated core Hamiltonians in $\mathcal{A}_{\mathrm{LLL}}$ by
+\[
+H_{q,s}^{\mathrm{tr}} := \sum_{b=1}^{B_1} w_{B_1}(b)\,B(v_{b-1}^{(q)})^* B(v_{b-1}^{(q)}) + s\kappa_q \int_{|z| \le R_1} \varphi(z)\,c^*(J_q k_{\Phi_q^{-1}(z)}^{(q)}) c(J_q k_{\Phi_q^{-1}(z)}^{(q)})\,d^2z,
+\]
+\[
+H_{\infty,s}^{\mathrm{tr}} := \sum_{b=1}^{B_1} w_{B_1}(b)\,B(v_{b-1}^{(\infty)})^* B(v_{b-1}^{(\infty)}) + \frac{s}{2\pi}\int_{|z| \le R_1} \varphi(z)\,c^*(k_z^{(\infty)}) c(k_z^{(\infty)})\,d^2z.
+\]
+By Lemma 2.1, on every finite-particle sector both $\sum_{b=1}^\infty B(v_{b-1}^{(\infty)})^* B(v_{b-1}^{(\infty)})$ and $\int_{\mathbb{R}^2} h_z^{(0)}\,d^2z$ equal the two-body lift $L_2(P^{(1)})$. Hence their norm-convergent commutators with $A \in \mathcal{A}_{\mathrm{rloc}}$ agree in $\mathcal{A}_{\mathrm{LLL}}$, and we transfer the pair-row decomposition \cite[Lemma 3.10, (3.27)--(3.29)]{OAI26b} to $\mathbb{R}^2$ with $w_\infty(m) = \sqrt{1+m}$. Since $H_{q,s}^{\mathrm{tr}}$ and $H_{\infty,s}^{\mathrm{tr}}$ retain exact subsets of the wavepackets $L_{\nu,\phi}^* L_{\nu,\phi}$ from \cite[(3.29)]{OAI26b}, both the retained cores and the removed tails $H_q(s,\varphi_q) - H_{q,s}^{\mathrm{tr}}$ and $H_{\infty,s} - H_{\infty,s}^{\mathrm{tr}}$ obey \cite[Lemma 3.6]{OAI26b} uniformly. We bound the three steps between $\tau_t^{(q,s,\varphi_q)}(A)$ and $\tau_t^{(s,\varphi)}(A)$:
+\begin{itemize}
+\item \emph{Spherical tail removal:} Every removed wavepacket $\nu \notin \mathcal{V}_{B_1}$ has radial center $M_\nu \ge B_1/2 - C\sqrt{B_1} \asymp R_1^2/2$, and every removed Toeplitz term has $|z| > R_1$, at distance $\ge c R_1$ from the north pole. By \cite[Lemma 3.8]{OAI26b}, we have
+\[
+\bigl\|\tau_t^{(q,s,\varphi_q)}(A) - e^{it H_{q,s}^{\mathrm{tr}}} A e^{-it H_{q,s}^{\mathrm{tr}}}\bigr\| \le C_D(1+|t|)^{M_D}(1+R_1)^{-D}\|A\|_{0, D'}.
+\]
+\item \emph{Core norm comparison:} Each row $1 \le b \le B_1$ sums $\lceil b/2 \rceil \le b$ pairs $i < j$ with $i+j=b$ and $0 \le w_{B_1}(b) \le 1$. By Cauchy--Schwarz and (2.12), we have
+\[
+\|B(v_{b-1}^{(q)}) - B(v_{b-1}^{(\infty)})\| \le \sqrt{b}\|J_q^{\wedge 2} v_{b-1}^{(q)} - v_{b-1}^{(\infty)}\|_2 \le \frac{2b^{5/2}}{q}, \qquad \|B(v_{b-1}^{(q)})\|,\, \|B(v_{b-1}^{(\infty)})\| \le \sqrt{b}.
+\]
+Summing over $1 \le b \le B_1 = \lfloor q^{1/6}\rfloor$, we bound the pair-core difference by $4 B_1^4/q \le 4 q^{-1/3}$. For the Toeplitz core, from $|\kappa_q - \frac{1}{2\pi}| = \frac{1}{2\pi q}$, $\|c^*(f)c(f) - c^*(g)c(g)\| \le 2\|f-g\|_2$, and (2.11), we obtain a difference at most $C R_1^4/\sqrt{q} \le C q^{-1/6}$. Thus
+\[
+\sup_{|s|\le 1} \bigl\|H_{q,s}^{\mathrm{tr}} - H_{\infty,s}^{\mathrm{tr}}\bigr\| \le C q^{-1/6},
+\]
+and Duhamel's formula bounds the core dynamics difference by $2CT\|A\| q^{-1/6} \to 0$.
+\item \emph{Planar tail restoration:} By the planar version of \cite[Lemma 3.8]{OAI26b}, we obtain
+\[
+\bigl\|e^{it H_{\infty,s}^{\mathrm{tr}}} A e^{-it H_{\infty,s}^{\mathrm{tr}}} - \tau_t^{(s,\varphi)}(A)\bigr\| \le C_D(1+|t|)^{M_D}(1+R_1)^{-D}\|A\|_{0,D'} \to 0.
+\]
+
+\end{itemize}
+Combining these three bounds, we obtain (3.4) on $\mathcal{A}_{\mathrm{fin}}$, and density extends it to $\mathcal{A}_{\mathrm{LLL}}$. Applying the same decomposition to the commutators, we establish the first limit in (3.3). Since $\delta_{\mathcal{N}}(A) = [\mathcal{N}, A]$, every $A \in \mathcal{A}_q$ satisfies $i[\mu'(N-\mathcal{N}), A] = -i\mu'\delta_{\mathcal{N}}(A)$, and we obtain the second limit in (3.3).
+\end{proof}
+
+\begin{proof}[Proof of Proposition 3.2]
+(1) Existence, uniqueness, strong continuity, and uniform rapid locality of $\alpha_{s,\varphi}$ as the $R_0 \to \infty$ norm limit of the evolutions $\alpha_{s,\varphi}^{(R_0)}$ generated by $D^{(R_0)}(s,\varphi) = \int_{|z|\le R_0} d_z(s,\varphi)\,d^2z$ follow directly from time-dependent planar Lieb--Robinson and Duhamel bounds (as in Theorem 3.1(1), \cite[Theorem 4.5]{BMNS12}, and \cite[\S\S{}3--4, 6]{NSY18}).
+
+(2) Fix $A \in \mathcal{A}_{\mathrm{fin}}$ and $\varepsilon > 0$. By uniform rapid locality of $d_z^{(q)}(s)$ and $d_z(s,\varphi)$, choose $R_0 \ge 2$ so large that for all large $q$ and $|s| \le \lambda_*$,
+\[
+\bigl\|\alpha_{q,s,\varphi_q}(A) - \alpha_{q,s,\varphi_q}^{(R_0)}(A)\bigr\| < \frac{\varepsilon}{3}, \qquad \bigl\|\alpha_{s,\varphi}(A) - \alpha_{s,\varphi}^{(R_0)}(A)\bigr\| < \frac{\varepsilon}{3}.
+\] At fixed $R_0$, from Theorem~3.1(2) and Lemma~2.2(1) we have
+\[
+\sup_{|s|\le\lambda_*} \bigl\|\tau_t^{(q,s,\varphi_q)}(V_{\Phi_q^{-1}(z)}^{(q)}) - \tau_t^{(s,\varphi)}(V_z^{(\infty)}(\varphi))\bigr\| \to 0
+\]
+for every $(z, t) \in B_{R_0}(0) \times \mathbb{R}$, and after multiplication by the kernel $W(t)$ the difference has the integrable majorant $4|W(t)|$. By dominated convergence in $t$ and $z$, we obtain $\sup_{|s|\le\lambda_*} \|D_q^{(R_0)}(s) - D^{(R_0)}(s,\varphi)\| \to 0$, so by Duhamel's formula we have
+\[
+\bigl\|\alpha_{q,s,\varphi_q}^{(R_0)}(A) - \alpha_{s,\varphi}^{(R_0)}(A)\bigr\| < \frac{\varepsilon}{3}
+\]
+for all large $q$. Density of $\mathcal{A}_{\mathrm{fin}}$ yields (3.11).
+\end{proof}
+
+\begin{proof}[Proof of Proposition 3.3]
+Since $\Omega_{N,0}$ has definite particle number $N$, we have $\omega_{N,0}(A) = 0$ whenever $A$ has zero gauge average. It therefore suffices to prove Cauchy convergence on neutral Hermitian $A \in \mathcal{A}_{\mathrm{rloc}}$.
+
+Fix a neutral Hermitian $O \in \mathcal{A}_{\mathrm{slot}}(B_r(0))$ with $\|O\| \le 1$ and $r \ge 2$. For $q = 3(N-1)$ and $q' = q + 3 = 3N$ with $q' > C r^{b_0}$ ($b_0, c$ from \cite[Lemma 5.4]{OAI26b}, with $b_0 \ge 2$ and $C \ge 3$, which only makes the condition stronger), all slots in $B_r(0)$ coincide in $\Lambda_q$, $\Lambda_{q'}$, and $\Lambda_\infty$ by (B.4). At filled flux $q' = 3N$, $Z_{N+1,q'} = \mathbb{C}\Omega_{N+1,0}$ has hole number $h = 0$, so the branch decomposition of \cite[\S{}5.1--\S{}5.4]{OAI26b} has solely the $E$-branch isometry $J_{E,q'} : Z_{N,q} \to Z_{N+1,q'}$ (since the $F$-branch maps from $Z_{N+1, q'-1} = \{0\}$). Applying \cite[Lemma 5.4]{OAI26b} (Appendix~A) at $h = 0$, we have $J_{E,q'}^* O J_{E,q'} - O = D_{q',3}(O) + R_{q',E}(O)$ on $Z_{N,q}$, with $\|D_{q',3}(O)\| \le C r^c/(q')^2$ and $\|R_{q',E}(O)\| \le C_D (q')^{-D}$. Evaluating in $\Omega_{N,0}$ (since $J_{E,q'}\Omega_{N,0} = \Omega_{N+1,0}$ up to phase), we obtain
+\[
+\bigl|\omega_{N+1,0}(O) - \omega_{N,0}(O)\bigr| = \bigl|\langle \Omega_{N,0}, (J_{E,q'}^* O J_{E,q'} - O)\Omega_{N,0}\rangle\bigr| \le \frac{C' r^c}{N^2} \qquad (N \ge C'' r^{b_0}).
+\]
+Now expand any neutral Hermitian $A \in \mathcal{A}_{\mathrm{rloc}}$ into ball shells $\iota_\infty(A) = \sum_{k \ge 0} A^{(k)}$ with $A^{(k)} \in \mathcal{A}_{\mathrm{slot}}(B_{2^{k+1}}(0))$ and $\|A^{(k)}\| \le C_l \|A\|_{0,l} 2^{-kl}$ \cite[(3.12)]{OAI26b}. Splitting at $2^{k+1} \le c_0 N^{1/b_0}$ and setting $l = D_0 := \max\{c+2, 2b_0\}$, we obtain $|\omega_{N+1,0}(A) - \omega_{N,0}(A)| \le C\|A\|_{0,D_0}/N^2$. Summing over $N$, we establish full-sequence convergence with rate $O(\|A\|_{0,D_0}/N)$ on $\mathcal{A}_{\mathrm{rloc}}$ and weak-$*$ convergence $\omega_{N,0} \to \omega_0$ on $\mathcal{A}_{\mathrm{LLL}}$.
+
+Gauge and rotation invariance pass immediately from $\omega_{N,0}$ to $\omega_0$. For magnetic-translation invariance, let $\beta_a, \beta_{q,a}$ be the Bogoliubov automorphisms induced by $W_a$ and $U_q(g_{q,a})$. By Lemma 2.2(3) and $\|c(f)-c(g)\| = \|f-g\|_2$, $\|\beta_{q,a}(A) - \beta_a(A)\| \to 0$ on $\mathcal{A}_{\mathrm{fin}}$. By $SU(2)$-invariance of $\Omega_{N,0}$, we have
+\[
+\omega_0(\beta_a(A)) = \lim_{N\to\infty} \omega_{N,0}(\beta_{q,a}(A)) = \lim_{N\to\infty} \omega_{N,0}(A) = \omega_0(A)
+\]
+on $\mathcal{A}_{\mathrm{fin}}$, and hence on $\mathcal{A}_{\mathrm{LLL}}$. Therefore $\gamma_{\omega_0}$ commutes with all $W_a$. By irreducibility and Schur's lemma, we have $\gamma_{\omega_0} = \nu \Pi$. By $SU(2)$-invariance of $\Omega_{N,0}$,
+\[
+\nu = \omega_0(c^*(\phi_0)c(\phi_0)) = \lim_{N\to\infty} \omega_{N,0}\bigl(c^*(e_0^{(q)}) c(e_0^{(q)})\bigr) = \lim_{N\to\infty} \frac{N}{q+1} = \lim_{N\to\infty} \frac{N}{3N-2} = \frac{1}{3}.
+\]
+Finally, by (3.8), Proposition 3.2(2), and $\omega_{N,0} \to \omega_0$, for every $A \in \mathcal{A}_{\mathrm{fin}}$ we have
+\[
+\bigl|\omega_{N,\lambda,\varphi_q}(A) - \omega_0(\alpha_{\lambda,\varphi}(A))\bigr| \le \bigl\|\alpha_{q,\lambda,\varphi_q}(A) - \alpha_{\lambda,\varphi}(A)\bigr\| + \bigl|\omega_{N,0}(\alpha_{\lambda,\varphi}(A)) - \omega_0(\alpha_{\lambda,\varphi}(A))\bigr| \to 0,
+\] proving $\omega_{N,\lambda,\varphi_q} \xrightarrow{w^*} \omega_{\lambda,\varphi}$ on $\mathcal{A}_{\mathrm{LLL}}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition 3.4]
+Set $G_q := H_q + \mu_0(N - \mathcal{N})$ and $G_q(\lambda, \varphi_q) := H_q(\lambda, \varphi_q) + \mu_0(N - \mathcal{N})$. By \cite[Proposition 7.4, (7.21)]{OAI26b}, $G_q \ge g(I - P_{L,N})$ on all of $\mathcal{F}_q$. Since $[U_q(s), \mathcal{N}] = 0$, one has $U_q(s)^* \mu_0(N - \mathcal{N}) U_q(s) = \mu_0(N - \mathcal{N})$ identically on $\mathcal{F}_q$. Differentiating $U_q(s)^*(G_q(s,\varphi_q) - E_0(s)I)U_q(s)$ on all of $\mathcal{F}_q$ yields $\int_{S_q} A_x(s)\,dA(x)$, which satisfies $-C_1 G_q \le \int A_x(s)\,dA(x) \le C_1 G_q$ on all of $\mathcal{F}_q$ by \cite[Proposition 8.1 and (8.10)]{OAI26b} (with $C_1 \lambda_* \le 1/4$ by \cite[\S{}8.2, p. 55]{OAI26b}). Integrating from $0$ to $\lambda$ and conjugating back by $U_q(\lambda)$, we have on all of $\mathcal{F}_q$
+\begin{equation*}
+G_q(\lambda,\varphi_q) - E_0(\lambda) I \ge \frac{3}{4} U_q(\lambda) G_q U_q(\lambda)^* \ge \Delta_{\mathrm{Fock}}\bigl(I - |\Omega_{N,\lambda,\varphi_q}\rangle\langle\Omega_{N,\lambda,\varphi_q}|\bigr). \tag{B.5}
+\end{equation*}
+Fix $A \in \mathcal{A}_{\mathrm{fin}}$ supported in orbitals $0, \dots, M$ and take $q \ge M$. Evaluating (B.5) on $A\Omega_{N,\lambda,\varphi_q}$ and letting $N \to \infty$ via Theorem~3.1(2) and Proposition~3.3, we obtain (3.13) for $A \in \mathcal{A}_{\mathrm{fin}}$.
+
+To extend (3.13) from $\mathcal{A}_{\mathrm{fin}}$ to all $A \in \mathcal{A}_{\mathrm{rloc}}$, we expand $\iota_\infty(A) = \sum_{k=0}^\infty A^{(k)}$ with $A^{(k)} \in \mathcal{A}_{\mathrm{slot}}(B_{2^{k+1}}(0))$ and $\|A^{(k)}\| \le C_L\|A\|_{0,L} 2^{-kL}$. Set
+\[
+A_K := \sum_{k=0}^K C_{\mathrm{phys}}(A^{(k)}),
+\]
+where $C_{\mathrm{phys}} : \mathcal{A}_{\mathrm{slot}} \to \mathcal{A}_{\mathrm{LLL}}$ is the planar vacuum-compression map \cite[(3.24)]{OAI26b}, which satisfies $C_{\mathrm{phys}}(\iota_\infty(A)) = A$ and preserves neutrality. By (B.1)--(B.2), each slot in $B_{2^{K+1}}(0)$ is supported inside orbitals $0, \dots, (2^{K+1}+3)^2$. Thus $A_K \in \mathcal{A}_{\mathrm{fin}}$. By the planar version of \cite[Lemma 3.9]{OAI26b}, we have $\|C_{\mathrm{phys}}(A^{(k)})\|_{0,D} \le C_D 2^{k p_D}\|A^{(k)}\|$. Choosing $L > p_D$, we obtain $\|A - A_K\|_{0,D} \to 0$ for every $D > 0$. By Lemma~2.3(2), we have $A_K \to A$ and
+\[
+\delta_{\lambda,\varphi}^{(\mu_0)}(A_K) \to \delta_{\lambda,\varphi}^{(\mu_0)}(A)
+\]
+in norm. Since $\mathcal{A}_{\mathrm{rloc}}$ is a core for $\overline{\delta}_{\lambda,\varphi}^{(\mu_0)}$, we obtain (3.13) and the full GNS gap $\ge \Delta_{\mathrm{Fock}}$. Restricting to neutral $A \in \mathcal{A}_{\mathrm{fin}} \cap \mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$, we stay inside $\bigwedge^N U_q$; from \cite[(8.11)]{OAI26b}, we have the gap $\ge \frac{3}{4}g_0 > \Delta_*$ ($g_0$ at $\lambda = 0$), and we obtain (3.12).
+
+Part~(3) (purity) was proved in Section~3.3.
+\end{proof}
+
+\begin{proof}[Proof of Proposition 3.5]
+Split $A$ and $B$ into even and odd parts. Opposite-parity terms vanish by gauge invariance, so take $A$ and $B$ of common parity $\epsilon \in \{0, 1\}$. If $\epsilon = 0$, recenter $A \mapsto A - \omega_{\lambda,\varphi}(A)I$ and $B \mapsto B - \omega_{\lambda,\varphi}(B)I$, which at most doubles $\|\cdot\|_{x,D'}$. If $\epsilon = 1$, both expectations already vanish. Write $\omega = \omega_{\lambda,\varphi}$, $\tau_t = \tau_t^{(\lambda,\varphi;\mu_0)}$, $G = G_{\lambda,\varphi}^{\mathrm{GNS}}$, $\Delta = \Delta_{\mathrm{Fock}} > 0$, and $d := 1 + |x - y|$, absorbing $d < d_0(D)$ into $C_D$.
+
+Let $E_G$ be the spectral measure of $G \ge 0$. Since $\langle \Omega, \pi(A)\Omega\rangle = \langle \Omega, \pi(B)\Omega\rangle = 0$ and $\operatorname{Spec}(G) \setminus \{0\} \subset [\Delta, \infty)$ by Proposition 3.4(2), both spectral measures
+\[
+d\mu_+(E) := d\langle \pi(A^*)\Omega, E_G(E)\pi(B)\Omega\rangle, \qquad d\mu_-(E) := d\langle \pi(B^*)\Omega, E_G(E)\pi(A)\Omega\rangle
+\]
+are supported on $[\Delta, \infty)$ with total variation at most $\|A\|\|B\|$. By Lemma 2.3(2) and Theorem 3.1(1) (specifically the Bernstein bound $\|\delta_{\mathcal{N}}(B)\| \le C\|B\|_{y, 4}$),
+\[
+\|G\pi(B)\Omega\| = \bigl\|\pi\bigl(\delta_{\lambda,\varphi}^{(\mu_0)}(B)\bigr)\Omega\bigr\| \le C_0 \|B\|_{y, L_0}.
+\]
+
+Fix $\alpha, S, b > 0$ with $2\alpha b \le \Delta/2$ and $\alpha b^2 \le 1/2$. First,
+\[
+\bigl|\omega(AB) - \langle \pi(A^*)\Omega, e^{-bG}\pi(B)\Omega\rangle\bigr| \le b\|A\|\|G\pi(B)\Omega\| \le C_0 b\|A\|\|B\|_{y,L_0}.
+\]
+Next use $e^{-bE} = \frac{1}{2\pi i}\lim_{T\to\infty}\int_{-T}^T \frac{e^{itE}}{t - ib}\,dt$ for $E, b > 0$. Inserting $1 = e^{-\alpha t^2} + (1 - e^{-\alpha t^2})$ and $A\tau_t(B) = (-1)^\epsilon \tau_t(B)A + [A, \tau_t(B)]_{\mathrm{gr}}$ as in \cite{HK06} and \cite[\S{}3.2]{NS06} splits $\langle \pi(A^*)\Omega, e^{-bG}\pi(B)\Omega\rangle = \mathrm{I} + \mathrm{II} + \mathrm{III}$, where
+\[
+\mathrm{I} := \frac{(-1)^\epsilon}{2\pi i}\int_{\mathbb{R}} \omega(\tau_t(B)A)\frac{e^{-\alpha t^2}}{t - ib}\,dt, \qquad \mathrm{II} := \frac{1}{2\pi i}\int_{\mathbb{R}} \omega\bigl([A,\tau_t(B)]_{\mathrm{gr}}\bigr)\frac{e^{-\alpha t^2}}{t - ib}\,dt,
+\]
+\[
+\mathrm{III} := \int_\Delta^\infty \left(e^{-bE} - \frac{1}{2\pi i}\int_{\mathbb{R}} \frac{e^{itE} e^{-\alpha t^2}}{t - ib}\,dt\right) d\mu_+(E).
+\]
+Substitute $\frac{1}{i(t - ib)} = \int_0^\infty e^{-s(b + it)}\,ds$ ($b > 0$) and apply Fubini's theorem. For $E \ge \Delta$,
+\[
+\frac{1}{2\pi i}\int_{\mathbb{R}} \frac{e^{-itE} e^{-\alpha t^2}}{t - ib}\,dt = \frac{1}{2\sqrt{\pi\alpha}}\int_0^\infty e^{-sb} e^{-(E+s)^2/(4\alpha)}\,ds \in \left(0,\, \frac{1}{2} e^{-\Delta^2/(4\alpha)}\right],
+\]
+so $|\mathrm{I}| \le \frac{1}{2}\|A\|\|B\| e^{-\Delta^2/(4\alpha)}$. Substituting $w = s - E$, we obtain
+\[
+\frac{1}{2\pi i}\int_{\mathbb{R}} \frac{e^{itE} e^{-\alpha t^2}}{t - ib}\,dt = e^{-bE + \alpha b^2}\left(1 - \frac{1}{2\sqrt{\pi\alpha}}\int_{-\infty}^{-E} e^{-(w+2\alpha b)^2/(4\alpha)}\,dw\right).
+\]
+Since $2\alpha b \le E/2$ and $\alpha b^2 \le 1/2$, we obtain $|\mathrm{III}| \le \|A\|\|B\|(2\alpha b^2 + e^{-\Delta^2/(16\alpha)})$. For $\mathrm{II}$, we split the integral at $|t| = S$. On $|t| \le S$, from Theorem~3.1(1) and Lemma~2.3(2) we have
+\[
+\bigl\|[A,\tau_t(B)]_{\mathrm{gr}}\bigr\| \le C_L(1+S)^{M_L}\|A\|_{x,L'}\|B\|_{y,L'} d^{-L},
+\]
+and $\int_{-S}^S (t^2+b^2)^{-1/2}\,dt \le 2\log(2S/b + 2)$. On $|t| > S$, we bound the Gaussian tail by
+\[
+\|A\|\|B\|(\pi\alpha S^2)^{-1} e^{-\alpha S^2}.
+\]
+
+We choose
+\[
+\alpha := \frac{\Delta^2}{16(D+1)\log d}, \qquad S := \frac{4(D+1)\log d}{\Delta}, \qquad b := d^{-D}, \qquad L := D + 1.
+\]
+Then $e^{-\Delta^2/(16\alpha)} = e^{-\alpha S^2} = d^{-(D+1)}$ and $(1+S)^{M_{D+1}}\log(2S/b+2)\,d^{-(D+1)} \le C_D' d^{-D}$ for $d \ge d_0(D)$. We obtain (3.14) and complete the proof of Theorem~1.1.
+\end{proof}
+
+\section{Proofs of Continuum Kubo Currents, Plateau Constancy, and Ramp Averaging}
+
+Here we prove the trace-class, boundary-current, staggered-box, and ramp-averaging results of Section~4 (Lemmas~4.1, 4.3, 4.6, 4.8, 4.9, Propositions~4.2, 4.4, 4.5, and the general-disorder step of Theorem~4.7).
+
+\begin{proof}[Proof of Lemma 4.1]
+By magnetic-translation covariance it suffices to take $(a, b) = (0, 0)$. Since $\Pi[\chi_1, \Pi][\chi_2, \Pi]\Pi = -\Pi\chi_1(I - \Pi)\chi_2\Pi = \Pi\chi_1\Pi\chi_2\Pi - \Pi\chi_1\chi_2\Pi$, subtracting the $(1 \leftrightarrow 2)$-swap cancels $\Pi\chi_1\chi_2\Pi$ and yields
+\[
+C_{(0,0)} = \Pi\bigl([\chi_1, \Pi][\chi_2, \Pi] - [\chi_2, \Pi][\chi_1, \Pi]\bigr)\Pi = \Pi(\widetilde{A}_1 \widetilde{B}_2 - \widetilde{A}_2 \widetilde{B}_1)\Pi,
+\]
+where $\langle t \rangle := (1+t^2)^{1/2}$, $\widetilde{A}_1 := [\chi_1, \Pi] M_{\langle u_1 \rangle/\langle u_2 \rangle}$, $\widetilde{B}_2 := M_{\langle u_2 \rangle/\langle u_1 \rangle}[\chi_2, \Pi]$, and $\widetilde{A}_2, \widetilde{B}_1$ are the $(1 \leftrightarrow 2)$-swaps. Whenever $\chi_1(y) \neq \chi_1(u)$, the coordinates $y_1$ and $u_1$ have opposite signs, so $|u_1| \le |y - u|$ and $|y - u|^2 \ge \frac{1}{2}|y - u|^2 + \frac{1}{2}u_1^2$. Hence
+\begin{align*}
+\|\widetilde{A}_1\|_{\mathrm{HS}}^2
+&= \iint \frac{e^{-\frac{1}{2}|y-u|^2}}{4\pi^2}|\chi_1(y) - \chi_1(u)|^2 \frac{1+u_1^2}{1+u_2^2}\,dy\,du \\
+&\le \frac{1}{4\pi^2}\int_{\mathbb{R}} \frac{du_2}{1+u_2^2}\int_{\mathbb{R}} (1+u_1^2) e^{-u_1^2/4}\,du_1 \int_{\mathbb{R}^2} e^{-|w|^2/4}\,dw < \infty.
+\end{align*}
+By symmetry all four factors are Hilbert--Schmidt, so $C_{(0,0)} \in \mathcal{S}_1(\mathcal{H}_{\mathrm{LLL}})$. On the support of $(\chi_1(y)-\chi_1(u))(\chi_2(u)-\chi_2(v))$, one has $|u_1| \le |y-u|$ and $|u_2| \le |u-v|$, and hence
+\[
+|u|^2 \le |y - u|^2 + |u - v|^2.
+\]
+Inserting the weight $M_{e^{c|x|^2}}$ with $c = 1/16$ shows that both $M_{e^{c|x|^2}} C_{(0,0)}$ and $C_{(0,0)} M_{e^{c|x|^2}}$ are trace-class. Compressing to frame slots in $B_R(0)$ via Lemma~2.3(1), we obtain
+\[
+\|C_{(0,0)} - C^{(R)}\|_1 \le C_D(1+R)^{-D}, \qquad \|d\Gamma(C_{(0,0)})\|_{0,D} \le C_D. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition 4.2]
+Since $C_{(0,0)} \in \mathcal{S}_1(L^2(\mathbb{R}^2))$ has a continuous integral kernel with Gaussian decay in both variables, $\operatorname{Tr}(C_{(0,0)}) = \int_{\mathbb{R}^2} C_{(0,0)}(x, x)\,dx$. Expanding $\Pi\chi_1\Pi\chi_2\Pi - \Pi\chi_2\Pi\chi_1\Pi$ and subtracting the $(1 \leftrightarrow 2)$-symmetric combination $\iint \Pi(x,u)\Pi(u,v)\Pi(v,x)[\chi_1(x)\chi_2(v) + \chi_1(u)\chi_2(x) - \chi_1(x)\chi_2(x)]\,du\,dv$ (using $\int \Pi(x,u)\Pi(u,v)\,du = \Pi(x,v)$) yields
+\begin{multline*}
+C_{(0,0)}(x, x) = \iint_{\mathbb{R}^2\times\mathbb{R}^2} \Pi(x,u)\Pi(u,v)\Pi(v,x)\Bigl[(\chi_1(u)-\chi_1(x))(\chi_2(v)-\chi_2(x)) \\
+- (\chi_2(u)-\chi_2(x))(\chi_1(v)-\chi_1(x))\Bigr]\,du\,dv.
+\end{multline*}
+Set $a = u - x$ and $b = v - x$. On the support of the first product, $|x_1| \le |a_1|$ and $|x_2| \le |b_2|$ (with $a$ and $b$ interchanged for the second), so the triple integral is absolutely convergent. Using the Bergman phase
+\[
+\Pi(x, x+a)\Pi(x+a, x+b)\Pi(x+b, x) = \frac{1}{(2\pi)^3}\exp\!\left(-\frac{1}{2}(|a|^2 + |b|^2 - a\cdot b) - \frac{i}{2}(a_1 b_2 - a_2 b_1)\right)
+\]
+and integrating first over $x \in \mathbb{R}^2$ via $\int_{\mathbb{R}} (\mathbf{1}_{[0,\infty)}(s+t) - \mathbf{1}_{[0,\infty)}(s))\,ds = t$, we obtain
+\[
+\operatorname{Tr}(C_{(0,0)}) = \frac{1}{(2\pi)^3}\iint_{\mathbb{R}^2\times\mathbb{R}^2} e^{-\frac{1}{2}(|a|^2 + |b|^2 - a\cdot b)} e^{-\frac{i}{2}(a_1 b_2 - a_2 b_1)}(a_1 b_2 - a_2 b_1)\,da\,db = i\,I'(1/2),
+\]
+where
+\[
+I(\lambda) := \frac{1}{(2\pi)^3}\iint_{\mathbb{R}^2\times\mathbb{R}^2} \exp\!\left(-\frac{1}{2}(|a|^2+|b|^2-a\cdot b) - i\lambda(a_1 b_2 - a_2 b_1)\right) da\,db.
+\] Completing the square in $a \in \mathbb{R}^2$, we obtain a factor $2\pi$ and remaining exponent $-\frac{3+4\lambda^2}{8}|b|^2$. Integrating over $b \in \mathbb{R}^2$, we find
+\[
+I(\lambda) = \frac{2\pi}{(2\pi)^3}\cdot \frac{8\pi}{3 + 4\lambda^2} = \frac{2}{\pi(3 + 4\lambda^2)}, \qquad I'(\lambda) = -\frac{16\lambda}{\pi(3+4\lambda^2)^2}, \qquad I'(1/2) = -\frac{1}{2\pi}.
+\]
+Hence $\operatorname{Tr}(C_{(0,0)}) = i I'(1/2) = -\frac{i}{2\pi}$ and $+2\pi i\,\operatorname{Tr}(C_{(0,0)}) = +1$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma 4.3]
+For any measurable sets $S, T \subset \mathbb{R}^2$, the coherent-state resolution yields
+\[
+\Pi\mathbf{1}_S\Pi\mathbf{1}_T\Pi = \frac{1}{2\pi}\int_T (\Pi\mathbf{1}_S k_y^{(\infty)})\langle k_y^{(\infty)}|\,dy, \qquad \|\Pi\mathbf{1}_S\Pi\mathbf{1}_T\Pi\|_1 \le \frac{1}{2\pi}\int_T \|\mathbf{1}_S k_y^{(\infty)}\|_2\,dy,
+\]
+with $\|\mathbf{1}_S k_y^{(\infty)}\|_2 \le e^{-\frac{1}{4}\operatorname{dist}(y, S)^2}$. Writing $\mathbf{1}_{B_1(M)} = \chi_1 - r_1$ (where $r_1 = \mathbf{1}_{\{x_1 \ge 0\} \setminus B_1(M)}$ sits at distance at least $M$ from $B_2(M)$), we obtain $\|[\Pi r_1\Pi, \Pi\mathbf{1}_{B_2(M)}\Pi]\|_1 \le \frac{2}{\pi}M^2 e^{-M^2/4}$. Writing $\mathbf{1}_{B_2(M)} = (\chi_2^{(0)} - \chi_2^{(M)}) - r_2^+ - r_2^-$ where $r_2^\pm = \mathbf{1}_{\{\pm x_1 > M,\, 0 \le x_2 \le M\}}$, we note $[\Pi\chi_1\Pi, \Pi(\chi_2^{(0)} - \chi_2^{(M)})\Pi] = C_{(0,0)} - C_{(0,M)}$, while $r_2^-$ is at distance $> M$ from $\{x_1 \ge 0\}$ and $r_2^+$ is at distance $> M$ from $\{x_1 < 0\}$ (replacing $\chi_1$ by $1 - \mathbf{1}_{\{x_1 < 0\}}$ inside the commutator), bounding both commutators in trace norm by $C M e^{-M^2/4}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition 4.4]
+(1) Set $f_z(u) := \chi_1^{(a)}(u) - \chi_1^{(a)}(z)$. Then $|f_z| \le 1$ and $\operatorname{dist}(z, \operatorname{supp} f_z) = |z_1 - a|$. Each term of $j_{1,z}^{(a)}$ replaces one factor $c^\#(v)$ ($v \in \{\phi_{0,z}, \phi_{1,z}\}$) by $c^\#(T_{\mathbb{R}^2}(f_z) v)$, where
+\[
+\|T_{\mathbb{R}^2}(f_z) v\|_2 \le \|f_z v\|_2 \le C e^{-|z_1 - a|^2/8}.
+\]
+We combine this Gaussian bound with Lemma~2.3(1) via $\min(e^{-c|z_1-a|^2}, (1+r)^{-2D}) \le e^{-\frac{c}{2}|z_1-a|^2}(1+r)^{-D}$. From Lemma~2.3(2), we obtain (1).
+
+(2) Since $\|A\|_{(a, y_2), D} \le C_D(1 + |y_1 - a|)^D \|A\|_{(y_1, y_2), D}$, we integrate (1) at exponent $2D + 2$ over $y_1 \in \mathbb{R}$. Applying the rapid locality of $\mathcal{I}_{s,\varphi}$ from Section~3.2, we obtain (2).
+
+(3) By Lemma 2.3(2),
+\[
+\bigl\|[k_1^{(a)}(s,\varphi; y_2),\, k_2^{(b)}(s,\varphi; x_1)]\bigr\|_{(a,b), D} \le C_D''\Bigl(1 + \sqrt{(x_1-a)^2+(y_2-b)^2}\Bigr)^{-D-3},
+\]
+which is integrable over $\mathbb{R}^2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition 4.5]
+(1) For bounded $B$, $J_B$ converges absolutely in norm in $\mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$ and $\frac{d}{dt}\tau_t^{(\lambda,\varphi)}(Q_B) = \tau_t^{(\lambda,\varphi)}(J_B)$. Differentiating $\pi(\tau_t(Q_B))\Omega = e^{it\widehat{H}}\pi(Q_B)\Omega$ at $t = 0$, we obtain $\pi(Q_B)\Omega \in \operatorname{Dom}(\widehat{H})$ and $\pi(J_B)\Omega = i\widehat{H}\pi(Q_B)\Omega$. Integrating against $W(t)$ via (3.6) and the spectral theorem yields
+\begin{align*}
+\pi(K_B)\Omega &= \int_{\mathbb{R}} W(t)\,e^{it\widehat{H}}\bigl(i\widehat{H}\pi(Q_B)\Omega\bigr)\,dt = (i F(\widehat{H}))(i\widehat{H})\pi(Q_B)\Omega \\
+&= -\widehat{H} F(\widehat{H})\pi(Q_B)\Omega = (I - P_\Omega)\pi(Q_B)\Omega,
+\end{align*}
+since $-\omega F(\omega)$ equals $0$ at $\omega = 0$ and $+1$ on $[\Delta_*, \infty)$. By Hermiticity of $Q_{B_j}$ and $K_{B_j}$,
+\[
+\omega_{\lambda,\varphi}([K_{B_1}, K_{B_2}]) = \langle (I-P_\Omega)\pi(Q_{B_1})\Omega, (I-P_\Omega)\pi(Q_{B_2})\Omega\rangle - (1 \leftrightarrow 2) = \omega_{\lambda,\varphi}([Q_{B_1}, Q_{B_2}]),
+\]
+proving (4.10).
+
+(2) Put $\Delta W := \widetilde{W} - W$. Its Fourier transform $i(\widetilde{F}(\omega) - F(\omega))$ vanishes on $\{0\} \cup [\Delta_*, \infty) \supset \operatorname{Spec}(\widehat{H})$, so $\pi(\int \Delta W(t)\tau_t(A)\,dt)\Omega = 0$ for every $A \in \mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}$. Setting $\delta_2(x_1) := \widetilde{k}_2(x_1) - k_2(x_1)$, we obtain $\pi(\delta_2(x_1))\Omega = 0$. Therefore $\omega_{\lambda,\varphi}([k_1(y_2), \delta_2(x_1)]) = 0$ pointwise and after integration over $\mathbb{R}^2$. By symmetry, $\omega_{\lambda,\varphi}([\widetilde{K}_1 - K_1, \widetilde{K}_2]) = 0$.
+
+(3) Fix $R_2 \ge 1$ and $M > 2R_2$, and set $K_{2, R_2}^{\mathrm{seg}} := \mathcal{I}_{\lambda,\varphi}(J_{2, R_2}^{\mathrm{seg}}) = \int_{-R_2}^{R_2} k_2^{(0)}(\lambda,\varphi; x_1)\,dx_1$. On $\operatorname{Spec}(\widehat{H}) \subset \{0\} \cup [\Delta_*, \infty)$, from (3.6) and the spectral theorem we have
+\[
+\pi(K_{2, R_2}^{\mathrm{seg}})\Omega = i F(\widehat{H})\pi(J_{2, R_2}^{\mathrm{seg}})\Omega = -i\widehat{H}^{-1}(I-P_\Omega)\pi(J_{2, R_2}^{\mathrm{seg}})\Omega.
+\]
+Hence $(I - P_\Omega)\pi(J_{2, R_2}^{\mathrm{seg}})\Omega = i\widehat{H}\,\pi(K_{2, R_2}^{\mathrm{seg}})\Omega$. Also $Y_{1,M}^* = -Y_{1,M}$, and (4.9) yields
+\[
+\pi(Y_{1,M})\Omega = F(\widehat{H})\pi(Q_{1,M})\Omega = -\widehat{H}^{-1}(I-P_\Omega)\pi(Q_{1,M})\Omega = -\widehat{H}^{-1}\pi(K_{1,M})\Omega.
+\]
+Since $\pi(K_{1,M})\Omega \perp \Omega$, direct inner-product evaluation yields
+\begin{align*}
+-\omega_{\lambda,\varphi}\bigl([Y_{1,M}, J_{2, R_2}^{\mathrm{seg}}]\bigr)
+&= -\Bigl(\langle \widehat{H}^{-1}\pi(K_{1,M})\Omega,\, i\widehat{H}\pi(K_{2, R_2}^{\mathrm{seg}})\Omega\rangle - \langle i\widehat{H}\pi(K_{2, R_2}^{\mathrm{seg}})\Omega,\, -\widehat{H}^{-1}\pi(K_{1,M})\Omega\rangle\Bigr) \\
+&= -i\,\omega_{\lambda,\varphi}\bigl([K_{1,M}, K_{2, R_2}^{\mathrm{seg}}]\bigr).
+\end{align*}
+The support of $K_{2, R_2}^{\mathrm{seg}}$ sits along $[-R_2, R_2] \times \{0\}$, at distance at least $M - R_2 \ge M/2$ from every edge of $\partial B_1(M)$ except $\{0\} \times [-2M, 2M]$. By the strip decomposition of Lemma~4.6, we therefore have
+\[
+\lim_{M \to \infty} \bigl[K_{1,M}, K_{2, R_2}^{\mathrm{seg}}\bigr] = \int_{\mathbb{R}}\int_{-R_2}^{R_2} \bigl[k_1^{(0)}(\lambda,\varphi; y_2),\, k_2^{(0)}(\lambda,\varphi; x_1)\bigr]\,dx_1\,dy_2
+\]
+in operator norm. As $R_2 \to \infty$, Proposition 4.4(3) sends this integral to $[K_1(\lambda,\varphi), K_2(\lambda,\varphi)]$.
+
+Recall that the strip-cut contact current is
+\begin{multline*}
+J_{2, R_2}^{\mathrm{cont}}(M) := i\,d\Gamma\!\Bigl(\Pi\bigl([\mathbf{1}_{B_1(M)}, \Pi]\,M_{\mathbf{1}_{[-R_2, R_2]}(x_1)}[\chi_2^{(0)}, \Pi] \\
+- [\chi_2^{(0)}, \Pi]\,M_{\mathbf{1}_{[-R_2, R_2]}(x_1)}[\mathbf{1}_{B_1(M)}, \Pi]\bigr)\Pi\Bigr) \in \mathcal{A}_{\mathrm{rloc}} \cap \mathcal{A}_{\mathrm{LLL}}^{\mathrm{neut}}.
+\end{multline*}
+Write $\mathbf{1}_{B_1(M)} = \chi_1^{(0)} - r_1$. Although $M_{\mathbf{1}_{[-R_2,R_2]}(x_1)}$ acts on the full vertical strip $[-R_2,R_2]\times\mathbb{R}$, the product $M_{\mathbf{1}_{[-R_2,R_2]}(x_1)}[\chi_2^{(0)}, \Pi]$ decays exponentially away from $[-R_2, R_2]\times\{0\}$. That segment lies at distance at least $M$ from $\operatorname{supp} r_1$. By the Hilbert--Schmidt factorization of Lemma~4.1, the one-particle kernel converges in trace norm as $M \to \infty$. Thus $J_{2, R_2}^{\mathrm{cont}}(M)$ converges in CAR operator norm to
+\[
+i\,d\Gamma\Bigl(\Pi\bigl([\chi_1^{(0)}, \Pi]M_{\mathbf{1}_{[-R_2,R_2]}(x_1)}[\chi_2^{(0)}, \Pi] - (1 \leftrightarrow 2)\bigr)\Pi\Bigr).
+\]
+Letting $R_2 \to \infty$, we apply (4.2) and dominated convergence in Hilbert--Schmidt norm to see that this one-particle kernel converges in trace norm to $C_{(0,0)}$, and the CAR lift converges in norm to $i\,d\Gamma(C_{(0,0)})$.
+
+Finally, set $E := M_{\mathbf{1}_{[-R_2, R_2]}(x_1)}$. Applying the strip-localized commutator prescription to $\lambda\varphi$ in $J_{2, R_2}^{\mathrm{seg}}$ differs from $[T_{E\varphi}, T_{\chi_2^{(0)}}]$ by $T_\varphi L - L^* T_\varphi$, where
+\[
+L := -\Pi[E, \Pi][\chi_2^{(0)}, \Pi]\Pi.
+\]
+By Lemma~4.1, $L$ decays exponentially away from the two endpoints $(\pm R_2, 0)$. Its linear-response contribution vanishes as $M \to \infty$ then $R_2 \to \infty$, so both prescriptions give the same response of the state for the fixed background $\lambda\varphi$. Adding both limits and multiplying by $2\pi$, we obtain (4.11) (cf. \cite{ASS94,EGS05,HM15,BBDF18,BBDF20,KS20}).
+\end{proof}
+
+\begin{proof}[Proof of Lemma 4.6]
+We drop $s$ and $\varphi$ from the notation. Write $J_{j,M} = \int_{\mathbb{R}^2} j_{j,M,z}\,dz$; by Proposition~4.4(1), we have $\|j_{j,M,z}\|_{z,D} \le C_D(1 + \operatorname{dist}(z, \partial B_j(M)))^{-D}$. For the first box, we partition $\mathbb{R}^2$ into $S_1^{\mathrm{in}} := \{|z_1| \le M/2,\, |z_2| \le 3M/2\}$ and $S_1^{\mathrm{out}} := \mathbb{R}^2 \setminus S_1^{\mathrm{in}}$. For the second box, we partition $\mathbb{R}^2$ into $S_2^- := \{|z_1| \le M/2,\, z_2 \le M/2\}$, $S_2^+ := \{|z_1| \le M/2,\, z_2 > M/2\}$, and $S_2^{\mathrm{out}} := \{|z_1| > M/2\}$. We thus split $K_{1,M} = K_{1,M}^{\mathrm{in}} + K_{1,M}^{\mathrm{out}}$ and $K_{2,M} = K_{2,M}^- + K_{2,M}^+ + K_{2,M}^{\mathrm{out}}$.
+
+First, on $S_1^{\mathrm{in}}$, $\mathbf{1}_{B_1(M)} - \chi_1^{(0)}$ is supported at distance $\ge M/2$ from $S_1^{\mathrm{in}}$, so we have
+\[
+\Bigl\|K_{1,M}^{\mathrm{in}} - \int_{|y_2|\le 3M/2} k_1^{(0)}(y_2)\,dy_2\Bigr\| \le C_D M^{-D}, \qquad \Bigl\|K_{2,M}^- - \int_{|x_1|\le M/2} k_2^{(0)}(x_1)\,dx_1\Bigr\| \le C_D M^{-D},
+\]
+and on $S_2^+$ (since $[h_z, d\Gamma(\Pi)] = 0$ and $\mathbf{1}_{B_2(M)} - (1 - \chi_2^{(M)})$ lies at distance $\ge M/2$), we similarly have
+\[
+\Bigl\|K_{2,M}^+ + \int_{|x_1|\le M/2} k_2^{(M)}(x_1)\,dx_1\Bigr\| \le C_D M^{-D}.
+\] Because discarded infinite-line tails outside $|y_2| \le 3M/2$, $|x_1| \le M/2$ have separation $\ge M/2$, from Proposition~4.4(3) we obtain
+\[
+\Bigl\|[K_{1,M}^{\mathrm{in}}, K_{2,M}^- + K_{2,M}^+] - \bigl([K_1^{(0)}, K_2^{(0)}] - [K_1^{(0)}, K_2^{(M)}]\bigr)\Bigr\| \le C_D M^{-D}.
+\]
+
+Second, every remaining term is a commutator $[\mathcal{I}(j_{1,M,z}), \mathcal{I}(j_{2,M,w})]$ with $z \in S_1^{\mathrm{out}}$ or $w \in S_2^{\mathrm{out}}$, bounded in norm by
+\[
+C_D(1 + d_1(z))^{-D}(1 + d_2(w))^{-D}(1 + |z-w|)^{-D},
+\]
+where $d_j(\cdot) := \operatorname{dist}(\cdot, \partial B_j(M))$. Pick closest points $p \in \partial B_1(M)$ to $z$ and $q \in \partial B_2(M)$ to $w$. We verify (4.13) for every $(z, w)$ with $z \in S_1^{\mathrm{out}}$ or $w \in S_2^{\mathrm{out}}$.
+Indeed, if $p \in \{x_1 = 2M\} \cup \{|x_2| = 2M\}$, then $\operatorname{dist}(p, B_2(M)) \ge M$, so $d_1(z) + d_2(w) + |z-w| \ge |p-q| \ge M$. Otherwise $p \in \{0\} \times [-2M, 2M]$: if $z \in S_1^{\mathrm{out}}$, either $|z_1| > M/2$ (so $d_1(z) = |z-p| \ge |z_1| > M/2$) or $|z_2| > 3M/2$ (so since $q_2 \in [0, M]$, $|z-w| + d_2(w) \ge |z-q| \ge |z_2 - q_2| > M/2$); if $w \in S_2^{\mathrm{out}}$, then $|w_1| > M/2$ and $p_1 = 0$, so $d_1(z) + |z-w| \ge |p-w| \ge |w_1| > M/2$. This proves (4.13). Thus $\max(d_1(z), d_2(w), |z-w|) \ge M/6$. Borrowing half the decay exponent, we obtain $(1 + M/6)^{-D/2}$ while the remaining factor integrates over $(\mathbb{R}^2)^2$ to at most $C M^2$, establishing (4.12).
+\end{proof}
+
+\begin{proof}[Completion of Theorem 4.7 (Arbitrary Disorder)]
+\emph{Arbitrary $\varphi \in L^\infty(\mathbb{R}^2; [-1,1])$.} The difference $H_{s,\varphi} - H_{s,\varphi_R}$ vanishes inside $B_R(0)$ for all $R \ge 1$ and $|s| \le \lambda_*$. From the planar \cite[Lemma 3.8]{OAI26b} at the origin, we have
+\[
+\bigl\|\Sigma(\lambda,\varphi) - \Sigma(\lambda,\varphi_R)\bigr\| \le C_D R^{-D}, \qquad \bigl\|\alpha_{\lambda,\varphi}(\Sigma(\lambda,\varphi)) - \alpha_{\lambda,\varphi_R}(\Sigma(\lambda,\varphi))\bigr\| \le C_D R^{-D}.
+\]
+Thus $|\sigma_H(\omega_{\lambda,\varphi}) - \sigma_H(\omega_{\lambda,\varphi_R})| \le C_D R^{-D} \to 0$ as $R \to \infty$. Combining this limit with (4.16), we obtain (4.14).
+\end{proof}
+
+\begin{proof}[Proof of Lemma 4.8]
+(1) Pass to center-of-mass and relative coordinates $Z = (z_1 + z_2)/\sqrt{2}$ and $\zeta = (z_1 - z_2)/\sqrt{2}$. By Lemma~2.1, we have $P^{(1)} = \Pi_{\mathrm{CM}} \otimes |\phi_1(\zeta)\rangle\langle\phi_1(\zeta)|$. On the other hand, $\Pi(x_1^{(1)} + x_1^{(2)})\Pi = (\Pi_{\mathrm{CM}}\sqrt{2}\operatorname{Re}(Z)\Pi_{\mathrm{CM}}) \otimes I_\zeta$ (and the same holds for $x_2$) acts only on the center-of-mass factor. Thus the two operators commute on the core of finite linear combinations of Fock--Bargmann pair states.
+
+(2) Since $R_{1,L}(x) = (x_1 + L) + \Delta R_{1,-}(x) + \Delta R_{1,+}(x)$ and $[P^{(1)}, \Pi(x_1^{(1)}+L)\Pi + \Pi(x_1^{(2)}+L)\Pi] = 0$, we obtain the splitting into $D_{1,-L} + D_{1,+L}$. We verify (4.19) for $\sigma = +$; the case $\sigma = -$ follows by reflection. Shift horizontally by $L$, so $\Delta R_+(x) = -x_1\mathbf{1}_{\{x_1 > 0\}}$. From Lemma~2.1, we have
+\[
+\bigl|P^{(1)}(u_1,u_2; v_1,v_2)\bigr| \le C|u_1-u_2||v_1-v_2|\exp\!\Bigl(-\frac{1}{8}\bigl(|u_1-u_2|^2+|v_1-v_2|^2+|(u_1+u_2)-(v_1+v_2)|^2\bigr)\Bigr).
+\]
+In $D_+ = i[P^{(1)}, \Pi\Delta R_+^{(1)}\Pi + \Pi\Delta R_+^{(2)}\Pi]$, every intermediate integration point $w$ lies in $\{w_1 > 0\}$. Set $m_- := \min(-u_{1,1}, -u_{2,1}, -v_{1,1}, -v_{2,1})$. For $m_- > 0$, we obtain the Gaussian bound $C e^{-c_0 m_-^2}$. Next write $\Delta R_+(x) = -x_1 + x_1\mathbf{1}_{\{x_1 < 0\}}$. Since $[P^{(1)}, \Pi(-x_1^{(1)}-x_1^{(2)})\Pi] = 0$, we rewrite
+\[
+D_+ = i\bigl[P^{(1)},\, \Pi(x_1\mathbf{1}_{\{x_1 < 0\}})^{(1)}\Pi + \Pi(x_1\mathbf{1}_{\{x_1 < 0\}})^{(2)}\Pi\bigr].
+\]
+Every intermediate point now lies in $\{w_1 < 0\}$. Setting $m_+ := \min(u_{1,1}, u_{2,1}, v_{1,1}, v_{2,1})$, we have the bound $C e^{-c_0 m_+^2}$ for $m_+ > 0$. Set $S := \max(|u_{1,1}|, |u_{2,1}|, |v_{1,1}|, |v_{2,1}|)$ and $\delta := \max(|u_1-u_2|, |v_1-v_2|, |u_1-v_1|)$. The four $x_1$-coordinates span a diameter of at most $3\delta$, and hence $\max(m_-, m_+, 3\delta) \ge S/2$. Combining this inequality with the pairwise Gaussian decay of $P^{(1)}$, we obtain (4.19).
+
+We next expand $D_{1,\sigma L}$ in the Parseval frame $\{z_\alpha^{(\infty)}\}_{\alpha \in \Lambda_\infty}$ by inserting $I_{\bigwedge^2 \mathcal{H}_{\mathrm{LLL}}} = \frac{1}{2}\sum_{\alpha_1,\alpha_2} |z_{\alpha_1}^{(\infty)}\wedge z_{\alpha_2}^{(\infty)}\rangle\langle z_{\alpha_1}^{(\infty)}\wedge z_{\alpha_2}^{(\infty)}|$ on both sides. We obtain
+\[
+d\Gamma_2(D_{1,\sigma L}) = \frac{1}{4}\sum_{\alpha_1,\alpha_2,\beta_1,\beta_2} \bigl\langle z_{\alpha_1}^{(\infty)} \wedge z_{\alpha_2}^{(\infty)},\, D_{1,\sigma L}(z_{\beta_1}^{(\infty)} \wedge z_{\beta_2}^{(\infty)})\bigr\rangle\, c^*(z_{\alpha_1}^{(\infty)}) c^*(z_{\alpha_2}^{(\infty)}) c(z_{\beta_2}^{(\infty)}) c(z_{\beta_1}^{(\infty)}).
+\]
+By (4.19) and Lemma~2.3(1), each matrix element decays super-polynomially in the distances from all four slot centers to $\{x_1 = \sigma L\}$ and in all pairwise distances. Grouping 4-tuples by $n := \lfloor \frac{1}{4}\sum_k y_2(\alpha_k/\beta_k) \rfloor \in \mathbb{Z}$ and symmetrizing, we obtain $d_{1,\sigma,n}^{(L)}$ and $\mathcal{I}_0(d_{1,\sigma,n}^{(L)})$ satisfying (4.20).
+\end{proof}
+
+\begin{proof}[Proof of Lemma 4.9]
+Fix $L \ge 1$ and choose a strip cutoff $R \ge 10L$. Define the bounded operators
+\[
+K_1^{(a), R} := \int_{-R}^R k_1^{(a)}(0; y_2)\,dy_2, \qquad K_2^{(b), R} := \int_{-R}^R k_2^{(b)}(0; x_1)\,dx_1.
+\] By Proposition 4.4(3), any term with $|y_2| > R$ or $|x_1| > R$ has separation $\ge R - L$, so
+\begin{equation*}
+\Bigl\|\iint_{[-L,L]^2} [K_1^{(a)}(0), K_2^{(b)}(0)]\,da\,db - \Bigl[\int_{-L}^L K_1^{(a), R}\,da,\; \int_{-L}^L K_2^{(b), R}\,db\Bigr]\Bigr\| \le C_D L^2 (R - L)^{-D}. \tag{C.1}
+\end{equation*}
+Define
+\[
+r_{1,y} := \int_{-L}^L j_{1,y}^{(a)}(0)\,da = i\bigl[h_y^{(0)}, d\Gamma\bigl(\Pi(R_{1,L} - R_{1,L}(y))\Pi\bigr)\bigr],
+\]
+so $\|r_{1,y}\|_{y, D} \le 2L C_D(1 + \operatorname{dist}(y_1, [-L,L]))^{-D}$ by Proposition 4.4(1). Put
+\[
+K_{1,\sigma L}^{(R)} := \sum_{|n| \le R} \mathcal{I}_0\bigl(d_{1,\sigma,n}^{(L)}\bigr), \qquad M_1(R) := \int_{|y_2|\le R} \mathcal{I}_0(r_{1,y})\,dy - \sum_{\sigma=\pm} K_{1,\sigma L}^{(R)} \in \mathcal{A}_{\mathrm{LLL}},
+\]
+with symmetric $K_{2,\tau L}^{(R)}$ and $M_2(R)$.
+
+To bound $[M_1(R), X]$ for any bounded $X \in \mathcal{A}_{\mathrm{rloc}}$ without formal infinite sums, fix a second outer cutoff $S > 2R$ and set
+\[
+M_1(R, S) := -\int_{R < |y_2| \le S} \mathcal{I}_0(r_{1,y})\,dy + \sum_{\sigma = \pm} \sum_{R < |n| \le S} \mathcal{I}_0\bigl(d_{1,\sigma,n}^{(L)}\bigr) \in \mathcal{A}_{\mathrm{LLL}}.
+\]
+Then $M_1(R) - M_1(R, S) = \mathcal{I}_0(\Delta_1(S))$, where
+\[
+\Delta_1(S) := \int_{|y_2| \le S} r_{1,y}\,dy - \sum_{\sigma=\pm}\sum_{|n|\le S} d_{1,\sigma,n}^{(L)}.
+\] Both $\int_{\mathbb{R}^2} r_{1,y}\,dy$ and $\sum_{\sigma=\pm}\sum_{n\in\mathbb{Z}} d_{1,\sigma,n}^{(L)}$ represent the same two-body operator $d\Gamma_2(D_{1,-L} + D_{1,+L})$ on all finite-particle, finite-orbital vectors in Fock space by Lemma~4.8(2). Therefore, for every $A \in \mathcal{A}_{\mathrm{fin}}$ and by rapid-locality decay for every $A \in \mathcal{A}_{\mathrm{rloc}}$,
+\[
+\lim_{S \to \infty} \bigl\|[\Delta_1(S),\, A]\bigr\| = 0, \qquad \sup_{S > 2R} \bigl\|[\Delta_1(S),\, A]\bigr\| \le C L \|A\|_{x, D'}.
+\]
+In the identity
+\[
+\bigl[\mathcal{I}_0(\Delta_1(S)), X\bigr] = \int_{\mathbb{R}} W(t)\,\tau_t^{(0)}\bigl([\Delta_1(S), \tau_{-t}^{(0)}(X)]\bigr)\,dt,
+\]
+from Theorem~3.1(1) we have the $S$-independent integrable majorant $C L (1+|t|)^{M_{D'}} \|X\|_{x, D''} |W(t)| \in L^1(\mathbb{R})$. By dominated convergence, we obtain $\lim_{S\to\infty} \|[M_1(R) - M_1(R, S), X]\| = 0$ for every $X \in \mathcal{A}_{\mathrm{rloc}}$, namely
+\begin{equation*}
+\bigl[M_1(R),\, X\bigr] = \lim_{S \to \infty} \bigl[M_1(R, S),\, X\bigr] \qquad \text{in operator norm in } \mathcal{A}_{\mathrm{LLL}}. \tag{C.2}
+\end{equation*}
+Symmetrically, $[Y, M_2(R)] = \lim_{S' \to \infty} [Y, M_2(R, S')]$ in norm for every $Y \in \mathcal{A}_{\mathrm{rloc}}$. Expand
+\begin{align*}
+\Bigl[\int_{-L}^L K_1^{(a), R}\,da,\; \int_{-L}^L K_2^{(b), R}\,db\Bigr]
+&= \sum_{\sigma,\tau=\pm} \bigl[K_{1,\sigma L}^{(R)}, K_{2,\tau L}^{(R)}\bigr] + \sum_{\tau=\pm}\bigl[M_1(R), K_{2,\tau L}^{(R)}\bigr] \\
+&\quad + \sum_{\sigma=\pm}\bigl[K_{1,\sigma L}^{(R)}, M_2(R)\bigr] + \bigl[M_1(R), M_2(R)\bigr].
+\end{align*}
+Since $M_1(R, S), M_2(R), K_{j, \pm L}^{(R)} \in \mathcal{A}_{\mathrm{rloc}}$, we evaluate the last three terms via (C.2). In norm, we have
+\[
+\bigl[M_1(R), M_2(R)\bigr] = \lim_{S \to \infty}\lim_{S' \to \infty}\bigl[M_1(R, S), M_2(R, S')\bigr],
+\]
+sending $S' \to \infty$ first at fixed $S, R$ and then $S \to \infty$ at fixed $R$:
+\begin{enumerate}
+\item In $[M_1(R, S), K_{2,\tau L}^{(R)}]$, each summand of $M_1(R, S)$ has $|y_2| > R$ with horizontal decay $(1 + \operatorname{dist}(y_1, [-L,L]))^{-D}$. Each summand of $K_{2,\tau L}^{(R)}$ sits at $(m, \tau L)$, at vertical distance $|y_2 - \tau L| \ge R - L$. Integrating the commutator bound of Lemma~2.3(2), we obtain norm at most $C_D L^2 (R - L)^{-D+2}$ for all $S > 2R$.
+\item By symmetry, we have $\|[K_{1,\sigma L}^{(R)}, M_2(R, S')]\| \le C_D L^2 (R - L)^{-D+2}$ for all $S' > 2R$.
+\item In $[M_1(R, S), M_2(R, S')]$, the first factor has $|y_2| > R$ (localized near $[-L,L]$ in $y_1$), and the second has $|x_1| > R$ (localized near $[-L,L]$ in $x_2$). We split the sums by $\{|y_1| \le R/2\}$ vs. $\{|y_1| > R/2\}$, and by $\{|x_2| \le R/2\}$ vs. $\{|x_2| > R/2\}$. On each piece, we have either separation $\ge R/2$ or transverse decay $(1 + R/2 - L)^{-D}$. Summing, we bound the commutator norm by $C_D L^4 (R/2 - L)^{-D+4}$ for all $S, S' > 2R$.
+\end{enumerate}
+We send $S' \to \infty$ and then $S \to \infty$ at fixed $R, L$. The omitted tails $|n| > R$ or $|m| > R$ in $[K_{1,\sigma L}, K_{2,\tau L}]$ sit at distance $\ge R - L$ from $(\sigma L, \tau L)$, and contribute at most $C_D(R - L)^{-D+2}$. Letting $R \to \infty$ in (C.1), we obtain (4.21) in operator norm.
+\end{proof}
+
+\section{Proofs of Quasihole Charge, Screening, and Grand-Canonical Incompressibility}
+
+Below we supply the remaining proofs for Sections~5 and~6: Lemmas~5.1--5.2, Propositions~5.3--5.5, and the completion of Theorem~1.4.
+
+\begin{proof}[Proof of Lemma 5.1]
+(1) By \cite[Lemma 2.1 and (5.2)]{OAI26b}, every $\psi \in Z_{N,q_r}$ has polynomial $S(z)\prod_{i<j}(z_{i,0}z_{j,1}-z_{i,1}z_{j,0})^3$ with $S$ symmetric and homogeneous of degree $r$ in each $(z_{i,0}, z_{i,1})$. Requiring $c_j^{(q_r)}\psi = 0$ for $0 \le j < r$ forces $z_{i,1}^r \mid S$ for every $i$, hence $S = \mathrm{const}\cdot \prod_{i=1}^N z_{i,1}^r$. Because $L_z = \sum_j j c_j^* c_j$ measures total degree in $\{z_{i,1}\}_{i=1}^N$, this polynomial uniquely maximizes $L_z$ on $Z_{N,q_r}$ with eigenvalue $\frac{3}{2}N(N-1) + rN$.
+
+(2) By \cite[Lemma 4.1 and Proposition 4.2]{OAI26b} (at $d = 1$) conjugated by $R_{\mathrm{NS}} : e_j^{(Q)} \mapsto e_{Q-j}^{(Q)}$, the unitary $U_{q_r,1}^{\mathrm{N}}(1)$ preserves both $\mathcal{N}$ and $L_z$ and maps $Z_{N, q_{r-1}}$ onto $\exp(D_{q_{r-1}}(g_{q_r,1}^{\mathrm{N}})) Z_{N, q_{r-1}}$, where $g_{q_r, 1}^{\mathrm{N}}(j)$ is given by (5.2).
+Since $U_{q_r,1}^{\mathrm{N}}(1)$ commutes with $L_z$, it maps the unique 1-dimensional maximal-$L_z$ eigenspace $\mathbb{C}\Psi_{N,r-1}^{\mathrm{qh}} \subset Z_{N,q_{r-1}}$ onto $\mathbb{C}\exp(D_{q_{r-1}}(g_{q_r,1}^{\mathrm{N}}))\Psi_{N,r-1}^{\mathrm{qh}}$, and $\iota_{q_r,1}^{\mathrm{N}}$ maps the latter onto $\mathbb{C}\Psi_{N,r}^{\mathrm{qh}}$, proving (5.1).
+
+(3) Observe from (5.2) that in the pair-row normalization \cite[(4.4)]{OAI26b} flipped north-south, the additive constant $-\frac{1}{2}\log q_r$ cancels identically on every pair row $i + j = b$:
+\[
+e^{-s(g_{q_r,1}^{\mathrm{N}}(i) + g_{q_r,1}^{\mathrm{N}}(j))} \propto \bigl((i+1)(j+1)\bigr)^{-s/2}.
+\]
+By neutrality $[H_{q_r,1}^{\mathrm{N}}(s), \mathcal{N}] = 0$, the same constant $-\frac{1}{2}\log q_r$ cancels from the spectral-flow source commutator $X_g = [H_{q_r,1}^{\mathrm{N}}(s), D_{q_{r-1}}(g_{q_r,1}^{\mathrm{N}})]$. Define the normalized planar $s$-deformed pair vectors $v_{b-1}^{(\infty,s)}(i,j) \propto v_{b-1}^{(\infty)}(i,j)((i+1)(j+1))^{-s/2}$ ($0 \le i < j$, $i+j=b$) and set
+\[
+H_{\infty,1}^{\mathrm{N}}(s) := \sum_{b=1}^\infty B\bigl(v_{b-1}^{(\infty,s)}\bigr)^* B\bigl(v_{b-1}^{(\infty,s)}\bigr), \qquad X_g^{(\infty,\mathrm{N})}(s) := \Bigl[H_{\infty,1}^{\mathrm{N}}(s),\, D\bigl(\tfrac{1}{2}\log(j+1)\bigr)\Bigr].
+\]
+Here $H_{\infty,1}^{\mathrm{N}}(s)$ and $X_g^{(\infty,\mathrm{N})}(s)$ are understood via their smooth wavepacket interaction-density decompositions as in \cite[Lemma 3.10, (3.29)]{OAI26b}: $H_{\infty,1}^{\mathrm{N}}(s)$ has uniform $O(1)$ rapid-locality bounds, while $X_g^{(\infty,\mathrm{N})}(s)$ is a rapidly local interaction density of size $O((1+m)^{-1})$ defining a derivation on $\mathcal{A}_{\mathrm{rloc}}$ that is continuous in the rapid-locality seminorms (not a bounded element of $\mathcal{A}_{\mathrm{LLL}}$). By Lemma~2.2(2) and $\|B(v_{b-1})\| \le \sqrt{b}$, the per-row operator-norm errors on the smooth row-window core $w_{B_1}(b)$ ($B_1 = \lfloor q_r^{1/6}\rfloor$) are $O(b^3/q_r)$ and $O(b^3\log(b+1)/q_r)$, summing to $O(q_r^{-1/3}\log q_r) \to 0$.
+
+Integrating against the inverse Fourier kernel $\check{r} \in L^1(\mathbb{R})$ of $r(\omega) = \eta(\omega)/\omega$ \cite[Proposition 4.2, p. 25]{OAI26b}, we define the rapidly local planar generator
+\[
+Y_{\infty,1}^{\mathrm{N}}(s) := \int_{\mathbb{R}} \check{r}(t)\,\tau_t^{H_{\infty,1}^{\mathrm{N}}(s)}\bigl(X_g^{(\infty,\mathrm{N})}(s)\bigr)\,dt
+\]
+and its unique number-preserving $*$-automorphism $\beta_{\mathrm{pin}} \in \mathrm{Aut}(\mathcal{A}_{\mathrm{LLL}})$. Here the uniform gap $\ge \gamma_{\mathrm{pin}}$ of \cite[Lemma 4.1]{OAI26b} enters only on the finite spheres $S_{q_r}$ to establish (5.1). On $\mathbb{R}^2$, $\beta_{\mathrm{pin}}$ is generated directly by $Y_{\infty,1}^{\mathrm{N}}(s)$.
+
+By the row-window cutoff of Theorem~3.1(2) and the fixed-$R_0$ dominated convergence argument of Proposition~3.2(2), the Heisenberg automorphisms $\beta_{q_r, 1}^{\mathrm{N}}(A) := U_{q_r,1}^{\mathrm{N}}(1)^* A U_{q_r,1}^{\mathrm{N}}(1)$ satisfy $\lim_{N\to\infty} \|\beta_{q_r,1}^{\mathrm{N}}(A) - \beta_{\mathrm{pin}}(A)\| = 0$ on $\mathcal{A}_{\mathrm{LLL}}$. On $\mathcal{A}_{\mathrm{fin}}$, $\iota_{q_r,1}^{\mathrm{N}}$ converges to $\Gamma(\iota_1)$ ($\iota_1 \phi_j = \phi_{j+1}$). We argue by induction on $r = 0, 1, \dots, k$, starting from $\omega_{N,0} \to \omega_0$ (Proposition~3.3). The states
+\[
+\omega_{N,r}^{\mathrm{qh}}(A) = \omega_{N,r-1}^{\mathrm{qh}}\bigl(\beta_{q_r,1}^{\mathrm{N}}((\iota_{q_r,1}^{\mathrm{N}})^* A \iota_{q_r,1}^{\mathrm{N}})\bigr)
+\]
+converge as a full sequence to
+\[
+\omega_0^{(r)}(A) = \omega_0^{(r-1)}\Bigl(\beta_{\mathrm{pin}}\bigl(\Gamma(\iota_1)^* A \Gamma(\iota_1)\bigr)\Bigr).
+\]
+Since $\beta_{\mathrm{pin}}$ is an automorphism and $\Gamma(\iota_1)$ embeds onto $\{\phi_0\}^\perp$ with $\phi_0$ in the vacuum state, we obtain purity of $\omega_0^{(k)}$ by induction from purity of $\omega_0$.
+
+Since $H_{q_k} \ge 0$ and $H_{q_k}\Psi_{N,k}^{\mathrm{qh}} = 0$, we have $\omega_{N,k}^{\mathrm{qh}}(W_k) = 0$ and
+\[
+-i\,\omega_{N,k}^{\mathrm{qh}}\bigl(A^* i[H_{q_k}, A]\bigr) = \bigl\langle A\Psi_{N,k}^{\mathrm{qh}},\, H_{q_k} A\Psi_{N,k}^{\mathrm{qh}}\bigr\rangle \ge 0 \qquad (\forall A \in \mathcal{A}_{\mathrm{fin}}).
+\]
+Each rotated pair-row term also annihilates $\Psi_{N,k}^{\mathrm{qh}}$, and by (2.13) its limit expectation vanishes. Letting $N \to \infty$ via Theorem~3.1(2) and the vacuum-compression approximation of Proposition~3.4, we obtain the ground-state properties on $\mathcal{A}_{\mathrm{rloc}}$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma 5.2]
+(1) By rotational covariance of $\iota_1$, rotate the plane so that $x = R > 0$, $\arg x = 0$, and $a_x = -1/R \in \mathbb{R}$. Write $z = R + u + i v$ with $|u|, |v| \le r \le R/4$. From (2.2) and (2.4), $k_z^{(\infty)} = \sum_{j=0}^\infty c_j(z)\phi_j$ with $c_j(z) = e^{-|z|^2/4}(\bar{z}/\sqrt{2})^j/\sqrt{j!}$. Thus
+\[
+\iota_1^* k_z^{(\infty)} = \sum_{j=0}^\infty c_{j+1}(z)\phi_j, \qquad W_{-1/R} k_z^{(\infty)} = e^{-iv/(2R)} \sum_{j=0}^\infty c_j(z - 1/R)\phi_j.
+\]
+Put $\lambda := |z|^2/2 \asymp R^2/2$ and $\lambda' := |z - 1/R|^2/2 = \lambda - 1 - u/R + 1/(2R^2)$.
+
+Split $j \ge 0$ into the bulk band $\mathcal{J} := \{j : |j - \lambda| \le 4\sqrt{\lambda}\log R\}$ and its complement $\mathcal{J}^c$. Poisson Chernoff bounds keep the tail $\mathcal{J}^c$ at most $C e^{-c(\log R)^2} \le C R^{-4}$. On $\mathcal{J}$, write $\delta := j - \lambda$ ($|\delta| \le 4R\log R$):
+\begin{itemize}
+\item \emph{Magnitude cancellation at order $O(R^{-1})$:} Write the amplitude ratio
+\[
+\frac{|c_{j+1}(z)|}{|c_j(z - 1/R)|} = \left(\frac{\lambda}{j+1}\right)^{1/2} e^{-(\lambda - \lambda')/2} \left(\frac{\lambda}{\lambda'}\right)^{j/2}.
+\]
+Taking logarithms, we have
+\begin{multline*}
+\log\frac{|c_{j+1}(z)|}{|c_j(z - 1/R)|} = -\frac{1}{2}\log\!\left(1 + \frac{\delta+1}{\lambda}\right) - \frac{1}{2}\left(1 + \frac{u}{R} - \frac{1}{2R^2}\right) \\
+- \frac{\lambda+\delta}{2}\log\!\left(1 - \frac{1 + u/R - 1/(2R^2)}{\lambda}\right).
+\end{multline*}
+Expand $\log(1+t) = t - t^2/2 + O(|t|^3)$. The terms of orders $O(1)$ ($-\frac{1}{2} + \frac{1}{2}$), $O(u/R)$ ($-\frac{u}{2R} + \frac{u}{2R}$), and $O(\delta/\lambda)$ ($-\frac{\delta}{2\lambda} + \frac{\delta}{2\lambda}$) cancel out, leaving $O\bigl((1 + r + (\delta/R)^2 + r|\delta|/R)/R^2\bigr)$.
+\item \emph{Magnetic-phase cancellation at order $O(R^{-1})$:} Set $\theta := \arg z$ and $\theta' := \arg(z - 1/R)$. Then $\theta' - \theta = \frac{v}{2\lambda R} + O(r(1+r)/R^4)$, so
+\begin{align*}
+\arg c_{j+1}(z) - \arg\bigl(e^{-iv/(2R)} c_j(z - 1/R)\bigr)
+&= j(\theta' - \theta) - \theta + \frac{v}{2R} \\
+&= \left(\frac{v}{2R} - \frac{v}{R} + \frac{v}{2R}\right) + \frac{\delta v}{2\lambda R} + \frac{u v}{R^2} + O\!\left(\frac{r^3}{R^3}\right) \\
+&= O\!\left(\frac{r(1+r+|\delta|/R)}{R^2}\right).
+\end{align*}
+\end{itemize}
+The Poisson weights $|c_j(z - 1/R)|^2$ have uniform centered moments $\sum (\delta/R)^{2m}|c_j|^2 \le C_m$ in $R$. Summing the squared differences against these weights, we prove (5.3).
+
+(2) To avoid inverting the Gram matrix of the frame atoms $\{z_y^{(\infty)}\}_{y \in B_r(x)}$, we construct isometric dilations on $\mathcal{K}_r := \ell^2(B_r(x))$, where $M_r := \dim \mathcal{K}_r \le C(1+r)^2$ by (B.3). Let $T_r := P_{B_r(x)} S_\infty : \mathcal{H}_{\mathrm{LLL}} \to \mathcal{K}_r$ be the truncated analysis contraction ($T_r^* \delta_y = z_y^{(\infty)}$ for each basis vector $\delta_y \in \mathcal{K}_r$). Set
+\[
+K_1 := T_r \iota_1, \qquad K_2 := e^{i\arg x} T_r W_{a_x}^* : \mathcal{H}_{\mathrm{LLL}} \longrightarrow \mathcal{K}_r.
+\]
+Since $|x| \ge 4r$ and $r \ge 2$, every slot $y = (k, \ell) \in B_r(x)$ satisfies $|y| \ge 3r \ge 6$ and $m_k = k^2 - 1 \ge 18$. Thus $k \ge 4$, and by (B.1) we have $\xi_k(0) = \eta(1 - k) = 0$. Therefore $T_r \phi_0 = 0$, and we obtain
+\[
+K_1 K_1^* = T_r(I - |\phi_0\rangle\langle\phi_0|) T_r^* = T_r T_r^* = K_2 K_2^*.
+\]
+
+Thus $K_1$ and $K_2$ share the same singular values $\{s_j\}_{j=1}^{M_r} \subset [0, 1]$ and orthonormal left singular vectors $\{e_j\}_{j=1}^{M_r} \subset \mathcal{K}_r$. Let $\mathcal{K}_r'$ be an auxiliary $M_r$-dimensional Hilbert space with orthonormal basis $\{e_j'\}_{j=1}^{M_r}$. We define two isometries $J_1, J_2 : \mathcal{K}_r \to \mathcal{H}_{\mathrm{LLL}} \oplus \mathcal{K}_r'$ by
+\[
+J_1(e_j) := K_1^* e_j \oplus \sqrt{1 - s_j^2}\, e_j', \qquad J_2(e_j) := K_2^* e_j \oplus \sqrt{1 - s_j^2}\, e_j'.
+\]
+We check directly that
+\[
+\langle J_1 e_j, J_1 e_\ell\rangle = \langle e_j, K_1 K_1^* e_\ell\rangle + \sqrt{(1-s_j^2)(1-s_\ell^2)}\,\delta_{j\ell} = \delta_{j\ell},
+\]
+and the same identity holds for $J_2$. Let $\iota_{J_m} : \mathrm{CAR}(\mathcal{K}_r) \hookrightarrow \mathrm{CAR}(\mathcal{H}_{\mathrm{LLL}} \oplus \mathcal{K}_r')$ ($m = 1, 2$) be the unital isometric Bogoliubov embeddings given by $\iota_{J_m}(c_{\mathrm{slot}}(f)) := c(J_m f)$, acting as the identity on $\operatorname{Ran}(J_m)^\perp$ as in \cite[(3.24)]{OAI26b}. On normal-ordered monomials in $c_{\mathrm{slot}}^*(e_j)$ and $c_{\mathrm{slot}}(e_\ell)$, the auxiliary vacuum expectation keeps only the $K_m^*$ contractions, and the global phases $e^{\pm i\arg x}$ cancel on neutral operators. For every neutral $A \in \mathcal{A}_{\mathrm{slot}}(B_r(x)) = \mathrm{CAR}(\mathcal{K}_r)$, we therefore have
+\[
+\Gamma(\iota_1)^* C_{\mathrm{phys}}(A)\Gamma(\iota_1) = (\mathrm{id}_{\mathcal{H}_{\mathrm{LLL}}} \otimes \omega_{\mathrm{vac},\mathcal{K}_r'})\bigl(\iota_{J_1}(A)\bigr), \qquad \beta_{a_x}\bigl(C_{\mathrm{phys}}(A)\bigr) = (\mathrm{id}_{\mathcal{H}_{\mathrm{LLL}}} \otimes \omega_{\mathrm{vac},\mathcal{K}_r'})\bigl(\iota_{J_2}(A)\bigr).
+\]
+
+In $J_1 - J_2$, the auxiliary components $\sqrt{1 - s_j^2}\,e_j'$ cancel, leaving $J_1 - J_2 = (K_1^* - K_2^*) \oplus 0$. In the basis $\{\delta_y\}_{y \in B_r(x)}$, we obtain
+\begin{align*}
+\|J_1 - J_2\|_1 = \|K_1^* - K_2^*\|_1 &= \bigl\|(\iota_1^* - e^{-i\arg x} W_{a_x}) T_r^*\bigr\|_1 \\
+&\le \sqrt{M_r}\left(\sum_{y \in B_r(x)} \bigl\|(\iota_1^* - e^{-i\arg x} W_{a_x}) z_y^{(\infty)}\bigr\|_2^2\right)^{1/2}.
+\end{align*}
+If $4r \le R < 8r$, then $(1+r)^4/R^2 \ge 1/64$ and (5.4) is trivial from $2\|A\|$. Assume now that $R \ge 8r$. For each $y \in B_r(x)$, expand
+\[
+z_y^{(\infty)} = \frac{1}{2\pi}\int_{\mathbb{R}^2} \langle k_z^{(\infty)}, z_y^{(\infty)}\rangle k_z^{(\infty)}\,d^2z.
+\]
+We split this integral into $|z - x| \le R/4$ and $|z - x| > R/4$. On the inner region, we apply (5.3) with radius $\max(r, |z-x|)$. On the outer region, we have $\|\iota_1^* - e^{-i\arg x} W_{a_x}\| \le 2$ and $|z - y| \ge R/4 - r \ge R/8$. Applying Lemma~2.3(1) at $D = 6$, we obtain
+\[
+\bigl\|(\iota_1^* - e^{-i\arg x} W_{a_x}) z_y^{(\infty)}\bigr\|_2 \le \frac{C_1(1+r^2)}{R^2}
+\]
+for all $y \in B_r(x)$, and thus
+\[
+\|J_1 - J_2\|_1 \le M_r \cdot \frac{C_1(1 + r^2)}{R^2} \le \frac{C_2(1 + r)^4}{R^2}.
+\]
+
+To compare $\iota_{J_1}(A)$ and $\iota_{J_2}(A)$ without choosing a subspace extension, set $\widetilde{\mathcal{H}} := (\mathcal{H}_{\mathrm{LLL}} \oplus \mathcal{K}_r') \oplus \mathcal{K}_r$ and define the skew-adjoint finite-rank generators
+\[
+G_m := \frac{\pi}{2}\begin{pmatrix} 0 & J_m \\ -J_m^* & 0 \end{pmatrix} \qquad (m = 1, 2).
+\]
+Since $J_m^* J_m = I_{\mathcal{K}_r}$, expanding the exponential series defines a unitary $U_m := e^{G_m}$ with $U_m(0 \oplus f) = J_m f \oplus 0$ for all $f \in \mathcal{K}_r$. Write $\iota_{\mathrm{aux}} : \mathrm{CAR}(\mathcal{K}_r) \hookrightarrow \mathrm{CAR}(\widetilde{\mathcal{H}})$ and $\iota_{\mathrm{main}} : \mathrm{CAR}(\mathcal{H}_{\mathrm{LLL}} \oplus \mathcal{K}_r') \hookrightarrow \mathrm{CAR}(\widetilde{\mathcal{H}})$ for the unital CAR embeddings into the two summands. Then $\Gamma(U_m)\iota_{\mathrm{aux}}(A)\Gamma(U_m)^* = \iota_{\mathrm{main}}(\iota_{J_m}(A))$ for every $A \in \mathrm{CAR}(\mathcal{K}_r)$. Applying Duhamel's formula to $s \mapsto e^{s\,d\Gamma(G_1)} e^{(1-s)\,d\Gamma(G_2)}$, we obtain
+\[
+\bigl\|\Gamma(U_1) - \Gamma(U_2)\bigr\| \le \bigl\|d\Gamma(G_1 - G_2)\bigr\| \le \|G_1 - G_2\|_1 = \pi\|J_1 - J_2\|_1.
+\]
+Applying the contractive conditional expectation $\mathrm{id}_{\mathcal{H}_{\mathrm{LLL}}} \otimes \omega_{\mathrm{vac},\mathcal{K}_r' \oplus \mathcal{K}_r}$, we obtain
+\[
+\bigl\|\Gamma(\iota_1)^* C_{\mathrm{phys}}(A)\Gamma(\iota_1) - \beta_{a_x}\bigl(C_{\mathrm{phys}}(A)\bigr)\bigr\| \le 2\pi\|J_1 - J_2\|_1 \|A\| \le \frac{C'(1 + r)^4}{R^2}\|A\|. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Proposition 5.3]
+We prove the first inequality in (5.5) by induction on $m \in \{0, 1, \dots, k\}$ (with $m = 0$ trivial). For the step $m - 1 \to m$, fix $A \in \mathcal{A}_{\mathrm{slot}}(B_r(x))$ neutral with $\|A\| \le 1$, $r \ge 2$, $R = |x| \ge 4r$, and $O = C_{\mathrm{phys}}(A)$. Let $C_0 \ge 2$ be the universal radius-inflation constant from \cite[Lemmas 3.6 and 3.9]{OAI26b}; if $R < 8 C_0 r$, the trivial bound $2 \le C (1+r)^8/R^2$ holds automatically, so assume $R \ge 8 C_0 r$.
+
+\begin{enumerate}
+\item \emph{Single-flux pinning transport:} By Lemma 5.1(3),
+\[
+\omega_0^{(m)}(O) - \omega_0^{(m-1)}\bigl(\Gamma(\iota_1)^* O \Gamma(\iota_1)\bigr) = \omega_0^{(m-1)}\Bigl((\beta_{\mathrm{pin}} - \mathrm{id})\bigl(\Gamma(\iota_1)^* O \Gamma(\iota_1)\bigr)\Bigr).
+\]
+Since $\beta_{\mathrm{pin}}$ is an isometric $*$-automorphism, (5.4) replaces $\Gamma(\iota_1)^* O \Gamma(\iota_1)$ by $\beta_{a_x}(O)$ up to norm error $2 C'(1+r)^4/R^2$. Take the translated core-and-shell expansion $\beta_{a_x}(O) = C_{\mathrm{phys}}(B_0) + \sum_{\nu \ge 1} C_{\mathrm{phys}}(B_\nu)$ centered at $x + a_x$ from the frame-shift expansion below, with $R' := |x + a_x| = R - 1/R \ge R/2 \ge 4 C_0 r$. Any neutral piece $B$ supported in $B_t(x + a_x)$ with $t \le R'/4$ sits in northern slots where $\Lambda_{q_m}$ and $\Lambda_\infty$ coincide for all $q_m \gg R^2$ by (B.4). Applying Lemma~A.2(1) to $B$ on $S_{q_m}$ and letting $N \to \infty$ via Lemma~5.1(3), we obtain
+\[
+\bigl\|(\beta_{\mathrm{pin}} - \mathrm{id})\bigl(C_{\mathrm{phys}}(B)\bigr)\bigr\| \le \frac{C(1+t)^8}{(R')^2}.
+\]
+Shells with $t > R'/4$ obey the trivial norm bound $2\|B_\nu\| \le C(1+r)^2 (R')^{-12}$. Summing over $B_0$ and $\nu \ge 1$, we obtain
+\[
+\bigl|\omega_0^{(m)}(O) - \omega_0^{(m-1)}(\Gamma(\iota_1)^* O \Gamma(\iota_1))\bigr| \le \frac{C(1+r)^8}{R^2}.
+\]
+\item \emph{Shift-to-magnetic-translation comparison:} By Lemma~5.2(2), we have
+\[
+\bigl\|\Gamma(\iota_1)^* O \Gamma(\iota_1) - \beta_{a_x}(O)\bigr\| \le \frac{C'(1+r)^4}{R^2}.
+\]
+\item \emph{Frame-shift core-and-shell induction:} Since the planar frame $\{z_y^{(\infty)}\}$ is not magnetic-translation invariant, we expand $\iota_\infty(\beta_{a_x}(C_{\mathrm{phys}}(A))) = C_{S_\infty \leftarrow S_\infty W_{a_x}^*}(A)$ via the planar version of \cite[Lemma 3.9]{OAI26b}. We obtain a core $B_0 \in \mathcal{A}_{\mathrm{slot}}(B_{C_0 r}(x + a_x))$ with $\|B_0\| \le C$ and dyadic neutral shells $B_\nu \in \mathcal{A}_{\mathrm{slot}}(B_{2^\nu C_0 r}(x + a_x))$ ($\nu \ge 1$) obeying $\|B_\nu\| \le C_D (1+r)^2 (2^\nu C_0 r)^{-D}$ for every $D > 0$, with $\beta_{a_x}(O) = C_{\mathrm{phys}}(B_0) + \sum_{\nu \ge 1} C_{\mathrm{phys}}(B_\nu)$ in norm. Set $R' := |x + a_x| = R - 1/R \ge R/2$ and $D = 12$. Applying the induction hypothesis at $m - 1$ to $B_0$ ($R' \ge 4 C_0 r$) and to all shells with $2^\nu C_0 r \le R'/4$, we obtain
+\[
+\bigl|(\omega_0^{(m-1)} - \omega_0)(C_{\mathrm{phys}}(B_0))\bigr| + \sum_{2^\nu C_0 r \le R'/4} \bigl|(\omega_0^{(m-1)} - \omega_0)(C_{\mathrm{phys}}(B_\nu))\bigr| \le \frac{C_{m-1}' (1+r)^8}{R^2}.
+\]
+For shells with $2^\nu C_0 r > R'/4$, the trivial bound gives $\sum 2\|B_\nu\| \le C (1+r)^2 (R')^{-12} \ll (1+r)^8/R^2$. Since $\omega_0(\beta_{a_x}(O)) = \omega_0(O)$, we combine these three estimates to complete the induction for the first bound in (5.5).
+
+\end{enumerate}
+We next prove the disordered bound in (5.5) with exponent $(1+r)^8$. Fix a neutral $A \in \mathcal{A}_{\mathrm{slot}}(B_r(x))$ with $\|A\| \le 1$, $r \ge 2$, $R = |x| \ge 4r$, and $O = C_{\mathrm{phys}}(A)$. Let $C_1 \ge 2$ be the universal radius-inflation constant from the planar versions of \cite[Lemmas 3.6 and 3.9]{OAI26b}. For $R < 4 C_1 r$, the trivial estimate $2 \le C(1+r)^8/R^2$ suffices, so assume $R \ge 4 C_1 r$.
+
+Composing the supported-input clause of \cite[Lemma 3.6]{OAI26b} for the evolution generated by $D(s, \varphi)$ with the re-embedding compression of \cite[Lemma 3.9]{OAI26b}, we split $\iota_\infty(\alpha_{\lambda,\varphi}(C_{\mathrm{phys}}(A)))$ into a core $B_0 \in \mathcal{A}_{\mathrm{slot}}(B_{C_1 r}(x))$ ($\|B_0\| \le C$) and dyadic neutral shells $B_\mu \in \mathcal{A}_{\mathrm{slot}}(B_{2^\mu C_1 r}(x))$ ($\mu \ge 1$). For every $D > 0$, we have $\|B_\mu\| \le C_D(1+r)^2 (2^\mu C_1 r)^{-D}$, so $\alpha_{\lambda,\varphi}(O) = C_{\mathrm{phys}}(B_0) + \sum_{\mu \ge 1} C_{\mathrm{phys}}(B_\mu)$ in norm.
+
+Set $D = 12$ and $t_\mu := 2^\mu C_1 r$. Applying the clean inequality of (5.5) to $B_0$ and all shells with $t_\mu \le R/4$, and using $2\|B_\mu\| \le 2 C_{12}(1+r)^2 (R/4)^{-12} \le C(1+r)^8/R^2$ for $t_\mu > R/4$, we obtain
+\[
+\bigl|\omega_{\lambda,\varphi}^{(k)}(O) - \omega_{\lambda,\varphi}(O)\bigr| = \bigl|(\omega_0^{(k)} - \omega_0)\bigl(\alpha_{\lambda,\varphi}(O)\bigr)\bigr| \le \frac{C_k'(1+r)^8}{R^2}.
+\]
+To obtain (5.5') with the seminorm $\|O\|_{x, 12}$, we expand any neutral $O \in \mathcal{A}_{\mathrm{rloc}}$ centered at $x$ ($R = |x| \ge 8$) in ball shells $\iota_\infty(O) = \sum_{\nu \ge 0} O_\nu$, where each $O_\nu \in \mathcal{A}_{\mathrm{slot}}(B_{2^{\nu+1}}(x))$ is neutral and satisfies $\|O_\nu\| \le C_{12}\|O\|_{x,12} 2^{-12\nu}$. Since $C_{\mathrm{phys}}(\iota_\infty(O)) = O$, we have $O = \sum_{\nu \ge 0} C_{\mathrm{phys}}(O_\nu)$ in norm. We apply (5.5) to shells with $2^{\nu+1} \le R/4$ (since $\sum (1 + 2^{\nu+1})^8 2^{-12\nu} < \infty$) and the trivial bound $2\|O_\nu\|$ to shells with $2^{\nu+1} > R/4$; summing over $\nu \ge 0$, we obtain both halves of (5.5').
+\end{proof}
+
+\begin{proof}[Proof of Proposition 5.4]
+Choose a smooth nonincreasing cutoff $\chi \in C^\infty(\mathbb{R}; [0, 1])$ satisfying $\chi(s) = 1$ for $s \le 0$ and $\chi(s) = 0$ for $s \ge 1$. For $R \ge 4(k+1)$, introduce the radial profile
+\[
+\tilde{\chi}_R(z) := \chi\!\left(\frac{|z|^2 - R^2}{2 R^{3/2}}\right), \qquad \widetilde{N}_R := d\Gamma\bigl(\Pi M_{\tilde{\chi}_R} \Pi\bigr) \in \mathcal{A}_{\mathrm{LLL}}.
+\]
+To compare $N_{B_R}$ with $\widetilde{N}_R$, observe that $\tilde{\chi}_R - \mathbf{1}_{B_R}$ is supported inside the annulus $\{R^2 \le |z|^2 \le R^2 + 2R^{3/2}\}$ of area $2\pi R^{3/2}$. Writing
+\[
+N_{B_R} - \widetilde{N}_R = \frac{1}{2\pi}\int_{\mathbb{R}^2} \bigl(\mathbf{1}_{B_R}(z) - \tilde{\chi}_R(z)\bigr)\, c^*(k_z^{(\infty)})c(k_z^{(\infty)})\,d^2z
+\]
+and applying Proposition~5.3 to each coherent-state projector $c^*(k_z^{(\infty)})c(k_z^{(\infty)})$ (uniformly rapidly local at $z$ by Lemma~2.3(1), with $|z| \ge R$), we obtain
+\[
+\bigl|(\omega_0^{(k)} - \omega_0)(N_{B_R} - \widetilde{N}_R)\bigr| \le \frac{1}{2\pi}\int_{R^2 \le |z|^2 \le R^2 + 2R^{3/2}} \frac{C_k}{R^2}\,d^2z \le \frac{C_k}{R^{1/2}},
+\]
+which proves (5.7).
+
+To compute $(\omega_0^{(k)} - \omega_0)(\widetilde{N}_R)$, expand $\widetilde{N}_R = \sum_{j=0}^\infty \hat{\chi}_R(j)\, c_j^* c_j$ in the Fock--Bargmann basis, where
+\begin{align*}
+\hat{\chi}_R(j) := \langle \phi_j, \tilde{\chi}_R \phi_j \rangle
+&= \int_0^\infty \chi\!\left(\frac{u - R^2/2}{R^{3/2}}\right) \frac{u^j e^{-u}}{j!}\,du \\
+&= \mathbb{E}\!\left[\chi\!\left(\frac{U_j - R^2/2}{R^{3/2}}\right)\right], \qquad U_j \sim \mathrm{Gamma}(j+1, 1).
+\end{align*}
+On each sphere $S_{q_r}$, put $D_{q_r}(\hat{\chi}_R) := \sum_{j=0}^{q_r} \hat{\chi}_R(j) c_j^{(q_r)*} c_j^{(q_r)}$, so that $\lim_{N\to\infty} \langle \Psi_{N,r}^{\mathrm{qh}}, D_{q_r}(\hat{\chi}_R)\Psi_{N,r}^{\mathrm{qh}}\rangle = \omega_0^{(r)}(\widetilde{N}_R)$. For each single-flux step $r = 1, \dots, k$, Lemma~5.1(2) together with $(\iota_{q_r,1}^{\mathrm{N}})^* D_{q_r}(\hat{\chi}_R) \iota_{q_r,1}^{\mathrm{N}} = D_{q_{r-1}}(\tau_1 \hat{\chi}_R)$ (where $(\tau_1 f)(j) := f(j+1)$) yields
+\[
+\langle \Psi_{N,r}^{\mathrm{qh}}, D_{q_r}(\hat{\chi}_R)\Psi_{N,r}^{\mathrm{qh}}\rangle - \langle \Psi_{N,r-1}^{\mathrm{qh}}, D_{q_{r-1}}(\hat{\chi}_R)\Psi_{N,r-1}^{\mathrm{qh}}\rangle = \mathrm{I}_r + \mathrm{II}_r,
+\]
+with $\mathrm{I}_r := \langle \Psi_{N,r-1}^{\mathrm{qh}}, K_{q_r,1}^{\mathrm{N}}(\tau_1 \hat{\chi}_R)\Psi_{N,r-1}^{\mathrm{qh}}\rangle$ (where $K_{q_r,1}^{\mathrm{N}}(f) := U_{q_r,1}^{\mathrm{N}}(1)^* D_{q_{r-1}}(f) U_{q_r,1}^{\mathrm{N}}(1) - D_{q_{r-1}}(f)$) and $\mathrm{II}_r := \langle \Psi_{N,r-1}^{\mathrm{qh}}, D_{q_{r-1}}(\tau_1\hat{\chi}_R - \hat{\chi}_R)\Psi_{N,r-1}^{\mathrm{qh}}\rangle$.
+
+\begin{itemize}
+\item \emph{Bounding $\mathrm{I}_r$ via \cite[Proposition 4.4]{OAI26b}:} We extend $\tau_1\hat{\chi}_R$ smoothly to all real $m \ge 0$ by $f_R(m) := \mathbb{E}[\psi_R(\widetilde{U}_{m+2})]$, where $\psi_R(u) := \chi((u - R^2/2)/R^{3/2})$ and $\{\widetilde{U}_s\}_{s > 0}$ is the standard Gamma subordinator ($\widetilde{U}_s \sim \mathrm{Gamma}(s, 1)$). For every integer $j \ge 0$, we have $f_R(j) = \mathbb{E}[\psi_R(U_{j+1})] = (\tau_1\hat{\chi}_R)(j)$. The subordinator has L\'evy measure $\nu(dt) = t^{-1} e^{-t}\,dt$ on $(0, \infty)$, since $\mathbb{E}[e^{-\lambda \widetilde{U}_s}] = (1+\lambda)^{-s} = \exp(-s\int_0^\infty (1 - e^{-\lambda t})t^{-1}e^{-t}\,dt)$. Differentiating $m \mapsto \mathbb{E}[\psi_R(\widetilde{U}_{m+2})]$ via the generator
+\[
+(L\psi)(u) = \int_0^\infty \bigl(\psi(u+t) - \psi(u)\bigr)t^{-1}e^{-t}\,dt,
+\]
+we obtain for every integer $\ell \ge 1$ and every real $m \ge 0$
+\[
+f_R^{(\ell)}(m) = \int_{(0, \infty)^\ell} \mathbb{E}\bigl[\Delta_{t_1}\cdots\Delta_{t_\ell}\psi_R(\widetilde{U}_{m+2})\bigr]\prod_{i=1}^\ell \frac{e^{-t_i}}{t_i}\,dt_i.
+\]
+By the Mean Value Theorem, $|\Delta_{t_1}\cdots\Delta_{t_\ell}\psi_R(u)| \le \|\chi^{(\ell)}\|_\infty (t_1\cdots t_\ell)\,R^{-\frac{3}{2}\ell}$, and the difference vanishes unless $u \in [R^2/2 - \sum_{i=1}^\ell t_i, R^2/2 + R^{3/2}]$. The factor $t_1\cdots t_\ell$ cancels the denominator against $\prod_{i=1}^\ell \int_0^\infty e^{-t_i}\,dt_i = 1$.
+
+We introduce the $1$-Lipschitz chordal-radius weight on $S_{q_r}$:
+\begin{gather*}
+\beta_R(x) := R^{-1}\Bigl(1 + \operatorname{dist}\bigl(r(x),\, J_R\bigr)\Bigr)^{-6}, \\
+r(x) := \sqrt{2m(x)} = 2R_{q_r}\sin(\theta(x)/2), \qquad J_R := \bigl[R,\, \sqrt{R^2 + 2R^{3/2}}\bigr].
+\end{gather*}
+Since $|r(x) - r(y)| \le d_{S_{q_r}}(x, y)$ on $S_{q_r}$, we have $\beta_R(y)/\beta_R(x) \le (1 + d_{S_{q_r}}(x, y))^6$ ($\kappa = 6$) for all $R$ and $q_r$. On the annulus $r(x) \in [R/2, 2R]$, we have $w(m) \asymp R$ and $w(m)^\ell |f_R^{(\ell)}(m)| \le C_\ell R^\ell \cdot R^{-\frac{3}{2}\ell} \le C_\ell R^{-1}$, with Gamma Chernoff decay $(1 + \operatorname{dist}(r(x), J_R))^{-6}$ outside $J_R$. Outside $[R/2, 2R]$ and for $R^2 \ge 8(\ell + 2)$, the Gamma Chernoff tail $e^{-c(r(x)^2 + R^2)}$ dominates $w(m)^\ell \le (1+m)^{\ell/2} \lesssim (1 + r(x))^\ell$. We absorb the compact range $R^2 < 8(\ell + 2)$ into $C_\ell$, and obtain $w(m)^\ell |f_R^{(\ell)}(m)| \le C_\ell \beta_R(x)$ for every $\ell \ge 2$ and $m \in [0, q_{r-1}]$.
+
+In \cite[Proposition 4.4]{OAI26b}, we need only the affine-subtracted diagonal-symbol criterion \cite[Lemma 3.11 and (3.31)]{OAI26b} and the tempered ratio bound on $\beta_R$; convexity of $f_{L,p}$ enters only in \cite[Proposition 4.5]{OAI26b}. Applying the north-south flipped \cite[Proposition 4.4]{OAI26b} (Lemma~A.2(2)), substituting $m = r^2/2$ ($dm = r\,dr$), and using $|J_R| \le R^{1/2}$, we obtain for all large $N$
+\begin{align*}
+|\mathrm{I}_r| \le \bigl\|K_{q_r,1}^{\mathrm{N}}(\tau_1 \hat{\chi}_R)\bigr\|
+&\le C\int_0^{\sqrt{2q_r}} \frac{1}{1 + r^2/2}\cdot R^{-1}\bigl(1 + \operatorname{dist}(r, J_R)\bigr)^{-6}\, r\,dr \\
+&\le \frac{C}{R^2}\Bigl(|J_R| + \int_{\mathbb{R}} (1+|t|)^{-6}\,dt\Bigr) \le \frac{C'}{R^{3/2}}.
+\end{align*}
+\item \emph{Exact evaluation of $\mathrm{II}_r$:} Integrating by parts in $u$, we obtain for every $j \ge 0$
+\[
+\hat{\chi}_R(j) - \hat{\chi}_R(j+1) = \int_0^\infty \chi\!\left(\frac{u - R^2/2}{R^{3/2}}\right)\frac{d}{du}\!\left(\frac{u^{j+1}}{(j+1)!} e^{-u}\right) du = \int_0^\infty g_R(u)\,\frac{u^{j+1} e^{-u}}{(j+1)!}\,du,
+\]
+where $g_R(u) := -\frac{d}{du}\chi((u - R^2/2)/R^{3/2}) \ge 0$ is supported on $I_R = [R^2/2, R^2/2 + R^{3/2}]$ and satisfies $\int_0^\infty g_R(u)\,du = \chi(0) - \chi(1) = 1$. Using the rotational average
+\[
+\frac{1}{2\pi}\int_0^{2\pi} \bigl|k_{\sqrt{2u}\,e^{i\theta}}^{(\infty)}\bigr\rangle\bigl\langle k_{\sqrt{2u}\,e^{i\theta}}^{(\infty)}\bigr|\,d\theta = \sum_{m=0}^\infty \frac{u^m e^{-u}}{m!}|\phi_m\rangle\langle\phi_m|,
+\]
+we obtain the exact planar operator identity
+\[
+-D(\tau_1\hat{\chi}_R - \hat{\chi}_R) = \int_{I_R} g_R(u)\left(\frac{1}{2\pi}\int_0^{2\pi} \Gamma(\iota_1)^*\,c^*(k_{\sqrt{2u}\,e^{i\theta}}^{(\infty)})c(k_{\sqrt{2u}\,e^{i\theta}}^{(\infty)})\,\Gamma(\iota_1)\,d\theta\right) du.
+\]
+For every $u \in I_R$, we have $\sqrt{2u} \ge R$. For a single coherent projector $c^*(k_z^{(\infty)})c(k_z^{(\infty)})$, Lemma~5.2(1) directly yields
+\[
+\bigl\|\Gamma(\iota_1)^* c^*(k_z^{(\infty)})c(k_z^{(\infty)})\Gamma(\iota_1) - c^*(k_{z+a_z}^{(\infty)})c(k_{z+a_z}^{(\infty)})\bigr\| \le \frac{C}{|z|^2}.
+\]
+Combining this bound with Proposition~5.3 and $\omega_0(c^*(k_z^{(\infty)})c(k_z^{(\infty)})) = \frac{1}{3}$ (Proposition~3.3), we obtain
+\[
+\lim_{N\to\infty} \mathrm{II}_r = -\int_{I_R} g_R(u)\left(\frac{1}{3} + O(R^{-2})\right) du = -\frac{1}{3} + O(R^{-2}).
+\]
+
+\end{itemize}
+Summing over $r = 1, \dots, k$, we obtain
+\[
+\left|\omega_0^{(k)}(\widetilde{N}_R) - \omega_0(\widetilde{N}_R) + \frac{k}{3}\right| \le \frac{C_k}{R^{3/2}}.
+\] Combining this estimate with (5.7), we prove (5.6).
+\end{proof}
+
+\begin{proof}[Proof of Proposition 5.5]
+By Proposition 3.2(1), the left-hand side equals $|(\omega_0^{(k)} - \omega_0)(\alpha_{\lambda,\varphi}(N_{B_R}) - N_{B_R})|$, where
+\[
+\alpha_{\lambda,\varphi}(N_{B_R}) - N_{B_R} = \int_0^\lambda \!\int_{\mathbb{R}^2} \alpha_{s,\varphi}\bigl(i[d_x(s,\varphi), N_{B_R}]\bigr)\,d^2x\,ds.
+\]
+Set $\rho(x) := \operatorname{dist}(x, \partial B_R(0))$. Since $[d_x(s,\varphi), \mathcal{N}] = 0$, we apply the duality identity $[d_x(s,\varphi), N_{B_R}] = -[d_x(s,\varphi), N_{B_R^c}]$ \emph{first} for $x \in B_R(0)$ (and keep $[d_x(s,\varphi), N_{B_R}]$ for $x \notin B_R(0)$). We then expand $\iota_\infty(d_x(s,\varphi)) = \sum_{\nu \ge 0} d_{x,\nu}(s,\varphi)$ into neutral slot shells $d_{x,\nu}(s,\varphi) \in \mathcal{A}_{\mathrm{slot}}(B_{2^\nu}(x))$. By Lemma~2.3(1), we have $\sup_\alpha \sum_\beta |\langle z_\alpha^{(\infty)}, \Pi\mathbf{1}_{B_R}\Pi z_\beta^{(\infty)}\rangle| \le C_0$ for all $R$, and for $2^\nu \le \rho(x)/2$ the frame-tail kernel across $\partial B_R(0)$ decays super-polynomially in $\rho(x)$.
+
+Combining this expansion with the rapid locality of $\alpha_{s,\varphi}$ (Proposition 3.2(1)), we write each integrand $\Xi_{R,x}(s) := \alpha_{s,\varphi}(i[d_x(s,\varphi), N_{B_R}]) \in \mathcal{A}_{\mathrm{rloc}}$ as a vacuum-compressed shell sum $\Xi_{R,x}(s) = \sum_{m \ge 0} C_{\mathrm{phys}}(\Xi_{R,x,m}(s))$ with neutral $\Xi_{R,x,m}(s) \in \mathcal{A}_{\mathrm{slot}}(B_{2^m}(x))$ and $\|\Xi_{R,x,m}(s)\| \le C_D(1 + \rho(x))^{-D} 2^{-mD}$ for every $D > 0$.
+
+Set $D = 12$ and apply $\omega_0^{(k)} - \omega_0$:
+\begin{enumerate}
+\item On $|x| \ge R/2$: for shells with $2^m \le |x|/4$, from Proposition~5.3 we have
+\[
+\bigl|(\omega_0^{(k)} - \omega_0)\bigl(C_{\mathrm{phys}}(\Xi_{R,x,m}(s))\bigr)\bigr| \le C_k(1+2^m)^8 |x|^{-2} (1+\rho(x))^{-12} 2^{-12m}.
+\]
+For $2^m > |x|/4$, we bound $2\|\Xi_{R,x,m}(s)\| \le C (1+\rho(x))^{-12} 2^{-12m}$, which sums to at most $C' |x|^{-2}(1+\rho(x))^{-12}$ for $R \ge 2$. Summing over $m \ge 0$ and integrating in polar coordinates $r = |x| \ge R/2$, we obtain
+\[
+\int_{|x| \ge R/2} \frac{C_k'\,d^2x}{|x|^2(1 + ||x| - R|)^{12}} \le \frac{4\pi C_k'}{R}\int_{-\infty}^\infty \frac{du}{(1 + |u|)^{12}} = \frac{C_k''}{R}.
+\]
+\item On $|x| < R/2$: here $\rho(x) \ge R/2$, and we have $\|\Xi_{R,x}(s)\| \le C(R/2)^{-12}$. Integrating over the disk of area $\pi R^2/4$, we obtain an $O(R^{-10})$ bound.
+\end{enumerate}
+Integrating over $s \in [0, \lambda]$ ($|\lambda| \le \lambda_* \le 1$), we obtain (5.8). Combining (5.6) and (5.8), we finish the proof of Theorem~1.3(2).
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem 1.4 (Completion)]
+Starting from (6.1)--(6.2) in Section~6, we restrict (6.2) to the $n$-particle sector $\bigwedge^n U_q$ (preserved by $U_q(\lambda)$) and note $H_q \ge 0$ to obtain
+\begin{equation*}
+E_0^{(n)}(\lambda,\varphi_q) - E_0^{(N)}(\lambda,\varphi_q) - \mu_0(n - N) \ge \frac{3}{4}a\,|n - N| \qquad (0 \le n \le q + 1). \tag{D.1}
+\end{equation*}
+Taking $n = N + 1$ and $n = N - 1$, we have
+\[
+E_0^{(N+1)}(\lambda,\varphi_q) - E_0^{(N)}(\lambda,\varphi_q) \ge \mu_0 + \frac{3}{4}a, \qquad E_0^{(N)}(\lambda,\varphi_q) - E_0^{(N-1)}(\lambda,\varphi_q) \le \mu_0 - \frac{3}{4}a.
+\]
+Subtracting these two inequalities, we obtain the uniform bulk charge gap
+\[
+\Delta_c(N, \lambda, \varphi_q) = E_0^{(N+1)}(\lambda,\varphi_q) + E_0^{(N-1)}(\lambda,\varphi_q) - 2 E_0^{(N)}(\lambda,\varphi_q) \ge \frac{3}{2}a > 0.
+\]
+
+Now fix $\mu' \in (\mu_-, \mu_+)$, so $|\mu' - \mu_0| < \frac{3}{4}a$. Write
+\[
+K_q(\lambda,\varphi_q,\mu') - \bigl(E_0^{(N)}(\lambda,\varphi_q) - \mu' N\bigr)I
+= \Bigl(H_q(\lambda,\varphi_q) - \mu_0\mathcal{N} - \bigl(E_0^{(N)}(\lambda,\varphi_q) - \mu_0 N\bigr)I\Bigr) + (\mu_0 - \mu')(\mathcal{N} - N).
+\]
+Substituting (6.2), we have on all of $\mathcal{F}_q$
+\begin{equation*}
+\begin{aligned}
+U_q(\lambda)^*\Bigl(K_q(\lambda,\varphi_q,\mu') - \bigl(E_0^{(N)}(\lambda,\varphi_q) - \mu' N\bigr)I\Bigr)U_q(\lambda)
+&\ge \frac{3}{4}a H_q \\
+&\quad + \left(\frac{3}{4}a - |\mu' - \mu_0|\right)|N - \mathcal{N}|.
+\end{aligned} \tag{D.2}
+\end{equation*}
+On the $n = N$ sector, $K_q(\lambda,\varphi_q,\mu') = H_{N,q}(\lambda,\varphi_q) - \mu' N$ has unique ground state $\Omega_{N,\lambda,\varphi_q}$ with gap at least $\Delta_*$ by \cite[Theorem 1.1]{OAI26b}. On every sector $n \neq N$, we have $|N - n| \ge 1$ and $H_q \ge 0$. Every eigenvalue therefore lies at least $\frac{3}{4}a - |\mu' - \mu_0| > 0$ above $E_0^{(N)}(\lambda,\varphi_q) - \mu' N$. Thus $\Omega_{N,\lambda,\varphi_q}$ is the unique Fock-space ground state of $K_q(\lambda,\varphi_q,\mu')$, with gap
+\[
+\Delta_{\mathrm{GC}}(\mu') \ge \min\Bigl(\Delta_*,\, \frac{3}{4}a - |\mu' - \mu_0|\Bigr) > 0.
+\]
+This proves Theorem~1.4(1).
+
+We thus have $\inf\operatorname{Spec}_{\mathcal{F}_q}(H_q(\lambda,\varphi_q) - \mu'\mathcal{N}) = E_0^{(N)}(\lambda,\varphi_q) - \mu' N$ on $(\mu_-, \mu_+)$. Dividing by $-2\pi q = -6\pi(N-1)$, we obtain
+\[
+p_N(\mu', \lambda, \varphi_q) - p_N(\mu_0, \lambda, \varphi_q) = \frac{N}{6\pi(N-1)}(\mu' - \mu_0) \qquad \forall\,\mu' \in (\mu_-, \mu_+).
+\]
+Letting $N \to \infty$, we obtain uniform convergence on $(\mu_-, \mu_+)$ to $\Delta p(\mu', \lambda, \varphi) = \frac{1}{6\pi}(\mu' - \mu_0)$. Differentiating once and twice in $\mu'$, we have
+\[
+\bar{\rho}(\mu',\lambda,\varphi) = \frac{1}{6\pi}, \qquad \kappa(\mu',\lambda,\varphi) \equiv 0.
+\]
+This proves Theorem~1.4(2).
+
+Finally, fix $A \in \mathcal{A}_{\mathrm{fin}}$ and $q \ge M(A)$, and set $\tilde{A}_q := A - \omega_{N,\lambda,\varphi_q}(A)I$. We apply Theorem~1.4(1) to $\tilde{A}_q$ and let $N \to \infty$ via (3.3) and Proposition~3.3. Extending from $\mathcal{A}_{\mathrm{fin}}$ to $\mathcal{A}_{\mathrm{rloc}}$ by Proposition~3.4, we obtain
+\[
+-i\,\omega_{\lambda,\varphi}\bigl(A^*\delta_{\lambda,\varphi}^{(\mu')}(A)\bigr) \ge \Delta_{\mathrm{GC}}(\mu')\Bigl(\omega_{\lambda,\varphi}(A^*A) - |\omega_{\lambda,\varphi}(A)|^2\Bigr) \qquad (\forall A \in \mathcal{A}_{\mathrm{rloc}}).
+\]
+Since $\mathcal{A}_{\mathrm{rloc}}$ is a core for $\overline{\delta}_{\lambda,\varphi}^{(\mu')}$ by Theorem~3.1(1), $\omega_{\lambda,\varphi}$ is a pure gapped GNS ground state of $\overline{\delta}_{\lambda,\varphi}^{(\mu')}$ across all charge sectors, with gap at least $\Delta_{\mathrm{GC}}(\mu') > 0$ on $(\mu_-, \mu_+)$. This proves Theorem~1.4(3).
+\end{proof}
+
+\end{appendices}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+
+\begingroup\raggedright
+\begin{thebibliography}{BBDF20}
+
+\bibitem[ASS94]{ASS94}
+J.~E. Avron, R.~Seiler, and B.~Simon, \emph{\href{https://doi.org/10.1007/BF02102644}{Charge deficiency, charge transport and comparison of dimensions}}, Communications in Mathematical Physics 159 (1994), 399--422 (\href{https://arxiv.org/abs/physics/9803014}{arXiv:physics/9803014}).
+
+\bibitem[BBDF18]{BBDF18}
+S.~Bachmann, A.~Bols, W.~De Roeck, and M.~Fraas, \emph{\href{https://doi.org/10.1007/s00023-018-0651-0}{Quantization of conductance in gapped interacting systems}}, Annales Henri Poincar\'e 19 (2018), 695--708 (\href{https://arxiv.org/abs/1707.06491}{arXiv:1707.06491}).
+
+\bibitem[BBDF20]{BBDF20}
+S.~Bachmann, A.~Bols, W.~De Roeck, and M.~Fraas, \emph{\href{https://doi.org/10.1007/s00220-019-03537-x}{A many-body index for quantum charge transport}}, Communications in Mathematical Physics 375 (2020), 1249--1272 (\href{https://arxiv.org/abs/1810.07351}{arXiv:1810.07351}).
+
+\bibitem[BDN24]{BDN24}
+S.~Bachmann and G.~De Nittis, \emph{\href{https://arxiv.org/abs/2406.15670v2}{Lieb--Robinson bounds in the continuum via localized frames}}, preprint, 2024 (\href{https://arxiv.org/abs/2406.15670v2}{arXiv:2406.15670v2}).
+
+\bibitem[BMNS12]{BMNS12}
+S.~Bachmann, S.~Michalakis, B.~Nachtergaele, and R.~Sims, \emph{\href{https://doi.org/10.1007/s00220-011-1380-0}{Automorphic equivalence within gapped phases of quantum lattice systems}}, Communications in Mathematical Physics 309 (2012), 835--871 (\href{https://arxiv.org/abs/1102.0842}{arXiv:1102.0842}).
+
+\bibitem[BSSW26]{BSSW26}
+S.~Bachmann, S.~Schraven, J.~Shapiro, and S.~Warzel, \emph{\href{https://arxiv.org/abs/2608.27767v1}{Fractional Hall conductance of Laughlin states from a topological index}}, preprint, August 2026 (\href{https://arxiv.org/abs/2608.27767v1}{arXiv:2608.27767v1}).
+
+\bibitem[Dro26]{Dro26}
+A.~Drouot, \emph{\href{https://arxiv.org/abs/2612.10740v1}{Fractional Hall conductance in quantum spin systems}}, preprint, December 2026 (\href{https://arxiv.org/abs/2612.10740v1}{arXiv:2612.10740v1}).
+
+\bibitem[EGS05]{EGS05}
+A.~Elgart, G.~M. Graf, and J.~H. Schenker, \emph{\href{https://doi.org/10.1007/s00220-005-1369-7}{Equality of the bulk and edge Hall conductances in a mobility gap}}, Communications in Mathematical Physics 259 (2005), 185--221.
+
+\bibitem[Hal83]{Hal83}
+F.~D.~M. Haldane, \emph{\href{https://doi.org/10.1103/PhysRevLett.51.605}{Fractional quantization of the Hall effect: A hierarchy of incompressible quantum fluid states}}, Physical Review Letters 51 (1983), 605--608.
+
+\bibitem[HK06]{HK06}
+M.~B. Hastings and T.~Koma, \emph{\href{https://doi.org/10.1007/s00220-006-0030-4}{Spectral gap and exponential decay of correlations}}, Communications in Mathematical Physics 265 (2006), 781--804 (\href{https://arxiv.org/abs/math-ph/0507008}{arXiv:math-ph/0507008}).
+
+\bibitem[HM15]{HM15}
+M.~B. Hastings and S.~Michalakis, \emph{\href{https://doi.org/10.1007/s00220-014-2167-x}{Quantization of Hall conductance for interacting electrons on a torus}}, Communications in Mathematical Physics 334 (2015), 433--471 (\href{https://arxiv.org/abs/1306.1258}{arXiv:1306.1258}).
+
+\bibitem[KS20]{KS20}
+A.~Kapustin and N.~Sopenko, \emph{\href{https://doi.org/10.1063/5.0022944}{Hall conductance and the statistics of flux insertions in gapped interacting lattice systems}}, Journal of Mathematical Physics 61 (2020), 101901 (\href{https://arxiv.org/abs/2006.14151}{arXiv:2006.14151}).
+
+\bibitem[Lau83]{Lau83}
+R.~B. Laughlin, \emph{\href{https://doi.org/10.1103/PhysRevLett.50.1395}{Anomalous quantum Hall effect: An incompressible quantum fluid with fractionally charged excitations}}, Physical Review Letters 50 (1983), 1395--1398.
+
+\bibitem[NS06]{NS06}
+B.~Nachtergaele and R.~Sims, \emph{\href{https://doi.org/10.1007/s00220-006-1556-1}{Lieb--Robinson bounds and the exponential clustering theorem}}, Communications in Mathematical Physics 265 (2006), 119--130 (\href{https://arxiv.org/abs/math-ph/0506030}{arXiv:math-ph/0506030}).
+
+\bibitem[NSY18]{NSY18}
+B.~Nachtergaele, R.~Sims, and A.~Young, \emph{\href{https://doi.org/10.1090/conm/717/14443}{Lieb--Robinson bounds, the spectral flow, and stability of the spectral gap for lattice fermion systems}}, Contemporary Mathematics 717 (2018), 93--115 (\href{https://arxiv.org/abs/1705.08553}{arXiv:1705.08553}).
+
+\bibitem[OAI26a]{OAI26a}
+OpenAI, \emph{\href{https://github.com/openai/math}{A Fock-Space Inequality and the Laughlin Spectral Gap}}, preprint, September 24, 2026.
+
+\bibitem[OAI26b]{OAI26b}
+OpenAI, \emph{\href{https://github.com/openai/math}{Uniform Stability of the Spherical Laughlin Gap}}, preprint, October 5, 2026.
+
+\bibitem[RSY14]{RSY14}
+N.~Rougerie, S.~Serfaty, and J.~Yngvason, \emph{\href{https://doi.org/10.1007/s10955-013-0766-0}{Quantum Hall phases and plasma analogy in rotating trapped Bose gases}}, Journal of Statistical Physics 154 (2014), 2--50.
+
+\bibitem[TSG82]{TSG82}
+D.~C. Tsui, H.~L. St\"ormer, and A.~C. Gossard, \emph{\href{https://doi.org/10.1103/PhysRevLett.48.1559}{Two-dimensional magnetotransport in the extreme quantum limit}}, Physical Review Letters 48 (1982), 1559--1562.
+
+\end{thebibliography}
+\endgroup
+
+
+\end{document}

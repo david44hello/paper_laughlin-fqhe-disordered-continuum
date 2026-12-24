@@ -1138,9 +1138,8 @@ private lemma lambert_area_deriv (q : ℕ) (θ : ℝ) :
 
 /-! ## Headline Theorem -/
 
-/-- Exact spherical-to-planar curvature bounds: Lemma 2.2(1) coherent-state bound (Eq. (2.11)),
-Lemma 2.2(2) pair-vector convergence (Eq. (2.12)), Lemma 2.2(3) `SU(2)`-to-magnetic-translation
-matrix-element convergence (Eq. (2.13)), and Lambert azimuthal area preservation (Eq. (2.8)). -/
+/-- Estimates of Lemma 2.2 for the explicit coefficients: the bound (2.11) for `|z|² < 2q`, the bound (2.12) for `q ≥ 8`,
+`1 ≤ b` and `b³ ≤ q`, the convergence (2.13) of each single coefficient, and the derivative behind the area identity (2.8). -/
 theorem sec2_spherical_curvature_bounds :
     (∀ (q : ℕ) (z : ℂ), 1 ≤ q → Complex.normSq z < 2 * (q : ℝ) →
       Summable (fun j : ℕ =>

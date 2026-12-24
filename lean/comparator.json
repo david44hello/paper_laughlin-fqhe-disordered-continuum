@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "LaughlinFQHE.exists_cutoff",
+    "LaughlinFQHE.exists_fermions",
+    "LaughlinFQHE.theorem_1_1",
+    "LaughlinFQHE.theorem_1_2",
+    "LaughlinFQHE.theorem_1_3",
+    "LaughlinFQHE.theorem_1_4_spheres",
+    "LaughlinFQHE.theorem_1_4_plane"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

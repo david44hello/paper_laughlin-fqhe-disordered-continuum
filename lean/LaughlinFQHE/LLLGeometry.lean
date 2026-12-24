@@ -1169,9 +1169,10 @@ private lemma cm_coord_factor (z₁ z₂ : ℂ) :
   rw [Complex.div_ofReal_re, Complex.div_ofReal_im, Complex.add_re, Complex.add_im]
   constructor <;> field_simp [hne]
 
-/-- Exact planar LLL Bergman-Fock geometry, magnetic translation cocycle laws, and
-Lemma 2.1 (Haldane `V₁` pair expansion, coherent-orbit resolution, translation invariance,
-and center-of-mass coordinate factorization; Eqs. (2.1)--(2.6)). Unconditional. -/
+/-- Section 2.1 and Lemma 2.1, as identities of functions and integral kernels: phase, modulus and series of the
+kernel `Π(z, w)`, the series of the coherent states, the composition law of the magnetic translations and their action
+on coherent states, the expansion of the `V₁` pair functions with coefficients of norm one, the resolution of the pair
+kernel by translates of `v₀`, its translation invariance, and the center-of-mass coordinates. -/
 theorem sec2_lll_geometry_and_v1_resolution :
     (∀ z w : ℂ,
       bergmanKernel z w =

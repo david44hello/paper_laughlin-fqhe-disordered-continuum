@@ -1,17 +1,26 @@
-# Audit Notes — `LaughlinFQHE` (`v1.00`)
+# Notes on scope
 
-## Scope and Assumption Accounting
+## Assumptions
 
-1. **Zero custom axioms:** Every exported declaration in `comparator/comparator.json` depends solely on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), verified by `PrintAxioms.lean`, `leanchecker`, and independent kernel checkers.
-2. **Unconditional analytic engines (Rows 1–6):**
-   - `sec2_lll_geometry_and_v1_resolution`: Pure Mathlib proof of planar LLL Bargmann-Fock formulas, Bergman kernel `HasSum`, magnetic translation cocycle/shift laws, and Lemma 2.1 2D Gaussian coherent-orbit resolution.
-   - `sec2_spherical_curvature_bounds`: Pure Mathlib proof of Lemma 2.2(1)–(3) (Le Cam binomial-to-Poisson bound, spherical-to-planar `V₁` pair-vector bound, `SU(2)`-to-magnetic-translation matrix-element convergence) and Lambert azimuthal area identity.
-   - `sec3_gaussian_filter_and_clustering_engine`: Pure Mathlib proof of upper-half-plane Schwarz reflection + Liouville constancy (via Morera's theorem and Liouville's theorem) and Cauchy-Gaussian filter integral/tail/optimization bounds.
-   - `sec4_bergman_chern_commutator_and_geometry`: Pure Mathlib evaluation of the 4D Gaussian Bergman Chern trace integral (`+2π i * bergmanChernTrace = +1`, Proposition 4.2), support, distance, and ramp estimates from Lemmas 4.1, 4.6, and 4.8, and the uniform 2D corner lattice sum bound. Note: operator trace identification of `Tr_{H_LLL}(C_{(0,0)})` with the 4D integral is outside this type.
-   - `sec5_shift_dilation_and_isometry_algebra`: Pure Mathlib proof of Lemma 5.1 binomial ratio and maximal `L_z` arithmetic formula, Lemma 5.2(1) `O(R^{-2})` shift-to-magnetic-translation coherent-state bound (via exact second and fourth centered Poisson moments and a fourth-moment tail bound outside the half-mean window with explicit witness `C = 400`, giving the same `O(R^{-2})` bound as the paper's logarithmic-window Chernoff route), and Lemma 5.2(2) finite-dimensional isometric dilation and block matrix exponential.
-   - `sec5_gamma_cutoff_and_charge_integrals`: Pure Mathlib proof of Proposition 5.4 cutoff integration by parts, azimuthal coherent-state average, radial weight integral bound `≤ 12/R^{3/2}`, and Proposition 5.5 polar integral bound `≤ 8π/(11 R)`.
-3. **Conditional macroscopic reductions (Rows 7–10) and abstract consistency witnesses:**
-   - Each of the four typed interfaces in `Core.lean` (`SphericalPlanarLimitSystem`, `ContinuumKuboSystem`, `QuasiholeSystem`, `GrandCanonicalFockSystem`) transparently packages the imported spherical theorems of OpenAI (2026a, 2026b), paper-internal reductions (shell summation of OpenAI (2026b, Lemma 5.4), integrated relative-form coercivity Eq. (6.2), north-flipped Lemma A.2 bounds, single-flux `termII` leading `-1/3`, and the double-cutoff `4L^2` ramp-averaging identity), and Mathlib-absent infinite-dimensional CAR/GNS/Kubo/Lieb-Robinson interfaces.
-   - Every conditional headline theorem includes an abstract `Nonempty` consistency witness (e.g., zero-variance or singleton test data) proving logical consistency of the interface type, not a physical construction of the Laughlin state.
-   - Row 8 (`thm2_hall_conductance_plateau`) proves algebraic GNS filter identities (Prop. 4.5(1)–(2)), staggered-box constancy (Thm. 4.7), and takes the double-cutoff `4L^2` ramp-averaging identity as an input to derive exact ramp cancellation `ω_0([K_1, K_2]) = 0` and `σ_H = 1/3` (Thm. 4.10); the ordered static adiabatic linear-response limit of Prop. 4.5(3) is omitted.
-   - Row 10 (`thm4_grand_canonical_incompressibility`) computes finite-volume grand-canonical pressure via the exact minimum over all Fock sectors `0 ≤ n ≤ 3(N-1) + 1` (`minSectorEnergy`), proves uniqueness of the `n = N` minimum on `(μ_-, μ_+)`, proves the explicit uniform error bound `(3a/4)/(6π(N-1))` for pressure increments (since absolute pressure need not converge under arbitrary non-ergodic disorder), and proves `HasDerivAt` bulk density `1/(6π)` and compressibility `κ = 0`.
+No file declares an axiom. Three hypotheses are results from two public preprints of others, and each of them speaks about finite spheres: `StabilityInput`, `NorthernInput` and `PinningInput`. [WHAT_TO_READ.md](WHAT_TO_READ.md) says for every field where it is printed.
+
+| Theorem of the paper | What is given |
+| --- | --- |
+| Theorem 1.1 | slot fermions `F` and a cutoff `η` (both exist), `StabilityInput`, `NorthernInput`. Then for every $\lambda$ with $\lvert\lambda\rvert\le\lambda_*$ and every Borel $\varphi$ with values in $[-1,1]$ |
+| Theorem 1.2 | the same, and then for every spectral filter as in (3.5) and (3.6) with $\Delta_*=1/50$. Filters exist, and this is part of the statement |
+| Theorem 1.3 | the same, `PinningInput`, and $k\ge1$ |
+| Theorem 1.4 (1), (2) | `StabilityInput`, $\lvert\lambda\rvert\le\lambda_*$ and $\varphi$ as above. For the statements on finite spheres $N\ge N_*$ |
+| Theorem 1.4 (3) | slot fermions `F`, a cutoff `η`, `StabilityInput`, `NorthernInput` |
+
+**Can the hypotheses hold together?** The paper cites them as theorems for all large spheres, with one set of constants. Lean does not check this.
+
+## Conventions
+
+- **Constants.** `StabilityInput` has $\lambda_*\le1$, $N_*\ge2$, $\mu_0>0$, $C_{\rm num}\ge0$, $C_1\ge0$ and $C_1\lambda_*\le1/4$. The number $a$ is `coercivity mu0 Cnum`, that is $\min(\mu_0,[2(1+C_{\rm num})]^{-1})$. The printed $g$ is $a/25$.
+- **Constants of `NorthernInput`.** The source has $b_0\ge1$. Here $b_0\ge2$ and $C\ge3$, so that the disk lies in the part where the slots of the sphere and of the plane are the same. This is a choice of larger constants.
+- **Vectors and phases.** Ground vectors are unit vectors. A limit is stated for every choice of ground vectors, and the existence of the vectors is a separate field.
+- **Disorder.** The function $\varphi$ is Borel and bounded by 1 at every point.
+- **Density matrix.** $\omega_0(c^*(f)c(g))=\frac13\langle g,f\rangle$ for all $f,g$ in the lowest Landau level.
+- **Symmetries.** Invariance under rotations and magnetic translations is stated for all products $c^*(f_1)\cdots c^*(f_m)c(g_1)\cdots c(g_n)$. Their linear combinations are dense.
+- **Seminorms.** `locNorm` has values in $[0,\infty]$, so an unbounded supremum is $\infty$ and not 0.
+- **Default values.** Lean gives a value to every expression, for example 0 to $1/0$ and to an integral or sum that does not converge. Where a statement about the plane uses an integral or an infinite sum, its convergence is part of the statement or is proved in the library: the commutator integrals of the derivation in `IsDynamics`, the line integrals, the double integral (4.7) and the trace-class sums in `HasHallObservable` and `HasLinearResponse`, the disk number in `Theorem13`, and the sums $c(\psi)$ in `Plane/Field.lean`. The two derivatives of the pressure increment exist by `theorem_1_4_spheres`. Sector energies are used for $0\le n\le q+1$, where the sector is not zero, and spheres for $q\ge3$.

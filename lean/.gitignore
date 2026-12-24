@@ -1,4 +1,2 @@
 .lake/
 __pycache__/
-*.log
-*.bak

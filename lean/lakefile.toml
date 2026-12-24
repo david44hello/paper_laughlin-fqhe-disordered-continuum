@@ -1,8 +1,7 @@
-# LaughlinFQHE Lean 4 formalization.
 # Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 name = "laughlin_fqhe_disordered_continuum"
 version = "0.1.0"
-defaultTargets = ["LaughlinFQHE"]
+defaultTargets = ["LaughlinFQHE", "RegistrySolution"]
 
 [leanOptions]
 autoImplicit = false
@@ -15,3 +14,9 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "LaughlinFQHE"
+
+[[lean_lib]]
+name = "RegistryChallenge"
+
+[[lean_lib]]
+name = "RegistrySolution"

@@ -1,81 +1,44 @@
 # Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua
 
-Preprint manuscript (`v2`) and companion Lean 4 (`v4.35.0`) + Mathlib (`v4.35.0`) formalization for:
-
-> **Dave Goel** (ORCID [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943)), *Laughlin's (1983) One-Third Fractional Quantum Hall Phase Holds in Disordered Continua*.
-
-**Version:** v2  
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v3` (2026-12-24)  
 **Permanent record:** https://mathpreprints.org/DHGDF.IUGPZ  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25550903  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25581557  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25250138  
+**Hexagon Math:** https://hexagonmath.org/2612.02446
 
----
+## Abstract
 
-## Preprint (`paper/`)
-
-- [`paper/laughlin_fqhe_disordered_continuum_v2.pdf`](paper/laughlin_fqhe_disordered_continuum_v2.pdf) — Preprint PDF (`v2`, `46` pages: `20`-page main body + Appendices A–D).
-- [`paper/laughlin_fqhe_disordered_continuum_v2.tex`](paper/laughlin_fqhe_disordered_continuum_v2.tex) — Clean single-file public LaTeX source (self-contained with inline TikZ figures).
-
----
+We study Haldane's short-range V_1 pair interaction in the lowest Landau level on R^2 with weak bounded scalar disorder, and prove that the nu = 1/3 Laughlin phase holds in the continuum thermodynamic limit. We work directly on the plane without discretizing space or assuming topological order. As round spheres expand to R^2, the finite-volume ground states converge weak-* as a full sequence to a pure planar ground state omega_{lambda,phi} with neutral bulk spectral gap at least 1/50 and super-polynomial decay of correlations. For this state, we show that the continuum many-body Kubo Hall conductance equals sigma_H = 1/3 (e^2/h) across the disordered plateau. Inserting k flux quanta at the origin, we construct disorder-transported quasihole states with O(R^-2) local screening and excess charge -k/3 (-e/3 per flux quantum). On an open chemical-potential interval (mu_-, mu_+), we obtain constant bulk density rho_bar = 1/(6 pi) and zero isothermal compressibility (kappa = 0).
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum/tree/v1.16/lean (checked with `lake comparator` using `nanoda` 0.4.32). 6 of 10 checked statements are proved unconditionally (identities and estimates of Sections 2–5, including the integral-kernel identity in Lemma 2.1, the bounds in Lemma 2.2 and the convergence of single matrix elements there, and the Gaussian integral of Proposition 4.2), and 4 (selected conclusions of abstract versions of Theorems 1.1, 1.2, 1.3, and 1.4) are proved from cited finite-sphere gap and comparison estimates and from estimates, limits, a gap transfer, and exact identities that this paper proves by hand, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Lemma 2.1, Lemma 2.2, Theorem 1.1, Theorem 1.2, Theorem 1.3, and Theorem 1.4 are not formalized as stated.
+Lean 4 source: https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum/tree/main/lean (Theorems 1.1, 1.2, 1.3, and 1.4, stated as five theorems, and two theorems which say that the slot fermions of Section 2.3 and a cutoff as in (B.1) exist, checked with lake comparator using nanoda 0.4.32). The proofs use only Lean's three standard axioms and results on finite spheres from the literature, which the Lean files take as three hypotheses and do not prove: the gap of the clean spheres with the control of the particle number and the path of unitaries ([OAI26a, Corollary 1.2] and [OAI26b, Lemma 2.1, Proposition 7.4, and Section 8.2]), the comparison of two consecutive Laughlin states near the pole, together with (B.4) ([OAI26b, Lemmas 3.2, 5.1, and 5.4]), and, for Theorem 1.3 only, the gap along the pinning path ([OAI26b, Lemma 4.1]). No step that this paper itself proves is taken as a hypothesis. The library also proves the sentence after Theorem 1.2 on the plateau in λ and μ′. Propositions 3.3, 3.4, 3.5, and 5.3 are contained in Theorems 1.1 and 1.3. The other lemmas, propositions, and theorems of Sections 2 to 5 and of the appendices are not stated there as they are printed. Not formalized are Remark 1.5, the figures, and Section 7. In several places the Lean proof takes another way than the text. The file lean/CLAIM_MAP.tsv lists every compared theorem with its conditions. Names and numbers in square brackets are those of the paper's reference list.
 
-Module by module:
+Theorem numbers as in version 3 of the paper.
 
-- **`6` Unconditional Pure-Mathlib Modules (Sections 2–5):**
-  - `lean/LaughlinFQHE/LLLGeometry.lean` — Unconditional planar LLL Bargmann–Fock geometry, magnetic translations, and Lemma 2.1 (`V₁` coherent-orbit resolution).
-  - `lean/LaughlinFQHE/Curvature.lean` — Unconditional spherical-to-planar curvature bounds (Lemma 2.2(1)–(3) and Lambert area identity).
-  - `lean/LaughlinFQHE/GaussianFilter.lean` — Unconditional upper-half-plane Schwarz reflection + Liouville lemma and Cauchy–Gaussian clustering filter bounds (Section 3).
-  - `lean/LaughlinFQHE/BergmanChern.lean` — Unconditional 4D Gaussian evaluation of the LLL Bergman Chern commutator (`+2π i Tr(C_{(0,0)}) = +1`, Proposition 4.2), support, distance, and ramp estimates from Lemmas 4.1, 4.6, and 4.8, and uniform 2D corner lattice sum.
-  - `lean/LaughlinFQHE/ShiftDilation.lean` — Unconditional Lemma 5.1 binomial ratio and maximal `L_z` arithmetic formula, Lemma 5.2(1) `O(R^{-2})` shift-to-magnetic-translation bound, and Lemma 5.2(2) finite-dimensional isometric dilation and block matrix exponential.
-  - `lean/LaughlinFQHE/QuasiholeIntegrals.lean` — Unconditional Proposition 5.4 cutoff integration-by-parts identity, azimuthal coherent-state average, radial weight bound `≤ 12/R^{3/2}`, and Proposition 5.5 polar integral bound `≤ 8π/(11 R)`.
-- **`4` Conditional Main-Theorem Deduction Modules (Theorems 1.1–1.4, each paired with an abstract consistency witness):**
-  - `lean/LaughlinFQHE/PlanarLimit.lean` — Theorem 1.1 deductions from `SphericalPlanarLimitSystem` and abstract GNS purity criterion.
-  - `lean/LaughlinFQHE/HallPlateau.lean` — Theorem 1.2 deductions from `ContinuumKuboSystem`, algebraic GNS filter identities, ramp cancellation from the input ramp-averaging identity, and assembly with unconditional Proposition 4.2 (`σ_H = 1/3`).
-  - `lean/LaughlinFQHE/QuasiholeCharge.lean` — Theorem 1.3 deductions from `QuasiholeSystem`, inductive `O(R^{-2})` screening, exact `-k/3` excess charge, and Remark 1.5 check.
-  - `lean/LaughlinFQHE/Incompressibility.lean` — Theorem 1.4 deductions from `GrandCanonicalFockSystem`, exact affine pressure increments, uniform convergence, `HasDerivAt` density `1/(6π)`, and compressibility `κ = 0`.
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_laughlin-fqhe-disordered-continuum/
 
-The physical state and operator-algebraic constructions remain in the paper. For full scope details, see [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md).
+## Contents
 
----
+- `paper/laughlin_fqhe_disordered_continuum_v3.pdf`: the paper (v3, 46 pages).
+- `paper/laughlin_fqhe_disordered_continuum_v3.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
 
-## How to Verify
-
-From the repository root (leaves the clean checkout unchanged; `lean/.lake/` is gitignored):
-
-```bash
-sha256sum -c SHA256SUMS && sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS && (cd lean && lake build LaughlinFQHE && lake env lean PrintAxioms.lean && lake env leanchecker --verbose LaughlinFQHE)
-```
-
-For step-by-step instructions and staged comparator verification (`lake --no-cache comparator --config=comparator.json`), see [lean/README.md](lean/README.md) and [comparator/README.md](comparator/README.md).
-
----
-
-## Repository Layout
-
-| Path | Role |
-|---|---|
-| `paper/` | Preprint PDF (`v2`, `46` pages) and clean single-file public LaTeX source |
-| `lean/` | Pure-Mathlib Lean 4.35.0 formalization (`LaughlinFQHE`), `CLAIM_MAP.tsv`, `FROZEN_STATEMENTS_SHA256SUMS`, `PrintAxioms.lean`, `WHAT_TO_READ.md`, `AUDIT.md`, `AUDIT_NOTES.md`, `LICENSE` |
-| `comparator/` | Lake Comparator challenge (`Challenge.lean`, `comparator.json`, `lakefile.toml`, `README.md`) |
-| `SHA256SUMS` | Root SHA-256 manifest for preprint files, metadata, and `lean/FROZEN_STATEMENTS_SHA256SUMS` |
-| `CITATION.cff` | Citation metadata |
-| `LICENSE` | Dual-scope license (`All rights reserved` for `paper/`; Apache License 2.0 for `lean/` and `comparator/`, full text in `lean/LICENSE`) |
-
----
+Earlier versions remain available at their tags.
 
 ## License
 
-- **Preprint manuscript (`paper/`):** All rights reserved. Copyright © 2026 Dave Goel.
-- **Lean 4 formalization and Lake Comparator files (`lean/`, `comparator/`):** Copyright © Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [lean/LICENSE](lean/LICENSE).
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](timestamps/v2/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-23 03:43:10 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981270** (`2026-12-23 03:56:44 UTC`)
+- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum/blob/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_laughlin-fqhe-disordered-continuum/blob/main/timestamps/v2/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-23 03:43:10 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981270** (`2026-12-23 03:56:44 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
